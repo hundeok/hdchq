@@ -1793,60 +1793,134 @@ button {
   overflow: hidden;
 }
 
-/* Pure CSS 3D Tumbling Artifacts (0% WebGL) */
+/* Pure CSS 3D Tumbling Artifacts (0% WebGL, Dual Depth Layers) */
 .zine-float-layer {
   position: absolute;
   inset: 0;
-  perspective: 1000px;
+  perspective: 680px;
   pointer-events: none;
+}
+
+.zine-float-layer.is-back {
   z-index: 1;
+}
+
+.zine-float-layer.is-front {
+  z-index: 4;
 }
 
 .zine-float-track {
   position: absolute;
   will-change: transform;
-  animation-name: zineDrift;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.zine-float-track.f-1 { left: -8%; top: 72%; width: 76px; }
-.zine-float-track.f-2 { left: 16%; top: 92%; width: 82px; }
-.zine-float-track.f-3 { left: 42%; top: 88%; width: 74px; }
-.zine-float-track.f-4 { left: 68%; top: 96%; width: 86px; }
-.zine-float-track.f-5 { left: -12%; top: 44%; width: 156px; }
-.zine-float-track.f-6 { left: 26%; top: 102%; width: 148px; }
-.zine-float-track.f-7 { left: 56%; top: 105%; width: 152px; }
+/* Dramatic Scale Contrast: 64px icons -> 340px sweeping discs & posters */
+.zine-float-track.fb-1 { left: -10%; top: 68%; width: 290px; }
+.zine-float-track.fb-2 { left: 74%; top: 82%; width: 155px; }
+.zine-float-track.fb-3 { left: -14%; top: 34%; width: 340px; }
+.zine-float-track.fb-4 { left: 22%; top: 96%; width: 210px; }
+.zine-float-track.fb-5 { left: 82%; top: 46%; width: 68px; }
+.zine-float-track.fb-6 { left: 48%; top: 102%; width: 250px; }
+.zine-float-track.fb-7 { left: 62%; top: 94%; width: 130px; }
+.zine-float-track.fb-8 { left: -6%; top: 82%; width: 74px; }
+.zine-float-track.fb-9 { left: 86%; top: 68%; width: 310px; }
+
+.zine-float-track.ff-1 { left: 6%; top: 92%; width: 240px; }
+.zine-float-track.ff-2 { left: 44%; top: 100%; width: 92px; }
+.zine-float-track.ff-3 { left: 78%; top: 88%; width: 265px; }
 
 .zine-float-spin {
   width: 100%;
   height: auto;
-  border-radius: 22px;
   display: block;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
-  animation: zineSpin3d 14s linear infinite;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transform-style: preserve-3d;
 }
 
-.zine-float-spin.rev {
-  animation-name: zineSpin3dRev;
-  animation-duration: 18s;
+.zine-float-spin.shape-disc {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 999px;
 }
 
-@keyframes zineDrift {
-  0% { transform: translate3d(-12vw, 14vh, 0); opacity: 0; }
-  8% { opacity: 0.95; }
-  90% { opacity: 0.95; }
-  100% { transform: translate3d(68vw, -112vh, 0); opacity: 0; }
+.zine-float-spin.shape-icon {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 22%;
 }
 
-@keyframes zineSpin3d {
-  0% { transform: rotate3d(1, 0.3, 0.8, 0deg); }
-  100% { transform: rotate3d(1, 1, 0.8, 360deg); }
+.zine-float-spin.shape-wide {
+  border-radius: 18px;
 }
 
-@keyframes zineSpin3dRev {
-  0% { transform: rotate3d(0.6, 1, 0.4, 0deg); }
-  100% { transform: rotate3d(1, 0.4, 1, -360deg); }
+.zine-float-spin.shape-tall {
+  border-radius: 26px;
+}
+
+/* 4 Distinct Diagonal Trajectories */
+.drift-ne { animation-name: zineDriftNE; }
+.drift-ne-low { animation-name: zineDriftNELow; }
+.drift-nw { animation-name: zineDriftNW; }
+.drift-up-r { animation-name: zineDriftUpR; }
+.drift-up-l { animation-name: zineDriftUpL; }
+
+@keyframes zineDriftNE {
+  0% { transform: translate3d(-14vw, 18vh, 0) scale(0.86); opacity: 0; }
+  7% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate3d(88vw, -118vh, 0) scale(1.12); opacity: 0; }
+}
+
+@keyframes zineDriftNELow {
+  0% { transform: translate3d(-18vw, 6vh, 0) scale(0.92); opacity: 0; }
+  8% { opacity: 0.96; }
+  90% { opacity: 0.96; }
+  100% { transform: translate3d(118vw, -54vh, 0) scale(1.06); opacity: 0; }
+}
+
+@keyframes zineDriftNW {
+  0% { transform: translate3d(16vw, 18vh, 0) scale(0.88); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(-96vw, -116vh, 0) scale(1.14); opacity: 0; }
+}
+
+@keyframes zineDriftUpR {
+  0% { transform: translate3d(-6vw, 14vh, 0) scale(0.8); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate3d(38vw, -124vh, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes zineDriftUpL {
+  0% { transform: translate3d(8vw, 16vh, 0) scale(0.84); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate3d(-44vw, -122vh, 0) scale(1.1); opacity: 0; }
+}
+
+/* 3 Dramatic 3D Tumble Axes */
+.spin-a { animation-name: zineSpinA; }
+.spin-b { animation-name: zineSpinB; }
+.spin-c { animation-name: zineSpinC; }
+
+@keyframes zineSpinA {
+  0% { transform: rotate3d(1, 0.2, 0.9, 0deg); }
+  100% { transform: rotate3d(1, 0.8, 0.9, 360deg); }
+}
+
+@keyframes zineSpinB {
+  0% { transform: rotate3d(0.25, 1, 0.5, 0deg); }
+  100% { transform: rotate3d(0.9, 1, 0.35, -360deg); }
+}
+
+@keyframes zineSpinC {
+  0% { transform: rotate3d(0.8, 0.4, 1, 0deg); }
+  100% { transform: rotate3d(0.3, 1, 0.7, 360deg); }
 }
 
 /* Bottom-Anchored Ray Burst + Giant HDC Company Wordmark */

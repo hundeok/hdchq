@@ -52,14 +52,22 @@ function DraggableBadge({ src, alt, initialX, initialY, size }: DraggableBadgePr
   );
 }
 
-const FLOATING_ARTIFACTS = [
-  { src: "/apps/arxiv/icon.png", cls: "f-1", dur: "19s", delay: "-2s", rev: false },
-  { src: "/apps/feedx/icon.png", cls: "f-2", dur: "24s", delay: "-9s", rev: true },
-  { src: "/apps/zoomair/icon.png", cls: "f-3", dur: "21s", delay: "-5s", rev: false },
-  { src: "/apps/heureka/icon.png", cls: "f-4", dur: "27s", delay: "-14s", rev: true },
-  { src: "/cards/01_arxiv.jpg", cls: "f-5", dur: "30s", delay: "-7s", rev: false },
-  { src: "/cards/04_zoomair.jpg", cls: "f-6", dur: "26s", delay: "-18s", rev: true },
-  { src: "/cards/06_heureka.jpg", cls: "f-7", dur: "32s", delay: "-11s", rev: false },
+const FLOATING_BACK = [
+  { src: "/cards/01_arxiv.jpg", cls: "fb-1", shape: "disc", path: "drift-ne", dur: "16s", delay: "-3s", spin: "spin-a", spinDur: "11s" },
+  { src: "/apps/zoomair/shot-1.png", cls: "fb-2", shape: "tall", path: "drift-nw", dur: "23s", delay: "-11s", spin: "spin-b", spinDur: "15s" },
+  { src: "/cards/02_feedx.jpg", cls: "fb-3", shape: "wide", path: "drift-ne-low", dur: "28s", delay: "-6s", spin: "spin-c", spinDur: "19s" },
+  { src: "/apps/heureka/shot-1.png", cls: "fb-4", shape: "disc", path: "drift-up-r", dur: "19s", delay: "-14s", spin: "spin-a", spinDur: "13s" },
+  { src: "/apps/arxiv/icon.png", cls: "fb-5", shape: "icon", path: "drift-nw", dur: "13s", delay: "-2s", spin: "spin-b", spinDur: "9s" },
+  { src: "/cards/05_zoomair_dex.jpg", cls: "fb-6", shape: "disc", path: "drift-ne", dur: "34s", delay: "-21s", spin: "spin-c", spinDur: "22s" },
+  { src: "/apps/heureka/shot-2.png", cls: "fb-7", shape: "tall", path: "drift-up-l", dur: "25s", delay: "-8s", spin: "spin-a", spinDur: "16s" },
+  { src: "/apps/feedx/icon.png", cls: "fb-8", shape: "icon", path: "drift-ne-low", dur: "15s", delay: "-10s", spin: "spin-b", spinDur: "10s" },
+  { src: "/cards/03_feedx_signals.jpg", cls: "fb-9", shape: "wide", path: "drift-nw", dur: "38s", delay: "-29s", spin: "spin-c", spinDur: "24s" },
+];
+
+const FLOATING_FRONT = [
+  { src: "/cards/04_zoomair.jpg", cls: "ff-1", shape: "disc", path: "drift-ne", dur: "21s", delay: "-16s", spin: "spin-b", spinDur: "12s" },
+  { src: "/apps/heureka/icon.png", cls: "ff-2", shape: "disc", path: "drift-up-r", dur: "14s", delay: "-4s", spin: "spin-a", spinDur: "8.5s" },
+  { src: "/cards/06_heureka.jpg", cls: "ff-3", shape: "wide", path: "drift-nw", dur: "29s", delay: "-19s", spin: "spin-c", spinDur: "17s" },
 ];
 
 const CHRONICLE = [
@@ -156,12 +164,12 @@ export default function StudioChroniclePage() {
 
       {/* Pure White Kinetic Hero Stage (Option 2 Unlirice-inspired + HDC Typography) */}
       <section className="zine-hero">
-        {/* Pure CSS 3D Tumbling Floating Artifacts (0% WebGL) */}
-        <div className="zine-float-layer" aria-hidden="true">
-          {FLOATING_ARTIFACTS.map((item) => (
+        {/* Background CSS 3D Tumbling Artifacts (behind giant wordmark) */}
+        <div className="zine-float-layer is-back" aria-hidden="true">
+          {FLOATING_BACK.map((item) => (
             <div
               key={item.cls}
-              className={`zine-float-track ${item.cls}`}
+              className={`zine-float-track ${item.cls} ${item.path}`}
               style={{
                 animationDuration: item.dur,
                 animationDelay: item.delay,
@@ -170,7 +178,8 @@ export default function StudioChroniclePage() {
               <img
                 src={item.src}
                 alt=""
-                className={`zine-float-spin ${item.rev ? "rev" : ""}`}
+                className={`zine-float-spin shape-${item.shape} ${item.spin}`}
+                style={{ animationDuration: item.spinDur }}
               />
             </div>
           ))}
@@ -195,6 +204,27 @@ export default function StudioChroniclePage() {
             alt="HDC Company"
             className="zine-giant-wordmark"
           />
+        </div>
+
+        {/* Foreground Overlay Artifacts (sweep right across the wordmark for depth!) */}
+        <div className="zine-float-layer is-front" aria-hidden="true">
+          {FLOATING_FRONT.map((item) => (
+            <div
+              key={item.cls}
+              className={`zine-float-track ${item.cls} ${item.path}`}
+              style={{
+                animationDuration: item.dur,
+                animationDelay: item.delay,
+              }}
+            >
+              <img
+                src={item.src}
+                alt=""
+                className={`zine-float-spin shape-${item.shape} ${item.spin}`}
+                style={{ animationDuration: item.spinDur }}
+              />
+            </div>
+          ))}
         </div>
       </section>
 
