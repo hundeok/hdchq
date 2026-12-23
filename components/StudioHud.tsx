@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { ARCHIVE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
@@ -24,6 +24,15 @@ export function StudioHud({
 }: StudioHudProps) {
   const { lang, toggleLang } = useSite();
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // Pre-decode tiny 96px pill icons once so switching active cards has 0ms main-thread hitch
+  useEffect(() => {
+    ["arxiv", "feedx", "zoomair", "heureka"].forEach((slug) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = `/apps/${slug}/icon-sm.png`;
+    });
+  }, []);
 
   return (
     <>
@@ -74,9 +83,7 @@ export function StudioHud({
             onClick={toggleLang}
             aria-label="Toggle language"
           >
-            <span className={lang === "ko" ? "lang-on" : "lang-off"}>KR</span>
-            <span className="lang-sep">/</span>
-            <span className={lang === "en" ? "lang-on" : "lang-off"}>EN</span>
+            {lang === "ko" ? "KR" : "EN"}
           </button>
 
           <button

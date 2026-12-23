@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import * as THREE from "three";
 import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
 
@@ -57,7 +57,7 @@ function createCurvedCardGeometry(width: number, height: number, curveRadius: nu
   return geo;
 }
 
-export function OrbitalCanvas({
+export const OrbitalCanvas = memo(function OrbitalCanvas({
   paused,
   onActiveChange,
   onSelectCard,
@@ -84,13 +84,13 @@ export function OrbitalCanvas({
     camera.position.set(0, 0, isMobile ? 7.6 : 10.6);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
       powerPreference: "high-performance",
       stencil: false,
       depth: true,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
@@ -220,7 +220,7 @@ export function OrbitalCanvas({
       camera.aspect = width / height;
       camera.position.z = isMobile ? 7.6 : 10.6;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height);
     };
 
@@ -365,4 +365,4 @@ export function OrbitalCanvas({
   }, []);
 
   return <div ref={mountRef} className="orbital-canvas-wrap" />;
-}
+});
