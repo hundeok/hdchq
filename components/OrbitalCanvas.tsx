@@ -83,8 +83,8 @@ export function OrbitalCanvas({
     const isMobile = width < 768;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, isMobile ? 11.4 : 8.8);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0, isMobile ? 12.6 : 10.6);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -102,10 +102,10 @@ export function OrbitalCanvas({
     group.rotation.x = 0.08;
     scene.add(group);
 
-    const cardW = isMobile ? 2.5 : 3.05;
+    const cardW = isMobile ? 2.3 : 2.68;
     const cardH = cardW * (800 / 1280);
-    const orbitRadius = isMobile ? 3.5 : 4.55;
-    const verticalSpread = isMobile ? 1.55 : 1.75;
+    const orbitRadius = isMobile ? 3.6 : 4.6;
+    const verticalSpread = isMobile ? 1.05 : 1.15;
     const sharedGeo = createCurvedCardGeometry(cardW, cardH, orbitRadius * 1.15);
 
     const loader = new THREE.TextureLoader();
@@ -202,7 +202,7 @@ export function OrbitalCanvas({
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
-      camera.position.z = w < 768 ? 11.4 : 8.8;
+      camera.position.z = w < 768 ? 12.6 : 10.6;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };

@@ -31,7 +31,7 @@ export function StudioHud({
       <header className="hud-top">
         <div className="hud-brand">
           <img
-            src="/brand/hdc-company-logo-transparent-white-outlined.svg"
+            src="/brand/wordmark-white.svg"
             alt="HDC Company"
             className="hud-wordmark"
           />
@@ -155,7 +155,7 @@ export function StudioHud({
         >
           <div className="drawer-top">
             <img
-              src="/brand/hdc-company-logo-transparent-black-outlined.svg"
+              src="/brand/wordmark-black.svg"
               alt="HDC Company"
               className="drawer-logo"
             />

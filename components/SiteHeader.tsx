@@ -8,8 +8,8 @@ export function BrandWordmark({ className = "brand-wordmark" }: { className?: st
   const { theme } = useSite();
   const src =
     theme === "light"
-      ? "/brand/hdc-company-logo-transparent-black-outlined.svg"
-      : "/brand/hdc-company-logo-transparent-white-outlined.svg";
+      ? "/brand/wordmark-black.svg"
+      : "/brand/wordmark-white.svg";
   return <img src={src} alt="HDC Company" className={className} />;
 }
 
