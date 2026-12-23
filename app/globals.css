@@ -1695,3 +1695,385 @@ button {
     grid-template-columns: 52px 1fr;
   }
 }
+
+/* =========================================================
+   /studio — PURE WHITE KINETIC ZINE CHRONICLE (OPTION 2)
+   ========================================================= */
+
+.zine-root {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+.zine-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.zine-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.zine-pill-link {
+  pointer-events: auto;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  color: #000000;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.zine-pill-link:hover {
+  background: #f3f3f0;
+  transform: translateY(-1px);
+}
+
+.zine-pill-dark {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zine-blink-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: zineBlink 1.3s steps(2, start) infinite;
+}
+
+@keyframes zineBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* Pure White Kinetic Hero */
+.zine-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 28px 44px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Pure CSS 3D Tumbling Artifacts (0% WebGL) */
+.zine-float-layer {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.zine-float-track {
+  position: absolute;
+  will-change: transform;
+  animation-name: zineDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.zine-float-track.f-1 { left: -8%; top: 72%; width: 76px; }
+.zine-float-track.f-2 { left: 16%; top: 92%; width: 82px; }
+.zine-float-track.f-3 { left: 42%; top: 88%; width: 74px; }
+.zine-float-track.f-4 { left: 68%; top: 96%; width: 86px; }
+.zine-float-track.f-5 { left: -12%; top: 44%; width: 156px; }
+.zine-float-track.f-6 { left: 26%; top: 102%; width: 148px; }
+.zine-float-track.f-7 { left: 56%; top: 105%; width: 152px; }
+
+.zine-float-spin {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  display: block;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  animation: zineSpin3d 14s linear infinite;
+}
+
+.zine-float-spin.rev {
+  animation-name: zineSpin3dRev;
+  animation-duration: 18s;
+}
+
+@keyframes zineDrift {
+  0% { transform: translate3d(-12vw, 14vh, 0); opacity: 0; }
+  8% { opacity: 0.95; }
+  90% { opacity: 0.95; }
+  100% { transform: translate3d(68vw, -112vh, 0); opacity: 0; }
+}
+
+@keyframes zineSpin3d {
+  0% { transform: rotate3d(1, 0.3, 0.8, 0deg); }
+  100% { transform: rotate3d(1, 1, 0.8, 360deg); }
+}
+
+@keyframes zineSpin3dRev {
+  0% { transform: rotate3d(0.6, 1, 0.4, 0deg); }
+  100% { transform: rotate3d(1, 0.4, 1, -360deg); }
+}
+
+/* Bottom-Anchored Ray Burst + Giant HDC Company Wordmark */
+.zine-hero-brand {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.zine-rays {
+  position: relative;
+  width: 340px;
+  height: 190px;
+  margin-bottom: 18px;
+}
+
+.zine-ray {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: #000000;
+  transform-origin: bottom center;
+  animation: rayReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zine-ray.r1 { height: 180px; transform: translateX(-82px) rotate(-28deg); animation-delay: 0.05s; }
+.zine-ray.r2 { height: 120px; transform: translateX(-36px) rotate(-14deg); animation-delay: 0.12s; }
+.zine-ray.r3 { height: 196px; transform: translateX(0px) rotate(12deg); animation-delay: 0.18s; }
+.zine-ray.r4 { height: 155px; transform: translateX(42px) rotate(28deg); animation-delay: 0.24s; }
+.zine-ray.r5 { height: 175px; transform: translateX(74px) rotate(44deg); animation-delay: 0.30s; }
+
+@keyframes rayReveal {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+.zine-hero-kicker {
+  margin: 0 0 18px;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.zine-giant-wordmark {
+  width: 100%;
+  max-width: 1060px;
+  height: auto;
+  display: block;
+}
+
+/* Manifesto & Timeline */
+.zine-section {
+  padding: 88px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.zine-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.zine-col-label {
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.zine-manifesto-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+}
+
+.zine-manifesto-body h2 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 4.5vw, 54px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.zine-manifesto-body p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #262930;
+}
+
+.zine-drag-hint {
+  margin-top: 22px !important;
+  font-size: 12px !important;
+  color: rgba(0, 0, 0, 0.48) !important;
+}
+
+.zine-timeline {
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.zine-row {
+  display: grid;
+  grid-template-columns: 110px 140px 1fr 110px;
+  align-items: center;
+  gap: 24px;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.zine-row-year {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.zine-row-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(0, 0, 0, 0.48);
+}
+
+.zine-row-content h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+
+.zine-row-content p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #3f4450;
+  max-width: 560px;
+}
+
+.zine-row-art {
+  position: relative;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zine-drag-badge {
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid #000000;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  cursor: grab;
+  touch-action: none;
+  background: #ffffff;
+  transition: box-shadow 0.18s ease;
+  z-index: 5;
+}
+
+.zine-drag-badge.dragging {
+  cursor: grabbing;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.28);
+  z-index: 20;
+}
+
+.zine-drag-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Zine Footer */
+.zine-footer {
+  padding: 56px 0 64px;
+}
+
+.zine-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  margin-bottom: 48px;
+}
+
+.zine-copy-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zine-footer-wordmark-wrap {
+  padding-top: 28px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.zine-footer-wordmark {
+  width: 100%;
+  max-width: 1060px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .zine-manifesto-grid,
+  .zine-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .zine-row-art {
+    justify-content: flex-start;
+  }
+
+  .zine-rays {
+    width: 240px;
+    height: 130px;
+  }
+}

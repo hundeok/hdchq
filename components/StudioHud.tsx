@@ -138,8 +138,12 @@ export function StudioHud({
         )}
 
         <div className="hud-bottom-right mono">
+          <Link href="/studio" className="hud-press-link">
+            chronicle ↗
+          </Link>
+          <span style={{ opacity: 0.3, margin: "0 10px" }}>·</span>
           <Link href="/press" className="hud-press-link">
-            press kit &amp; typeface ↗
+            press kit ↗
           </Link>
         </div>
       </div>
@@ -190,6 +194,10 @@ export function StudioHud({
           <div className="drawer-divider" />
 
           <div className="drawer-sublinks">
+            <Link href="/studio" onClick={() => setDrawerOpen(false)}>
+              {lang === "ko" ? "스튜디오 연혁 (Chronicle 2019–2026)" : "Studio Chronicle (2019–2026)"}
+              <ArrowUpRight size={15} />
+            </Link>
             <Link href="/press" onClick={() => setDrawerOpen(false)}>
               {lang === "ko" ? "프레스킷 & HDC Typeface" : "Press Kit & Typeface"}
               <ArrowUpRight size={15} />

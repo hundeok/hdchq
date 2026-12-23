@@ -6,9 +6,9 @@ import { SiteFooter } from "./SiteFooter";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isFullBleed = pathname === "/" || pathname === "/studio";
 
-  if (isHome) {
+  if (isFullBleed) {
     return <main>{children}</main>;
   }
 
