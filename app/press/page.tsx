@@ -47,8 +47,8 @@ export default function PressKitPage() {
 
   const studioBio =
     lang === "ko"
-      ? "HDC Company(hdchq.com)는 'Crafted for the curious.'를 모토로 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA)을 직접 설계하고 제작하는 독립 소프트웨어 스튜디오입니다."
-      : "HDC Company (hdchq.com) is an independent software studio crafting tactile tools and living worlds for the curious — including ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.";
+      ? "HDC Company(hdchq.com)는 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA)을 직접 설계하고 제작하는 독립 소프트웨어 스튜디오입니다."
+      : "HDC Company (hdchq.com) is an independent software studio in Seoul building ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.";
 
   return (
     <>

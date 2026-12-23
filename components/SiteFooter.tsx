@@ -16,8 +16,8 @@ export function SiteFooter() {
           <BrandWordmark />
           <p className="footer-copy">
             {lang === "ko"
-              ? "HDC Company의 공식 본부(hdchq.com). 호기심 있는 사람들을 위해 독립 소프트웨어를 직접 설계하고 만듭니다."
-              : "Official headquarters of HDC Company (hdchq.com). Independent software crafted for the curious."}
+              ? "HDC Company 공식 본부 (hdchq.com) · 독립 소프트웨어 스튜디오."
+              : "Official headquarters of HDC Company (hdchq.com) · Independent software studio."}
           </p>
           <div className="footer-copy mono">
             © {year} {STUDIO.legalName}. All rights reserved.

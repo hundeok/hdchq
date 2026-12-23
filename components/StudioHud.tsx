@@ -35,7 +35,6 @@ export function StudioHud({
             alt="HDC Company"
             className="hud-wordmark"
           />
-          <span className="hud-slogan mono">Crafted for the curious.</span>
         </div>
 
         {/* Center orbit • index switcher with vertical slot-roll hover */}
@@ -106,7 +105,7 @@ export function StudioHud({
           <span>
             {mode === "orbit"
               ? lang === "ko"
-                ? "SCROLL / DRAG TO ORBIT"
+                ? "스크롤 · 드래그로 탐색"
                 : "SCROLL OR DRAG TO ORBIT"
               : "HDC COMPANY · HDCHQ.COM"}
           </span>
@@ -139,11 +138,11 @@ export function StudioHud({
 
         <div className="hud-bottom-right mono">
           <Link href="/studio" className="hud-press-link">
-            chronicle ↗
+            {lang === "ko" ? "연혁 ↗" : "chronicle ↗"}
           </Link>
           <span style={{ opacity: 0.3, margin: "0 10px" }}>·</span>
           <Link href="/press" className="hud-press-link">
-            press kit ↗
+            {lang === "ko" ? "프레스킷 ↗" : "press kit ↗"}
           </Link>
         </div>
       </div>
@@ -173,7 +172,9 @@ export function StudioHud({
             </button>
           </div>
 
-          <div className="drawer-section-label mono">FLAGSHIP APPS</div>
+          <div className="drawer-section-label mono">
+            {lang === "ko" ? "플래그십 앱" : "FLAGSHIP APPS"}
+          </div>
           <nav className="drawer-apps">
             {FLAGSHIP_APPS.map((app) => (
               <button

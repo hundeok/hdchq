@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.04,
             }}
           >
-            Crafted for the curious.
+            HDC COMPANY
           </div>
           <div style={{ fontSize: 28, color: "#98A0AE" }}>
             ArXiv Research Desk · FeedX · Zoom Air · HEUREKA

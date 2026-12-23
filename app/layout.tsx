@@ -7,7 +7,7 @@ import { STUDIO } from "@/data/apps";
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO.hqUrl),
   title: {
-    default: "HDC Company — Crafted for the curious.",
+    default: "HDC Company — hdchq.com",
     template: "%s · HDC Company",
   },
   description:
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     type: "website",
     url: STUDIO.hqUrl,
     siteName: "HDC Company",
-    title: "HDC Company — Crafted for the curious.",
+    title: "HDC Company — hdchq.com",
     description:
       "Independent software studio by HDC Company. ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HDC Company — Crafted for the curious.",
+    title: "HDC Company — hdchq.com",
     description:
       "Independent software studio by HDC Company. ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.",
   },

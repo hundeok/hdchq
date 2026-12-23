@@ -148,7 +148,7 @@ export default function StudioChroniclePage() {
       <header className="zine-topbar">
         <Link href="/" className="zine-pill-link mono">
           <ArrowLeft size={14} />
-          <span>3D ORBIT</span>
+          <span>{lang === "ko" ? "3D 오르빗" : "3D ORBIT"}</span>
         </Link>
 
         <div className="zine-topbar-right">
@@ -157,7 +157,7 @@ export default function StudioChroniclePage() {
           </button>
           <a href="#chronicle" className="zine-pill-dark mono">
             <span className="zine-blink-dot" />
-            <span>#00 CHRONICLE</span>
+            <span>{lang === "ko" ? "#00 연혁" : "#00 CHRONICLE"}</span>
           </a>
         </div>
       </header>
@@ -196,7 +196,9 @@ export default function StudioChroniclePage() {
           </div>
 
           <p className="zine-hero-kicker mono">
-            STUDIO CHRONICLE · 2019 — 2026 · SEOUL
+            {lang === "ko"
+              ? "스튜디오 연혁 · 2019 — 2026 · SEOUL"
+              : "STUDIO CHRONICLE · 2019 — 2026 · SEOUL"}
           </p>
 
           <img
@@ -231,13 +233,17 @@ export default function StudioChroniclePage() {
       {/* Editorial Manifesto */}
       <section className="zine-section">
         <div className="zine-container zine-manifesto-grid">
-          <div className="zine-col-label mono">FROM THE STUDIO</div>
+          <div className="zine-col-label mono">
+            {lang === "ko" ? "스튜디오 소개" : "FROM THE STUDIO"}
+          </div>
           <div className="zine-manifesto-body">
-            <h2>Crafted for the curious.</h2>
+            <h2>
+              {lang === "ko" ? "독립 소프트웨어 스튜디오" : "Independent Software Studio"}
+            </h2>
             <p>
               {lang === "ko"
                 ? "HDC Company는 거창한 팀이나 투자 없이, 한 명의 호기심과 집요함으로 시작된 독립 소프트웨어 스튜디오입니다. 최신 AI 논문을 3분 만에 읽고 싶어서, 96개 시장 소스의 진짜 흐름만 보고 싶어서, 매일의 미세먼지 확인을 도감 수집처럼 재밌게 만들고 싶어서, 그리고 프롬프트 대신 구름을 부딪혀 아이디어를 떠올리고 싶어서 직접 만들었습니다."
-                : "HDC Company is an independent software studio born out of curiosity and craft. Every product — from an automated AI research archive and a 96-source market terminal to a 180-character air quality ritual and a 120Hz sky of colliding idea clouds — was built to feel sharp, tactile, and alive."}
+                : "HDC Company is an independent software studio based in Seoul. Every product — from an automated AI research archive and a 96-source market terminal to a 180-character air quality ritual and a 120Hz sky of colliding idea clouds — is designed and engineered in-house."}
             </p>
             <p className="zine-drag-hint mono">
               {lang === "ko"
@@ -252,14 +258,16 @@ export default function StudioChroniclePage() {
       <section id="chronicle" className="zine-section">
         <div className="zine-container">
           <div className="zine-col-label mono" style={{ marginBottom: 36 }}>
-            CHRONICLE / 2019 — 2026
+            {lang === "ko" ? "연혁 · 2019 — 2026" : "CHRONICLE · 2019 — 2026"}
           </div>
 
           <div className="zine-timeline">
             {CHRONICLE.map((row) => (
               <div key={row.year} className="zine-row">
-                <div className="zine-row-year hdc-font">{row.year}</div>
-                <div className="zine-row-tag mono">{row.tag}</div>
+                <div className="zine-row-meta">
+                  <div className="zine-row-year hdc-font">{row.year}</div>
+                  <div className="zine-row-tag mono">{row.tag}</div>
+                </div>
                 <div className="zine-row-content">
                   <h3>{lang === "ko" ? row.titleKo : row.titleEn}</h3>
                   <p>{lang === "ko" ? row.descKo : row.descEn}</p>
@@ -287,10 +295,14 @@ export default function StudioChroniclePage() {
               <span>{STUDIO.emailHello.toUpperCase()}</span>
               {copied ? <Check size={14} /> : <Copy size={14} />}
             </button>
-            <Link href="/press">PRESS KIT &amp; TYPEFACE ↗</Link>
-            <Link href="/">← BACK TO 3D ORBIT</Link>
+            <Link href="/press">
+              {lang === "ko" ? "프레스킷 & 서체 ↗" : "PRESS KIT & TYPEFACE ↗"}
+            </Link>
+            <Link href="/">
+              {lang === "ko" ? "← 3D 오르빗으로" : "← BACK TO 3D ORBIT"}
+            </Link>
             <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-              <ArrowUp size={14} /> TOP
+              <ArrowUp size={14} /> {lang === "ko" ? "맨 위로" : "TOP"}
             </a>
           </div>
 

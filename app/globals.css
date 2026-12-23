@@ -2028,22 +2028,31 @@ button {
 
 .zine-row {
   display: grid;
-  grid-template-columns: 110px 140px 1fr 110px;
+  grid-template-columns: 196px 1fr 110px;
   align-items: center;
-  gap: 24px;
-  padding: 34px 0;
+  gap: 28px;
+  padding: 36px 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
+.zine-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
 .zine-row-year {
-  font-size: 28px;
-  line-height: 1;
+  font-size: 26px;
+  line-height: 1.05;
+  white-space: nowrap;
 }
 
 .zine-row-tag {
   font-size: 11px;
   letter-spacing: 0.14em;
   color: rgba(0, 0, 0, 0.48);
+  white-space: nowrap;
 }
 
 .zine-row-content h3 {

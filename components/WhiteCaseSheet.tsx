@@ -151,7 +151,9 @@ export function WhiteCaseSheet({
               className="sheet-next-btn"
               onClick={() => onSelectApp(nextApp)}
             >
-              <span className="mono sheet-next-label">NEXT APP</span>
+              <span className="mono sheet-next-label">
+                {lang === "ko" ? "다음 앱" : "NEXT APP"}
+              </span>
               <span className="sheet-next-name">
                 {lang === "ko" ? nextApp.nameKo : nextApp.nameEn} →
               </span>
