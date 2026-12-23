@@ -153,7 +153,9 @@ export default function StudioChroniclePage() {
 
         <div className="zine-topbar-right">
           <button type="button" className="zine-pill-link mono" onClick={toggleLang}>
-            {lang === "ko" ? "EN" : "KR"}
+            <span style={{ opacity: lang === "ko" ? 1 : 0.35 }}>KR</span>
+            <span style={{ opacity: 0.28 }}>/</span>
+            <span style={{ opacity: lang === "en" ? 1 : 0.35 }}>EN</span>
           </button>
           <a href="#chronicle" className="zine-pill-dark mono">
             <span className="zine-blink-dot" />

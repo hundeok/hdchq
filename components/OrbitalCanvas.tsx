@@ -34,29 +34,26 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 centered = (vUv - 0.5) * uSize;
     float d = roundedBoxSDF(centered, uSize * 0.5, uRadius);
-    float mask = 1.0 - smoothstep(-0.015, 0.015, d);
+    float mask = 1.0 - smoothstep(-0.014, 0.014, d);
     if (mask < 0.01) discard;
 
     vec4 tex = texture2D(uMap, vUv);
-    // Subtle hover luminosity & hairline edge sheen
-    float edge = smoothstep(-0.06, 0.0, d) * 0.22;
-    vec3 col = tex.rgb * (0.94 + uHover * 0.12) + vec3(edge * (0.45 + uHover * 0.55));
+    float edge = smoothstep(-0.055, 0.0, d) * 0.2;
+    vec3 col = tex.rgb * (0.95 + uHover * 0.1) + vec3(edge * (0.4 + uHover * 0.55));
     gl_FragColor = vec4(col, mask * uOpacity);
   }
 `;
 
+// 14x1 segments: identical smooth horizontal curvature with 14x fewer triangles!
 function createCurvedCardGeometry(width: number, height: number, curveRadius: number) {
-  const geo = new THREE.PlaneGeometry(width, height, 24, 12);
+  const geo = new THREE.PlaneGeometry(width, height, 14, 1);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const angle = x / curveRadius;
-    const nx = Math.sin(angle) * curveRadius;
-    const nz = (Math.cos(angle) - 1.0) * curveRadius;
-    pos.setX(i, nx);
-    pos.setZ(i, nz);
+    pos.setX(i, Math.sin(angle) * curveRadius);
+    pos.setZ(i, (Math.cos(angle) - 1.0) * curveRadius);
   }
-  geo.computeVertexNormals();
   return geo;
 }
 
@@ -78,35 +75,35 @@ export function OrbitalCanvas({
     const container = mountRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
-    const isMobile = width < 768;
+    let width = container.clientWidth || window.innerWidth;
+    let height = container.clientHeight || window.innerHeight;
+    let isMobile = width < 768;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, isMobile ? 12.6 : 10.6);
+    const camera = new THREE.PerspectiveCamera(isMobile ? 46 : 40, width / height, 0.1, 60);
+    camera.position.set(0, 0, isMobile ? 7.6 : 10.6);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: "high-performance",
+      stencil: false,
+      depth: true,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
     const group = new THREE.Group();
-    // Signature diagonal architectural tilt (distinct from vertical corkscrew)
-    group.rotation.z = isMobile ? -0.06 : -0.11;
-    group.rotation.x = 0.08;
+    group.rotation.z = isMobile ? -0.05 : -0.1;
+    group.rotation.x = isMobile ? 0.04 : 0.08;
     scene.add(group);
 
-    const cardW = isMobile ? 2.3 : 2.68;
+    const cardW = isMobile ? 2.18 : 2.68;
     const cardH = cardW * (800 / 1280);
-    const orbitRadius = isMobile ? 3.6 : 4.6;
-    const verticalSpread = isMobile ? 1.05 : 1.15;
-    const sharedGeo = createCurvedCardGeometry(cardW, cardH, orbitRadius * 1.15);
+    const orbitRadius = isMobile ? 2.15 : 4.6;
+    const sharedGeo = createCurvedCardGeometry(cardW, cardH, orbitRadius * 1.2);
 
     const loader = new THREE.TextureLoader();
     const meshes: THREE.Mesh[] = [];
@@ -118,6 +115,7 @@ export function OrbitalCanvas({
       const tex = loader.load(card.image);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
       tex.generateMipmaps = false;
       textures.push(tex);
 
@@ -132,7 +130,7 @@ export function OrbitalCanvas({
           uHover: { value: 0 },
           uOpacity: { value: 1 },
           uSize: { value: new THREE.Vector2(cardW, cardH) },
-          uRadius: { value: 0.15 },
+          uRadius: { value: 0.14 },
         },
       });
       materials.push(mat);
@@ -152,6 +150,8 @@ export function OrbitalCanvas({
     let dragMoved = 0;
     let mouseNdcX = 0;
     let mouseNdcY = 0;
+    let pointerDirty = false;
+    let lastRaycastAt = 0;
     let hoveredIndex = -1;
     let lastActiveIndex = -1;
 
@@ -171,6 +171,12 @@ export function OrbitalCanvas({
       dragStartX = e.clientX;
       dragStartY = e.clientY;
       dragMoved = 0;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.set(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      pointerDirty = true;
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -178,12 +184,14 @@ export function OrbitalCanvas({
       mouseNdcX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouseNdcY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       pointer.set(mouseNdcX, mouseNdcY);
+      pointerDirty = true;
 
       if (isDragging && !pausedRef.current) {
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
         dragMoved += Math.abs(dx) + Math.abs(dy);
-        scrollTarget -= (dx * 0.0065 + dy * 0.004);
+        // Mobile vertical spiral responds primarily to natural thumb vertical swipe
+        scrollTarget += isMobile ? -dy * 0.0075 - dx * 0.003 : -(dx * 0.006 + dy * 0.0038);
         dragStartX = e.clientX;
         dragStartY = e.clientY;
       }
@@ -192,32 +200,42 @@ export function OrbitalCanvas({
     const onPointerUp = () => {
       if (!isDragging) return;
       isDragging = false;
-      if (dragMoved < 10 && hoveredIndex >= 0 && !pausedRef.current) {
-        onSelectRef.current(ORBITAL_CARDS[hoveredIndex]);
+      if (dragMoved < 10 && !pausedRef.current) {
+        // Immediate raycast on tap/click so mobile taps always select accurately
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(meshes, false);
+        if (hits.length > 0) {
+          const idx = hits[0].object.userData.index as number;
+          onSelectRef.current(ORBITAL_CARDS[idx]);
+        }
       }
     };
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
-      camera.aspect = w / h;
-      camera.position.z = w < 768 ? 12.6 : 10.6;
+      width = container.clientWidth || window.innerWidth;
+      height = container.clientHeight || window.innerHeight;
+      isMobile = width < 768;
+      camera.fov = isMobile ? 46 : 40;
+      camera.aspect = width / height;
+      camera.position.z = isMobile ? 7.6 : 10.6;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
+      renderer.setSize(width, height);
     };
 
     const dom = renderer.domElement;
     dom.addEventListener("wheel", onWheel, { passive: false });
     dom.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("resize", onResize);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     let rafId = 0;
     let lastTime = performance.now();
     const total = ORBITAL_CARDS.length;
     const angleStep = (Math.PI * 2) / total;
+    const spiralLoopHeight = 9.2;
 
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate);
@@ -229,57 +247,92 @@ export function OrbitalCanvas({
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Gentle ambient orbit when idle
+      // Gentle ambient motion when idle
       if (!isDragging && hoveredIndex === -1) {
-        scrollTarget += dt * 0.14;
+        scrollTarget += dt * (isMobile ? 0.16 : 0.13);
       }
 
-      scrollCurrent += (scrollTarget - scrollCurrent) * Math.min(1, dt * 6.5);
+      scrollCurrent += (scrollTarget - scrollCurrent) * Math.min(1, dt * 7.5);
 
-      // Smooth camera parallax
-      camera.position.x += (mouseNdcX * 0.42 - camera.position.x) * Math.min(1, dt * 4.0);
-      camera.position.y += (mouseNdcY * 0.28 - camera.position.y) * Math.min(1, dt * 4.0);
-      camera.lookAt(0, 0, 0);
+      // Subtle camera parallax (desktop only for extra smoothness on mobile)
+      if (!isMobile) {
+        camera.position.x += (mouseNdcX * 0.36 - camera.position.x) * Math.min(1, dt * 4.5);
+        camera.position.y += (mouseNdcY * 0.24 - camera.position.y) * Math.min(1, dt * 4.5);
+        camera.lookAt(0, 0, 0);
+      }
 
-      // Raycast hover
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(meshes, false);
-      hoveredIndex = hits.length > 0 ? (hits[0].object.userData.index as number) : -1;
-      dom.style.cursor = hoveredIndex >= 0 ? "pointer" : isDragging ? "grabbing" : "grab";
+      // Throttled raycasting: only run when pointer actually moved (<= ~16Hz) and not dragging
+      if (!isMobile && !isDragging && pointerDirty && now - lastRaycastAt > 60) {
+        lastRaycastAt = now;
+        pointerDirty = false;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(meshes, false);
+        hoveredIndex = hits.length > 0 ? (hits[0].object.userData.index as number) : -1;
+        dom.style.cursor = hoveredIndex >= 0 ? "pointer" : "grab";
+      } else if (isDragging) {
+        hoveredIndex = -1;
+        dom.style.cursor = "grabbing";
+      }
 
       let frontIndex = 0;
-      let maxZ = -Infinity;
+      let bestScore = -Infinity;
 
       for (let i = 0; i < total; i++) {
-        const theta = i * angleStep + scrollCurrent;
-        const x = Math.sin(theta) * orbitRadius;
-        const z = Math.cos(theta) * orbitRadius;
-        // Smooth wave-helix vertical offset (keeps cards balanced without clipping offscreen)
-        const y = Math.sin(theta * 1.0 + 0.4) * verticalSpread;
-
+        const mesh = meshes[i];
+        const mat = materials[i];
         const targetHover = i === hoveredIndex ? 1 : 0;
         hoverValues[i] += (targetHover - hoverValues[i]) * Math.min(1, dt * 10);
 
-        const pushOut = hoverValues[i] * 0.35;
-        const mesh = meshes[i];
-        mesh.position.set(
-          x + Math.sin(theta) * pushOut,
-          y,
-          z + Math.cos(theta) * pushOut
-        );
-        mesh.rotation.y = theta;
+        if (isMobile) {
+          // Dedicated Mobile Vertical 3D Helix Spiral!
+          const t = ((i / total + scrollCurrent * 0.12) % 1 + 1) % 1; // 0..1 continuous wrap
+          const y = (0.5 - t) * spiralLoopHeight;
+          const theta = (t - 0.5) * Math.PI * 2.4;
+          const x = Math.sin(theta) * orbitRadius * 0.72;
+          const z = Math.cos(theta) * orbitRadius * 0.85;
 
-        const depthNorm = (z + orbitRadius) / (2 * orbitRadius); // 0 back -> 1 front
-        const scale = 0.88 + depthNorm * 0.16 + hoverValues[i] * 0.06;
-        mesh.scale.setScalar(scale);
+          mesh.position.set(x, y, z);
+          mesh.rotation.y = theta * 0.72;
+          mesh.rotation.x = (y / spiralLoopHeight) * 0.18;
 
-        const mat = materials[i];
-        mat.uniforms.uHover.value = hoverValues[i];
-        mat.uniforms.uOpacity.value = 0.28 + Math.pow(depthNorm, 1.35) * 0.72;
+          const centerFocus = 1 - Math.min(1, Math.abs(y) / (spiralLoopHeight * 0.5));
+          const scale = 0.76 + centerFocus * 0.28;
+          mesh.scale.setScalar(scale);
 
-        if (z > maxZ) {
-          maxZ = z;
-          frontIndex = i;
+          mat.uniforms.uHover.value = centerFocus * 0.5;
+          mat.uniforms.uOpacity.value = Math.max(0.12, Math.pow(centerFocus, 0.9));
+
+          if (centerFocus > bestScore) {
+            bestScore = centerFocus;
+            frontIndex = i;
+          }
+        } else {
+          // Desktop 3D Tilted Orbital Ribbon
+          const theta = i * angleStep + scrollCurrent;
+          const x = Math.sin(theta) * orbitRadius;
+          const z = Math.cos(theta) * orbitRadius;
+          const y = Math.sin(theta + 0.4) * 1.15;
+
+          const pushOut = hoverValues[i] * 0.32;
+          mesh.position.set(
+            x + Math.sin(theta) * pushOut,
+            y,
+            z + Math.cos(theta) * pushOut
+          );
+          mesh.rotation.y = theta;
+          mesh.rotation.x = 0;
+
+          const depthNorm = (z + orbitRadius) / (2 * orbitRadius);
+          const scale = 0.88 + depthNorm * 0.16 + hoverValues[i] * 0.06;
+          mesh.scale.setScalar(scale);
+
+          mat.uniforms.uHover.value = hoverValues[i];
+          mat.uniforms.uOpacity.value = 0.28 + Math.pow(depthNorm, 1.35) * 0.72;
+
+          if (z > bestScore) {
+            bestScore = z;
+            frontIndex = i;
+          }
         }
       }
 

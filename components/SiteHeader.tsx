@@ -39,7 +39,9 @@ export function SiteHeader() {
             onClick={toggleLang}
             aria-label="Toggle language"
           >
-            {lang === "ko" ? "EN" : "KR"}
+            <span style={{ opacity: lang === "ko" ? 1 : 0.4 }}>KR</span>
+            <span style={{ opacity: 0.3 }}>/</span>
+            <span style={{ opacity: lang === "en" ? 1 : 0.4 }}>EN</span>
           </button>
           <button
             type="button"

@@ -74,7 +74,9 @@ export function StudioHud({
             onClick={toggleLang}
             aria-label="Toggle language"
           >
-            {lang === "ko" ? "EN" : "KR"}
+            <span className={lang === "ko" ? "lang-on" : "lang-off"}>KR</span>
+            <span className="lang-sep">/</span>
+            <span className={lang === "en" ? "lang-on" : "lang-off"}>EN</span>
           </button>
 
           <button
