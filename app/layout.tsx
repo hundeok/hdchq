@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SiteProvider } from "@/components/SiteProvider";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { AppShell } from "@/components/AppShell";
 import { STUDIO } from "@/data/apps";
 
 export const metadata: Metadata = {
@@ -59,9 +58,7 @@ export default function RootLayout({
       </head>
       <body>
         <SiteProvider>
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
+          <AppShell>{children}</AppShell>
         </SiteProvider>
       </body>
     </html>

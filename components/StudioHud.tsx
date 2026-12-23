@@ -1,0 +1,220 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, X } from "lucide-react";
+import { ARCHIVE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
+import type { OrbitalCardItem } from "@/data/cards";
+import { useSite } from "./SiteProvider";
+
+interface StudioHudProps {
+  mode: "orbit" | "index";
+  onModeChange: (m: "orbit" | "index") => void;
+  activeCard: OrbitalCardItem;
+  onSelectCard: (card: OrbitalCardItem) => void;
+  onSelectApp: (app: FlagshipApp) => void;
+}
+
+export function StudioHud({
+  mode,
+  onModeChange,
+  activeCard,
+  onSelectCard,
+  onSelectApp,
+}: StudioHudProps) {
+  const { lang, toggleLang } = useSite();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  return (
+    <>
+      {/* Top HUD */}
+      <header className="hud-top">
+        <div className="hud-brand">
+          <img
+            src="/brand/hdc-company-logo-transparent-white-outlined.svg"
+            alt="HDC Company"
+            className="hud-wordmark"
+          />
+          <span className="hud-slogan mono">Crafted for the curious.</span>
+        </div>
+
+        {/* Center orbit • index switcher with vertical slot-roll hover */}
+        <div className="view-switch mono" role="tablist" aria-label="Gallery view mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "orbit"}
+            className={`view-switch-btn ${mode === "orbit" ? "active" : ""}`}
+            onClick={() => onModeChange("orbit")}
+          >
+            <span className="roll-wrap">
+              <span className="roll-text">orbit</span>
+              <span className="roll-text clone" aria-hidden="true">orbit</span>
+            </span>
+          </button>
+          <span className="view-dot">•</span>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "index"}
+            className={`view-switch-btn ${mode === "index" ? "active" : ""}`}
+            onClick={() => onModeChange("index")}
+          >
+            <span className="roll-wrap">
+              <span className="roll-text">index</span>
+              <span className="roll-text clone" aria-hidden="true">index</span>
+            </span>
+          </button>
+        </div>
+
+        {/* Top-Right controls */}
+        <div className="hud-right">
+          <button
+            type="button"
+            className="hud-lang-pill mono"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+          >
+            {lang === "ko" ? "EN" : "KR"}
+          </button>
+
+          <button
+            type="button"
+            className="menu-pill"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open studio menu"
+          >
+            <span className="roll-wrap">
+              <span className="roll-text">menu •</span>
+              <span className="roll-text clone" aria-hidden="true">menu •</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      {/* Bottom HUD */}
+      <div className="hud-bottom">
+        <div className="hud-telemetry mono">
+          <span className="hdc-font" style={{ fontSize: 15, color: "#fff" }}>
+            {activeCard.index}
+          </span>
+          <span style={{ opacity: 0.4 }}>/</span>
+          <span className="hdc-font" style={{ fontSize: 15, opacity: 0.5 }}>
+            08
+          </span>
+          <span className="hud-sep">·</span>
+          <span>
+            {mode === "orbit"
+              ? lang === "ko"
+                ? "SCROLL / DRAG TO ORBIT"
+                : "SCROLL OR DRAG TO ORBIT"
+              : "HDC COMPANY · HDCHQ.COM"}
+          </span>
+        </div>
+
+        {/* Floating Active Project Pill (Orbit mode) */}
+        {mode === "orbit" && (
+          <button
+            type="button"
+            className="active-pill"
+            onClick={() => onSelectCard(activeCard)}
+          >
+            {activeCard.icon ? (
+              <img src={activeCard.icon} alt="" className="active-pill-icon" />
+            ) : (
+              <span className="active-pill-dot" style={{ background: activeCard.accent }} />
+            )}
+            <span className="active-pill-title">
+              {lang === "ko" ? activeCard.titleKo : activeCard.titleEn}
+            </span>
+            <span className="active-pill-cta mono">
+              {activeCard.status === "live"
+                ? "LIVE →"
+                : activeCard.status === "beta"
+                ? "BETA →"
+                : "OPEN →"}
+            </span>
+          </button>
+        )}
+
+        <div className="hud-bottom-right mono">
+          <Link href="/press" className="hud-press-link">
+            press kit &amp; typeface ↗
+          </Link>
+        </div>
+      </div>
+
+      {/* Spring White Full-Height Drawer */}
+      <div
+        className={`drawer-backdrop ${drawerOpen ? "open" : ""}`}
+        onClick={() => setDrawerOpen(false)}
+      >
+        <aside
+          className={`white-drawer ${drawerOpen ? "open" : ""}`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="drawer-top">
+            <img
+              src="/brand/hdc-company-logo-transparent-black-outlined.svg"
+              alt="HDC Company"
+              className="drawer-logo"
+            />
+            <button
+              type="button"
+              className="drawer-close"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <div className="drawer-section-label mono">FLAGSHIP APPS</div>
+          <nav className="drawer-apps">
+            {FLAGSHIP_APPS.map((app) => (
+              <button
+                key={app.slug}
+                type="button"
+                className="drawer-app-link"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  onSelectApp(app);
+                }}
+              >
+                <span className="hdc-font drawer-num">{app.index}</span>
+                <span>{lang === "ko" ? app.nameKo : app.nameEn}</span>
+              </button>
+            ))}
+          </nav>
+
+          <div className="drawer-divider" />
+
+          <div className="drawer-sublinks">
+            <Link href="/press" onClick={() => setDrawerOpen(false)}>
+              {lang === "ko" ? "프레스킷 & HDC Typeface" : "Press Kit & Typeface"}
+              <ArrowUpRight size={15} />
+            </Link>
+            {ARCHIVE_PROJECTS.map((item) => (
+              <a key={item.name} href={item.url} target="_blank" rel="noreferrer">
+                <span>
+                  {item.name} <em className="mono">({item.badge})</em>
+                </span>
+                <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </div>
+
+          <div className="drawer-footer mono">
+            <a href={`mailto:${STUDIO.emailHello}`}>{STUDIO.emailHello}</a>
+            <div className="drawer-footer-row">
+              <a href={STUDIO.githubUrl} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+              <span>© {new Date().getFullYear()} {STUDIO.legalName}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
