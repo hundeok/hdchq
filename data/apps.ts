@@ -280,10 +280,11 @@ export const FLAGSHIP_APPS: FlagshipApp[] = [
     platforms: [
       {
         key: "ios",
-        label: "iOS TestFlight",
+        label: "TestFlight Beta",
         status: "beta",
-        noteKo: "TestFlight Beta #2 진행 중",
-        noteEn: "TestFlight Beta #2 Active",
+        url: "mailto:hello@hdchq.com?subject=HEUREKA%20TestFlight%20Beta%20Access",
+        noteKo: "TestFlight 베타 신청",
+        noteEn: "Request TestFlight Beta",
       },
     ],
     pressBlurbKo:

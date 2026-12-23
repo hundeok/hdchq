@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteProvider } from "@/components/SiteProvider";
 import { AppShell } from "@/components/AppShell";
@@ -60,6 +61,7 @@ export default function RootLayout({
         <SiteProvider>
           <AppShell>{children}</AppShell>
         </SiteProvider>
+        <Analytics />
       </body>
     </html>
   );
