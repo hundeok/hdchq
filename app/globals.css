@@ -2410,3 +2410,169 @@ button {
   text-transform: lowercase;
   line-height: 1;
 }
+
+/* === Refined Awwwards-grade HUD Capsule, Hover-Reveal Pill & Spring Index === */
+.hud-capsule {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(14, 15, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.hud-capsule:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(18, 20, 27, 0.72);
+}
+
+.hud-capsule-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 11px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.hud-capsule-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-capsule-btn .roll-wrap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.hud-capsule-btn .roll-text {
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-capsule-btn .roll-text.clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.hud-capsule-btn:hover .roll-text {
+  transform: translateY(-100%);
+}
+
+.hud-capsule-div {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hud-menu-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: 0.8;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.hud-capsule-btn.is-menu:hover .hud-menu-dot {
+  transform: scale(1.45);
+  background: #22c55e;
+}
+
+/* Slimmer refined orbit • index switch */
+.view-switch {
+  height: 32px !important;
+  padding: 0 14px !important;
+  background: rgba(14, 15, 20, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Desktop hover-reveal bottom pill (hidden by default like pacomepertant.com) */
+.active-pill {
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .active-pill.is-idle {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+    pointer-events: none;
+  }
+
+  .active-pill.is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+}
+
+/* Reactive spring index list rows & smooth cursor preview */
+@keyframes indexRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.index-row {
+  animation: indexRowIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 0.28s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease !important;
+}
+
+.index-row.is-hovered {
+  transform: translateX(12px);
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.index-row-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  opacity: 0.45;
+}
+
+.index-row.is-hovered .index-row-arrow {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+
+.cursor-preview {
+  opacity: 0;
+  scale: 0.92;
+  transition: opacity 0.24s ease, scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.cursor-preview.is-visible {
+  opacity: 1;
+  scale: 1;
+}

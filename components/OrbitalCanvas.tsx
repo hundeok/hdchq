@@ -7,6 +7,7 @@ import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
 interface OrbitalCanvasProps {
   paused: boolean;
   onActiveChange: (card: OrbitalCardItem) => void;
+  onHoverChange?: (card: OrbitalCardItem | null) => void;
   onSelectCard: (card: OrbitalCardItem) => void;
 }
 
@@ -60,15 +61,18 @@ function createCurvedCardGeometry(width: number, height: number, curveRadius: nu
 export const OrbitalCanvas = memo(function OrbitalCanvas({
   paused,
   onActiveChange,
+  onHoverChange,
   onSelectCard,
 }: OrbitalCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(paused);
   const onActiveRef = useRef(onActiveChange);
+  const onHoverRef = useRef(onHoverChange);
   const onSelectRef = useRef(onSelectCard);
 
   pausedRef.current = paused;
   onActiveRef.current = onActiveChange;
+  onHoverRef.current = onHoverChange;
   onSelectRef.current = onSelectCard;
 
   useEffect(() => {
@@ -153,7 +157,9 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
     let pointerDirty = false;
     let lastRaycastAt = 0;
     let hoveredIndex = -1;
+    let lastReportedHover = -1;
     let lastActiveIndex = -1;
+    let anyHover = 0;
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-99, -99);
@@ -218,15 +224,26 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
       isMobile = width < 768;
       camera.fov = isMobile ? 46 : 40;
       camera.aspect = width / height;
-      camera.position.z = isMobile ? 7.6 : 10.6;
+      camera.position.z = isMobile ? 7.6 : 12.6;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height);
     };
 
+    const onPointerLeave = () => {
+      hoveredIndex = -1;
+      pointer.set(-99, -99);
+      pointerDirty = false;
+      if (lastReportedHover !== -1) {
+        lastReportedHover = -1;
+        onHoverRef.current?.(null);
+      }
+    };
+
     const dom = renderer.domElement;
     dom.addEventListener("wheel", onWheel, { passive: false });
     dom.addEventListener("pointerdown", onPointerDown);
+    dom.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
@@ -252,17 +269,20 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
         scrollTarget += dt * (isMobile ? 0.16 : 0.13);
       }
 
-      scrollCurrent += (scrollTarget - scrollCurrent) * Math.min(1, dt * 7.5);
+      const vel = scrollTarget - scrollCurrent;
+      scrollCurrent += vel * Math.min(1, dt * 7.5);
 
-      // Subtle camera parallax (desktop only for extra smoothness on mobile)
+      // Subtle camera parallax + elastic velocity banking (desktop)
       if (!isMobile) {
-        camera.position.x += (mouseNdcX * 0.36 - camera.position.x) * Math.min(1, dt * 4.5);
-        camera.position.y += (mouseNdcY * 0.24 - camera.position.y) * Math.min(1, dt * 4.5);
+        camera.position.x += (mouseNdcX * 0.48 - camera.position.x) * Math.min(1, dt * 4.5);
+        camera.position.y += (mouseNdcY * 0.3 - camera.position.y) * Math.min(1, dt * 4.5);
         camera.lookAt(0, 0, 0);
+        const targetBank = -0.1 + Math.max(-0.055, Math.min(0.055, vel * 0.08));
+        group.rotation.z += (targetBank - group.rotation.z) * Math.min(1, dt * 6);
       }
 
-      // Throttled raycasting: only run when pointer actually moved (<= ~16Hz) and not dragging
-      if (!isMobile && !isDragging && pointerDirty && now - lastRaycastAt > 60) {
+      // Throttled raycasting: only run when pointer actually moved (<= ~20Hz) and not dragging
+      if (!isMobile && !isDragging && pointerDirty && now - lastRaycastAt > 48) {
         lastRaycastAt = now;
         pointerDirty = false;
         raycaster.setFromCamera(pointer, camera);
@@ -273,6 +293,13 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
         hoveredIndex = -1;
         dom.style.cursor = "grabbing";
       }
+
+      if (hoveredIndex !== lastReportedHover) {
+        lastReportedHover = hoveredIndex;
+        onHoverRef.current?.(hoveredIndex >= 0 ? ORBITAL_CARDS[hoveredIndex] : null);
+      }
+
+      anyHover += ((hoveredIndex >= 0 ? 1 : 0) - anyHover) * Math.min(1, dt * 8.5);
 
       let frontIndex = 0;
       let bestScore = -Infinity;
@@ -313,21 +340,23 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
           const z = Math.cos(theta) * orbitRadius;
           const y = Math.sin(theta + 0.4) * 1.15;
 
-          const pushOut = hoverValues[i] * 0.32;
+          const pushOut = hoverValues[i] * 0.62;
           mesh.position.set(
             x + Math.sin(theta) * pushOut,
-            y,
+            y + hoverValues[i] * 0.14,
             z + Math.cos(theta) * pushOut
           );
           mesh.rotation.y = theta;
-          mesh.rotation.x = 0;
+          mesh.rotation.x = -hoverValues[i] * 0.04;
 
           const depthNorm = (z + orbitRadius) / (2 * orbitRadius);
-          const scale = 0.88 + depthNorm * 0.16 + hoverValues[i] * 0.06;
+          const scale = 0.88 + depthNorm * 0.16 + hoverValues[i] * 0.09;
           mesh.scale.setScalar(scale);
 
+          const baseOpacity = 0.3 + Math.pow(depthNorm, 1.3) * 0.7;
+          const dimFactor = 1 - anyHover * (1 - hoverValues[i]) * 0.46;
           mat.uniforms.uHover.value = hoverValues[i];
-          mat.uniforms.uOpacity.value = 0.28 + Math.pow(depthNorm, 1.35) * 0.72;
+          mat.uniforms.uOpacity.value = Math.min(1, baseOpacity * dimFactor + hoverValues[i] * 0.22);
 
           if (z > bestScore) {
             bestScore = z;
@@ -351,6 +380,7 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
       cancelAnimationFrame(rafId);
       dom.removeEventListener("wheel", onWheel);
       dom.removeEventListener("pointerdown", onPointerDown);
+      dom.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("resize", onResize);

@@ -13,6 +13,7 @@ export default function HomePage() {
   const router = useRouter();
   const [mode, setMode] = useState<"orbit" | "index">("orbit");
   const [activeCard, setActiveCard] = useState<OrbitalCardItem>(ORBITAL_CARDS[0]);
+  const [hoveredCard, setHoveredCard] = useState<OrbitalCardItem | null>(null);
   const [selectedApp, setSelectedApp] = useState<FlagshipApp | null>(null);
 
   const handleSelectCard = (card: OrbitalCardItem) => {
@@ -37,6 +38,7 @@ export default function HomePage() {
         <OrbitalCanvas
           paused={mode !== "orbit" || selectedApp !== null}
           onActiveChange={setActiveCard}
+          onHoverChange={setHoveredCard}
           onSelectCard={handleSelectCard}
         />
       </div>
@@ -49,6 +51,7 @@ export default function HomePage() {
         mode={mode}
         onModeChange={setMode}
         activeCard={activeCard}
+        hoveredCard={hoveredCard}
         onSelectCard={handleSelectCard}
         onSelectApp={(app) => setSelectedApp(app)}
       />

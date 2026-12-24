@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
-import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, getAppBySlug, type FlagshipApp } from "@/data/apps";
+import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
 import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
 import { PlatformBadges } from "./PlatformIcon";
 import { useSite } from "./SiteProvider";
@@ -12,6 +12,7 @@ interface StudioHudProps {
   mode: "orbit" | "index";
   onModeChange: (m: "orbit" | "index") => void;
   activeCard: OrbitalCardItem;
+  hoveredCard: OrbitalCardItem | null;
   onSelectCard: (card: OrbitalCardItem) => void;
   onSelectApp: (app: FlagshipApp) => void;
 }
@@ -20,6 +21,7 @@ export function StudioHud({
   mode,
   onModeChange,
   activeCard,
+  hoveredCard,
   onSelectCard,
   onSelectApp,
 }: StudioHudProps) {
@@ -77,28 +79,36 @@ export function StudioHud({
           </button>
         </div>
 
-        {/* Top-Right controls */}
+        {/* Top-Right unified razor-thin glass capsule */}
         <div className="hud-right">
-          <button
-            type="button"
-            className="hud-lang-pill mono"
-            onClick={toggleLang}
-            aria-label="Toggle language"
-          >
-            {lang === "ko" ? "KR" : "EN"}
-          </button>
-
-          <button
-            type="button"
-            className="menu-pill"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open studio menu"
-          >
-            <span className="roll-wrap">
-              <span className="roll-text">menu •</span>
-              <span className="roll-text clone" aria-hidden="true">menu •</span>
-            </span>
-          </button>
+          <div className="hud-capsule mono">
+            <button
+              type="button"
+              className="hud-capsule-btn"
+              onClick={toggleLang}
+              aria-label="Toggle language"
+            >
+              <span className="roll-wrap">
+                <span className="roll-text">{lang === "ko" ? "KR" : "EN"}</span>
+                <span className="roll-text clone" aria-hidden="true">
+                  {lang === "ko" ? "KR" : "EN"}
+                </span>
+              </span>
+            </button>
+            <span className="hud-capsule-div" aria-hidden="true" />
+            <button
+              type="button"
+              className="hud-capsule-btn is-menu"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open studio menu"
+            >
+              <span className="roll-wrap">
+                <span className="roll-text">menu</span>
+                <span className="roll-text clone" aria-hidden="true">menu</span>
+              </span>
+              <span className="hud-menu-dot" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -122,39 +132,34 @@ export function StudioHud({
           </span>
         </div>
 
-        {/* Floating Active Project Pill (Orbit mode) */}
-        {mode === "orbit" && (
-          <button
-            type="button"
-            className="active-pill"
-            onClick={() => onSelectCard(activeCard)}
-          >
-            {activeCard.icon ? (
-              <img src={activeCard.icon} alt="" className="active-pill-icon" />
-            ) : (
-              <span className="active-pill-dot" style={{ background: activeCard.accent }} />
-            )}
-            <span className="active-pill-title">
-              {lang === "ko" ? activeCard.titleKo : activeCard.titleEn}
-            </span>
-            {activeCard.appSlug && getAppBySlug(activeCard.appSlug) && (
-              <PlatformBadges
-                platforms={getAppBySlug(activeCard.appSlug)!.platforms}
-                size={12}
-                variant="dark"
-                compact
-              />
-            )}
-            <span className="active-pill-cta mono" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <span
-                className={`live-corner-dot ${
-                  activeCard.status === "live" ? "is-live" : "is-beta"
-                }`}
-              />
-              <span>→</span>
-            </span>
-          </button>
-        )}
+        {/* Floating Active Project Pill — desktop: hidden until card hovered (pacomepertant style); mobile: visible */}
+        {mode === "orbit" && (() => {
+          const pillCard = hoveredCard ?? activeCard;
+          return (
+            <button
+              type="button"
+              className={`active-pill ${hoveredCard ? "is-revealed" : "is-idle"}`}
+              onClick={() => onSelectCard(pillCard)}
+            >
+              {pillCard.icon ? (
+                <img src={pillCard.icon} alt="" className="active-pill-icon" />
+              ) : (
+                <span className="active-pill-dot" style={{ background: pillCard.accent }} />
+              )}
+              <span className="active-pill-title">
+                {lang === "ko" ? pillCard.titleKo : pillCard.titleEn}
+              </span>
+              <span className="active-pill-cta mono" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span
+                  className={`live-corner-dot ${
+                    pillCard.status === "live" ? "is-live" : "is-beta"
+                  }`}
+                />
+                <span>→</span>
+              </span>
+            </button>
+          );
+        })()}
 
         <div className="hud-bottom-right mono">
           <Link href="/studio" className="hud-press-link">
