@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
-import { ARCHIVE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
-import type { OrbitalCardItem } from "@/data/cards";
+import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
+import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
 import { useSite } from "./SiteProvider";
 
 interface StudioHudProps {
@@ -27,10 +27,11 @@ export function StudioHud({
 
   // Pre-decode tiny 96px pill icons once so switching active cards has 0ms main-thread hitch
   useEffect(() => {
-    ["arxiv", "feedx", "zoomair", "heureka"].forEach((slug) => {
+    ORBITAL_CARDS.forEach((card) => {
+      if (!card.icon) return;
       const img = new Image();
       img.decoding = "async";
-      img.src = `/apps/${slug}/icon-sm.png`;
+      img.src = card.icon;
     });
   }, []);
 
@@ -108,7 +109,7 @@ export function StudioHud({
           </span>
           <span style={{ opacity: 0.4 }}>/</span>
           <span className="hdc-font" style={{ fontSize: 15, opacity: 0.5 }}>
-            08
+            {String(ORBITAL_CARDS.length).padStart(2, "0")}
           </span>
           <span className="hud-sep">·</span>
           <span>
@@ -212,14 +213,23 @@ export function StudioHud({
               {lang === "ko" ? "프레스킷 & HDC Typeface" : "Press Kit & Typeface"}
               <ArrowUpRight size={15} />
             </Link>
-            {ARCHIVE_PROJECTS.map((item) => (
-              <a key={item.name} href={item.url} target="_blank" rel="noreferrer">
-                <span>
-                  {item.name} <em className="mono">({item.badge})</em>
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
-            ))}
+            {PIPELINE_PROJECTS.map((item) =>
+              item.url ? (
+                <a key={item.name} href={item.url} target="_blank" rel="noreferrer">
+                  <span>
+                    {item.name} <em className="mono">({item.badge})</em>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </a>
+              ) : (
+                <Link key={item.name} href="/studio#pipeline" onClick={() => setDrawerOpen(false)}>
+                  <span>
+                    {item.name} <em className="mono">({item.badge})</em>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              )
+            )}
           </div>
 
           <div className="drawer-footer mono">

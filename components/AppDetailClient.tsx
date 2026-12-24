@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
+import { ORBITAL_CARDS } from "@/data/cards";
 import { useSite } from "./SiteProvider";
 
 export function AppDetailClient({ app }: { app: FlagshipApp }) {
   const { lang } = useSite();
   const others = FLAGSHIP_APPS.filter((a) => a.slug !== app.slug);
+  const heroCard = ORBITAL_CARDS.find((c) => c.appSlug === app.slug);
 
   return (
     <>
@@ -97,7 +99,13 @@ export function AppDetailClient({ app }: { app: FlagshipApp }) {
                 minHeight: 380,
               }}
             >
-              {app.shotAspect === "landscape" ? (
+              {app.shots.length === 0 && heroCard ? (
+                <img
+                  src={heroCard.image}
+                  alt={`${app.nameEn} showcase`}
+                  className="shot-landscape"
+                />
+              ) : app.shotAspect === "landscape" ? (
                 <img
                   src={app.shots[0]}
                   alt={`${app.nameEn} screenshot`}

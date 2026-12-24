@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUp, Check, Copy } from "lucide-react";
-import { STUDIO } from "@/data/apps";
+import { PIPELINE_PROJECTS, STUDIO } from "@/data/apps";
 import { useSite } from "@/components/SiteProvider";
 
 interface DraggableBadgeProps {
@@ -58,16 +58,16 @@ const FLOATING_BACK = [
   { src: "/cards/02_feedx.jpg", cls: "fb-3", shape: "wide", path: "drift-ne-low", dur: "28s", delay: "-6s", spin: "spin-c", spinDur: "19s" },
   { src: "/apps/heureka/shot-1.png", cls: "fb-4", shape: "disc", path: "drift-up-r", dur: "19s", delay: "-14s", spin: "spin-a", spinDur: "13s" },
   { src: "/apps/arxiv/icon.png", cls: "fb-5", shape: "icon", path: "drift-nw", dur: "13s", delay: "-2s", spin: "spin-b", spinDur: "9s" },
-  { src: "/cards/05_zoomair_dex.jpg", cls: "fb-6", shape: "disc", path: "drift-ne", dur: "34s", delay: "-21s", spin: "spin-c", spinDur: "22s" },
+  { src: "/cards/08_hypechimp.jpg", cls: "fb-6", shape: "disc", path: "drift-ne", dur: "34s", delay: "-21s", spin: "spin-c", spinDur: "22s" },
   { src: "/apps/heureka/shot-2.png", cls: "fb-7", shape: "tall", path: "drift-up-l", dur: "25s", delay: "-8s", spin: "spin-a", spinDur: "16s" },
-  { src: "/apps/feedx/icon.png", cls: "fb-8", shape: "icon", path: "drift-ne-low", dur: "15s", delay: "-10s", spin: "spin-b", spinDur: "10s" },
-  { src: "/cards/03_feedx_signals.jpg", cls: "fb-9", shape: "wide", path: "drift-nw", dur: "38s", delay: "-29s", spin: "spin-c", spinDur: "24s" },
+  { src: "/apps/noonchit/icon.png", cls: "fb-8", shape: "icon", path: "drift-ne-low", dur: "15s", delay: "-10s", spin: "spin-b", spinDur: "10s" },
+  { src: "/cards/11_1440x3440.jpg", cls: "fb-9", shape: "wide", path: "drift-nw", dur: "38s", delay: "-29s", spin: "spin-c", spinDur: "24s" },
 ];
 
 const FLOATING_FRONT = [
-  { src: "/cards/04_zoomair.jpg", cls: "ff-1", shape: "disc", path: "drift-ne", dur: "21s", delay: "-16s", spin: "spin-b", spinDur: "12s" },
+  { src: "/cards/03_zoomair.jpg", cls: "ff-1", shape: "disc", path: "drift-ne", dur: "21s", delay: "-16s", spin: "spin-b", spinDur: "12s" },
   { src: "/apps/heureka/icon.png", cls: "ff-2", shape: "disc", path: "drift-up-r", dur: "14s", delay: "-4s", spin: "spin-a", spinDur: "8.5s" },
-  { src: "/cards/06_heureka.jpg", cls: "ff-3", shape: "wide", path: "drift-nw", dur: "29s", delay: "-19s", spin: "spin-c", spinDur: "17s" },
+  { src: "/cards/04_heureka.jpg", cls: "ff-3", shape: "wide", path: "drift-nw", dur: "29s", delay: "-19s", spin: "spin-c", spinDur: "17s" },
 ];
 
 const CHRONICLE = [
@@ -280,6 +280,42 @@ export default function StudioChroniclePage() {
                     initialY={row.badge.y}
                     size={row.badge.size}
                   />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pipeline & Lab (Upcoming / Prototypes) */}
+      <section id="pipeline" className="zine-section">
+        <div className="zine-container">
+          <div className="zine-col-label mono" style={{ marginBottom: 32 }}>
+            {lang === "ko" ? "파이프라인 & 랩 · ONBOARDING READY" : "PIPELINE & LAB · ONBOARDING READY"}
+          </div>
+          <div className="zine-timeline">
+            {PIPELINE_PROJECTS.map((proj) => (
+              <div key={proj.name} className="zine-row">
+                <div className="zine-row-meta">
+                  <div className="zine-row-year hdc-font" style={{ fontSize: 22 }}>
+                    {proj.year}
+                  </div>
+                  <div className="zine-row-tag mono">{proj.badge}</div>
+                </div>
+                <div className="zine-row-content">
+                  <h3>
+                    {proj.url ? (
+                      <a href={proj.url} target="_blank" rel="noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                        {proj.name} ↗
+                      </a>
+                    ) : (
+                      proj.name
+                    )}
+                  </h3>
+                  <p>{lang === "ko" ? proj.descriptionKo : proj.descriptionEn}</p>
+                </div>
+                <div className="zine-row-art mono" style={{ fontSize: 12, opacity: 0.55 }}>
+                  {lang === "ko" ? proj.categoryKo : proj.categoryEn}
                 </div>
               </div>
             ))}

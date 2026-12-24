@@ -1,0 +1,31 @@
+{
+  "studio": "HDC Company",
+  "hq": "https://hdchq.com",
+  "updatedAt": "2026-12-24",
+  "mainPortfolio": [
+    { "index": "01", "slug": "arxiv", "name": "ArXiv Research Desk", "localPath": "/Users/hdchom4/.gemini/antigravity/scratch/arxiv-translator", "appleId": "6843999290", "androidPkg": "com.hundeok.arxivdesk", "webUrl": "https://arxiv-ai-blog.vercel.app" },
+    { "index": "02", "slug": "feedx", "name": "FeedX", "localPath": "/Users/hdchom4/Documents/Playground/dev/feedx", "iosPath": "/Users/hdchom4/Documents/Playground/dev/feedx_ios", "appleId": "6843986331", "androidPkg": "com.hundeok.feedx", "webUrl": "https://feedx-ten.vercel.app" },
+    { "index": "03", "slug": "zoomair", "name": "숨줌 (Zoom Air)", "localPath": "/Users/hdchom4/dev/zoom_air_gemini", "appleId": "6844007448" },
+    { "index": "04", "slug": "heureka", "name": "HEUREKA: Idea Sky", "localPath": "/Users/hdchom4/dev/HEUREKA_gemini", "appleId": "6849515806" },
+    { "index": "05", "slug": "tradesniper", "name": "TradeSniper", "localPath": "/Users/hdchom4/dev/trade_ui_grok", "webPath": "/Users/hdchom4/dev/trade_sniper_web", "appleId": "6842867488", "webUrl": "https://trade-sniper-web.vercel.app" },
+    { "index": "06", "slug": "macrosniper", "name": "Macro Sniper", "localPath": "/Users/hdchom4/dev/macro_sniper", "platform": "macOS Standalone" },
+    { "index": "07", "slug": "tickjack", "name": "TickJack", "localPath": "/Users/hdchom4/dev/tick_jack", "appleId": "6793008584", "androidPkg": "com.hundeok.tickjack", "webUrl": "https://tickjack-landing.vercel.app" },
+    { "index": "08", "slug": "hypechimp", "name": "HypeChimp", "localPath": "/Users/hdchom4/dev/hypechimp", "appleId": "6753946634", "androidPkg": "com.hundeok.hypechimp", "webUrl": "https://hypechimp-landing.vercel.app" },
+    { "index": "09", "slug": "antfolio", "name": "Antfolio", "localPath": "/Users/hdchom4/dev/antfolio", "appleId": "6752892146", "androidPkg": "com.hundeok.antfolio", "webUrl": "https://antfolio-landing.vercel.app" },
+    { "index": "10", "slug": "noonchit", "name": "Noonchit", "localPath": "/Users/hdchom4/dev/noonchit", "appleId": "6746411569", "androidPkg": "com.hundeok.noonchit", "webUrl": "https://www.noonchit.com" },
+    { "index": "11", "slug": "1440x3440", "name": "1440×3440", "localPath": "/Users/hdchom4/dev/portrait_frame", "webUrl": "https://1440x3440.vercel.app" },
+    { "index": "12", "slug": "tradingbible", "name": "Trading Bible Series", "repo": "hundeok/trading-bible-series", "webUrl": "https://trading-bible-series.vercel.app" }
+  ],
+  "pipelineLab": [
+    { "slug": "griddotdiary", "name": "Grid Dot Diary", "localPath": "/Users/hdchom4/dev/griddotdiary", "status": "prototype" },
+    { "slug": "kwhale", "name": "K-Whale", "localPath": "/Users/hdchom4/dev/kwhale", "androidPkg": "com.hundeok.kwhale", "webUrl": "https://kwhalewebgpt.vercel.app", "status": "beta" },
+    { "slug": "quotebug", "name": "QuoteBug", "status": "draft" },
+    { "slug": "tinytycoon", "name": "Tiny Tycoon", "localPath": "/Users/hdchom4/dev/tinytycoon", "status": "prototype" },
+    { "slug": "tradingviewcl", "name": "TradingView CL", "localPath": "/Users/hdchom4/dev/tradingview_cl", "status": "prototype" }
+  ],
+  "pendingFromOtherMachine": [
+    { "name": "Mindit", "androidPkg": "com.hundeok.mindit", "note": "Other machine — onboard later" },
+    { "name": "Chatrix (채트릭스)", "note": "Other machine — onboard later" },
+    { "name": "Omok GOAT (오목고트)", "repo": "hundeok/omok_goat", "note": "Other machine — onboard later" }
+  ]
+}

@@ -129,17 +129,19 @@ export function WhiteCaseSheet({
           </div>
 
           {/* Real Screenshots Grid */}
-          <div
-            className={`sheet-shots-grid ${
-              app.shotAspect === "landscape" ? "is-landscape" : "is-portrait"
-            }`}
-          >
-            {app.shots.map((s, idx) => (
-              <div key={s} className="sheet-shot-frame">
-                <img src={s} alt={`${app.nameEn} screen ${idx + 1}`} />
-              </div>
-            ))}
-          </div>
+          {app.shots.length > 0 && (
+            <div
+              className={`sheet-shots-grid ${
+                app.shotAspect === "landscape" ? "is-landscape" : "is-portrait"
+              }`}
+            >
+              {app.shots.map((s, idx) => (
+                <div key={s} className="sheet-shot-frame">
+                  <img src={s} alt={`${app.nameEn} screen ${idx + 1}`} />
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Next App Footer */}
           <div className="sheet-next">
