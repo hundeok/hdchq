@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { getAppBySlug } from "@/data/apps";
 import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
+import { PlatformBadges } from "./PlatformIcon";
 import { useSite } from "./SiteProvider";
 
 interface IndexListViewProps {
@@ -22,6 +24,7 @@ export function IndexListView({ onSelectCard }: IndexListViewProps) {
       <div className="index-list-inner">
         {ORBITAL_CARDS.map((card) => {
           const isDimmed = hovered !== null && hovered.id !== card.id;
+          const app = card.appSlug ? getAppBySlug(card.appSlug) : undefined;
           return (
             <button
               key={card.id}
@@ -36,7 +39,7 @@ export function IndexListView({ onSelectCard }: IndexListViewProps) {
                 {lang === "ko" ? card.titleKo : card.titleEn}
               </span>
               <span className="index-row-meta mono">
-                <span>{lang === "ko" ? card.categoryKo : card.categoryEn}</span>
+                {app && <PlatformBadges platforms={app.platforms} size={14} variant="dark" />}
                 <ArrowUpRight size={16} />
               </span>
             </button>

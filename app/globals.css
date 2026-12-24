@@ -2231,3 +2231,81 @@ button {
     height: 130px;
   }
 }
+
+/* === Official Platform Vector Badges === */
+.plat-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plat-badges.is-compact {
+  gap: 4px;
+}
+
+.plat-icon-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.plat-badges.is-compact .plat-icon-chip {
+  width: 22px;
+  height: 22px;
+}
+
+.plat-badges.is-dark .plat-icon-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.plat-badges.is-light .plat-icon-chip {
+  background: rgba(10, 12, 16, 0.06);
+  border: 1px solid rgba(10, 12, 16, 0.12);
+  color: rgba(10, 12, 16, 0.85);
+}
+
+.plat-icon-chip.status-beta,
+.plat-icon-chip.status-in_review {
+  opacity: 0.72;
+}
+
+.plat-icon-chip.status-coming_soon {
+  opacity: 0.36;
+}
+
+.plat-mini-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1.5px solid #08080a;
+}
+
+.plat-badges.is-light .plat-mini-dot {
+  border-color: #ffffff;
+}
+
+.plat-mini-dot.status-live {
+  background: #22c55e;
+}
+
+.plat-mini-dot.status-in_review {
+  background: #f59e0b;
+}
+
+.plat-mini-dot.status-beta {
+  background: #38bdf8;
+}
+
+.plat-mini-dot.status-coming_soon {
+  background: #64748b;
+}

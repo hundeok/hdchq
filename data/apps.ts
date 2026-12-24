@@ -1,6 +1,6 @@
 import storeStatus from "./store-status.json";
 
-export type PlatformKey = "web" | "ios" | "macos" | "android";
+export type PlatformKey = "web" | "ios" | "macos" | "android" | "windows";
 export type PlatformStatus = "live" | "in_review" | "beta" | "coming_soon";
 
 type SyncedPlatform = {
@@ -23,7 +23,7 @@ function hydratePlatforms(slug: string, base: PlatformLink[]): PlatformLink[] {
   if (!synced) return base;
 
   return base.map((p) => {
-    if (p.key === "web") return p;
+    if (p.key === "web" || p.key === "windows") return p;
     const live = synced[p.key];
     if (!live) return p;
 

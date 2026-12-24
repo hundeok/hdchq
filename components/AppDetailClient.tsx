@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
 import { ORBITAL_CARDS } from "@/data/cards";
+import { PlatformBadges, PlatformIcon } from "./PlatformIcon";
 import { useSite } from "./SiteProvider";
 
 export function AppDetailClient({ app }: { app: FlagshipApp }) {
@@ -51,11 +52,13 @@ export function AppDetailClient({ app }: { app: FlagshipApp }) {
                   rel="noreferrer"
                   className={p.key === "ios" ? "btn btn-primary" : "btn btn-secondary"}
                 >
+                  <PlatformIcon platform={p.key} size={15} />
                   <span>{p.label}</span>
                   <ArrowUpRight size={15} />
                 </a>
               ) : (
                 <span key={p.key} className="platform-badge mono">
+                  <PlatformIcon platform={p.key} size={14} />
                   <span className={`status-dot ${p.status}`} />
                   <span>
                     {p.label} · {lang === "ko" ? p.noteKo : p.noteEn}
@@ -162,8 +165,9 @@ export function AppDetailClient({ app }: { app: FlagshipApp }) {
                     <div style={{ fontWeight: 600, fontSize: 16 }}>
                       {lang === "ko" ? other.nameKo : other.nameEn}
                     </div>
-                    <div className="craft-app-tag mono" style={{ marginTop: 2 }}>
-                      {other.index} · {other.displayKey}
+                    <div className="craft-app-tag mono" style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 8 }}>
+                      <span>{other.index}</span>
+                      <PlatformBadges platforms={other.platforms} size={12} variant="dark" compact />
                     </div>
                   </div>
                 </div>

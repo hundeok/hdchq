@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, X } from "lucide-react";
 import { FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
 import { ORBITAL_CARDS } from "@/data/cards";
+import { PlatformIcon } from "./PlatformIcon";
 import { useSite } from "./SiteProvider";
 
 interface WhiteCaseSheetProps {
@@ -96,11 +97,13 @@ export function WhiteCaseSheet({
                     p.key === "ios" ? "sheet-btn sheet-btn-dark" : "sheet-btn sheet-btn-light"
                   }
                 >
+                  <PlatformIcon platform={p.key} size={15} />
                   <span>{p.label}</span>
                   <ArrowUpRight size={15} />
                 </a>
               ) : (
                 <span key={p.key} className="sheet-status-pill mono">
+                  <PlatformIcon platform={p.key} size={14} />
                   <span className={`status-dot ${p.status}`} />
                   <span>
                     {p.label} · {lang === "ko" ? p.noteKo : p.noteEn}

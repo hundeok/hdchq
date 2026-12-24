@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
-import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
+import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, getAppBySlug, type FlagshipApp } from "@/data/apps";
 import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
+import { PlatformBadges } from "./PlatformIcon";
 import { useSite } from "./SiteProvider";
 
 interface StudioHudProps {
@@ -136,6 +137,14 @@ export function StudioHud({
             <span className="active-pill-title">
               {lang === "ko" ? activeCard.titleKo : activeCard.titleEn}
             </span>
+            {activeCard.appSlug && getAppBySlug(activeCard.appSlug) && (
+              <PlatformBadges
+                platforms={getAppBySlug(activeCard.appSlug)!.platforms}
+                size={12}
+                variant="dark"
+                compact
+              />
+            )}
             <span className="active-pill-cta mono">
               {activeCard.status === "live"
                 ? "LIVE →"
@@ -197,7 +206,10 @@ export function StudioHud({
                 }}
               >
                 <span className="hdc-font drawer-num">{app.index}</span>
-                <span>{lang === "ko" ? app.nameKo : app.nameEn}</span>
+                <span style={{ flex: 1, textAlign: "left" }}>
+                  {lang === "ko" ? app.nameKo : app.nameEn}
+                </span>
+                <PlatformBadges platforms={app.platforms} size={12} variant="light" compact />
               </button>
             ))}
           </nav>
