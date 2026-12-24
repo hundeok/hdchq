@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { PIPELINE_PROJECTS, FLAGSHIP_APPS, STUDIO, type FlagshipApp } from "@/data/apps";
 import { ORBITAL_CARDS, type OrbitalCardItem } from "@/data/cards";
 import { PlatformBadges } from "./PlatformIcon";
+import { ReactiveLogoMark } from "./ReactiveLogoMark";
 import { useSite } from "./SiteProvider";
 
 interface StudioHudProps {
@@ -42,7 +43,8 @@ export function StudioHud({
     <>
       {/* Top HUD */}
       <header className="hud-top">
-        <div className="hud-brand">
+        <div className="hud-brand" style={{ display: "inline-flex", alignItems: "center", gap: 11 }}>
+          <ReactiveLogoMark accent={hoveredCard?.accent ?? null} />
           <img
             src="/brand/wordmark-white.svg"
             alt="HDC Company"
