@@ -79,36 +79,34 @@ export function StudioHud({
           </button>
         </div>
 
-        {/* Top-Right unified razor-thin glass capsule */}
+        {/* Top-Right controls — clean separate pills with slot-roll & green dot effect */}
         <div className="hud-right">
-          <div className="hud-capsule mono">
-            <button
-              type="button"
-              className="hud-capsule-btn"
-              onClick={toggleLang}
-              aria-label="Toggle language"
-            >
-              <span className="roll-wrap">
-                <span className="roll-text">{lang === "ko" ? "KR" : "EN"}</span>
-                <span className="roll-text clone" aria-hidden="true">
-                  {lang === "ko" ? "KR" : "EN"}
-                </span>
+          <button
+            type="button"
+            className="hud-lang-pill mono"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+          >
+            <span className="roll-wrap">
+              <span className="roll-text">{lang === "ko" ? "KR" : "EN"}</span>
+              <span className="roll-text clone" aria-hidden="true">
+                {lang === "ko" ? "KR" : "EN"}
               </span>
-            </button>
-            <span className="hud-capsule-div" aria-hidden="true" />
-            <button
-              type="button"
-              className="hud-capsule-btn is-menu"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open studio menu"
-            >
-              <span className="roll-wrap">
-                <span className="roll-text">menu</span>
-                <span className="roll-text clone" aria-hidden="true">menu</span>
-              </span>
-              <span className="hud-menu-dot" aria-hidden="true" />
-            </button>
-          </div>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="menu-pill"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open studio menu"
+          >
+            <span className="roll-wrap">
+              <span className="roll-text">menu</span>
+              <span className="roll-text clone" aria-hidden="true">menu</span>
+            </span>
+            <span className="hud-menu-dot" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
