@@ -6,14 +6,31 @@ interface ReactiveLogoMarkProps {
   accent?: string | null;
 }
 
+const CLICK_EFFECTS = [
+  "fx-jelly",
+  "fx-flip-y",
+  "fx-glitch",
+  "fx-prism",
+  "fx-skew",
+  "fx-flip-x",
+  "fx-shockwave",
+  "fx-swing",
+  "fx-heartbeat",
+  "fx-recoil",
+  "fx-flicker",
+  "fx-warp",
+] as const;
+
 /**
- * Applies subtle 3D cursor-tracking perspective tilt & card-hover accent glow
- * directly to the `hdc company` wordmark itself (zero extra box, exact original position).
+ * 3D cursor-tracking `hdc company` wordmark with 12 distinct tactile click reactions.
+ * Exact original top-left position, zero layout shift, pure 60fps GPU animations.
  */
 export function ReactiveLogoMark({ accent }: ReactiveLogoMarkProps) {
   const wrapRef = useRef<HTMLButtonElement | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-  const [popping, setPopping] = useState(false);
+  const tiltRef = useRef<HTMLSpanElement | null>(null);
+  const [activeFx, setActiveFx] = useState<string | null>(null);
+  const [fxKey, setFxKey] = useState(0);
+  const clickIdxRef = useRef(0);
 
   useEffect(() => {
     let targetRx = 0;
@@ -28,10 +45,10 @@ export function ReactiveLogoMark({ accent }: ReactiveLogoMarkProps) {
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.5;
-      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.5)));
-      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.5)));
-      targetRy = nx * 16;
-      targetRx = -ny * 14;
+      const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.45)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.45)));
+      targetRy = nx * 18;
+      targetRx = -ny * 15;
     };
 
     const onLeave = () => {
@@ -43,8 +60,8 @@ export function ReactiveLogoMark({ accent }: ReactiveLogoMarkProps) {
       rafId = requestAnimationFrame(tick);
       curRx += (targetRx - curRx) * 0.14;
       curRy += (targetRy - curRy) * 0.14;
-      if (imgRef.current) {
-        imgRef.current.style.transform = `perspective(480px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+      if (tiltRef.current) {
+        tiltRef.current.style.transform = `perspective(480px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
       }
     };
 
@@ -60,17 +77,18 @@ export function ReactiveLogoMark({ accent }: ReactiveLogoMarkProps) {
   }, []);
 
   const handleClick = () => {
-    setPopping(false);
-    requestAnimationFrame(() => setPopping(true));
+    const nextFx = CLICK_EFFECTS[clickIdxRef.current % CLICK_EFFECTS.length];
+    clickIdxRef.current += 1;
+    setActiveFx(nextFx);
+    setFxKey((k) => k + 1);
   };
 
   return (
     <button
       ref={wrapRef}
       type="button"
-      className={`reactive-wordmark-btn ${popping ? "is-popping" : ""} ${accent ? "is-accent" : ""}`}
+      className={`reactive-wordmark-btn ${accent ? "is-accent" : ""}`}
       onClick={handleClick}
-      onAnimationEnd={() => setPopping(false)}
       aria-label="HDC Company"
       style={
         accent
@@ -78,12 +96,22 @@ export function ReactiveLogoMark({ accent }: ReactiveLogoMarkProps) {
           : undefined
       }
     >
-      <img
-        ref={imgRef}
-        src="/brand/wordmark-white.svg"
-        alt="HDC Company"
-        className="hud-wordmark reactive-wordmark-img"
-      />
+      {activeFx === "fx-shockwave" && (
+        <span key={`ring-${fxKey}`} className="wm-shockwave-ring" aria-hidden="true" />
+      )}
+      <span ref={tiltRef} className="reactive-wordmark-tilt">
+        <span
+          key={fxKey}
+          className={`reactive-wordmark-fx ${activeFx ?? ""}`}
+          onAnimationEnd={() => setActiveFx(null)}
+        >
+          <img
+            src="/brand/wordmark-white.svg"
+            alt="HDC Company"
+            className="hud-wordmark reactive-wordmark-img"
+          />
+        </span>
+      </span>
     </button>
   );
 }
