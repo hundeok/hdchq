@@ -1,5 +1,80 @@
+import storeStatus from "./store-status.json";
+
 export type PlatformKey = "web" | "ios" | "macos" | "android";
 export type PlatformStatus = "live" | "in_review" | "beta" | "coming_soon";
+
+type SyncedPlatform = {
+  status?: string;
+  version?: string | null;
+  build?: string | null;
+  url?: string | null;
+  noteKo?: string | null;
+  noteEn?: string | null;
+};
+
+type SyncedAppEntry = {
+  platforms?: Partial<Record<"ios" | "macos" | "android", SyncedPlatform>>;
+};
+
+const SYNCED_APPS = (storeStatus as { apps: Record<string, SyncedAppEntry> }).apps;
+
+function hydratePlatforms(slug: string, base: PlatformLink[]): PlatformLink[] {
+  const synced = SYNCED_APPS[slug]?.platforms;
+  if (!synced) return base;
+
+  return base.map((p) => {
+    if (p.key === "web") return p;
+    const live = synced[p.key];
+    if (!live) return p;
+
+    const status: PlatformStatus =
+      live.status === "live" ||
+      live.status === "in_review" ||
+      live.status === "beta"
+        ? live.status
+        : "coming_soon";
+
+    let label = p.label;
+    if (p.key === "ios" && status === "live" && live.version) {
+      label = `iOS / iPadOS v${live.version}`;
+    } else if (p.key === "macos" && status === "live" && live.version) {
+      label = `macOS v${live.version}`;
+    } else if (p.key === "ios" && status === "beta" && live.build) {
+      label = `TestFlight Beta #${live.build}`;
+    }
+
+    const noteKo =
+      status === "live"
+        ? undefined
+        : status === "in_review"
+          ? p.key === "macos"
+            ? "Mac App Store 심사 중"
+            : p.key === "ios"
+              ? "App Store 심사 중"
+              : "Google Play 심사 중"
+          : live.noteKo || p.noteKo;
+
+    const noteEn =
+      status === "live"
+        ? undefined
+        : status === "in_review"
+          ? p.key === "macos"
+            ? "In Mac App Store Review"
+            : p.key === "ios"
+              ? "In App Store Review"
+              : "In Google Play Review"
+          : live.noteEn || p.noteEn;
+
+    return {
+      ...p,
+      label,
+      status,
+      url: status === "live" && live.url ? live.url : p.key === "ios" && status === "beta" ? p.url : undefined,
+      noteKo,
+      noteEn,
+    };
+  });
+}
 
 export interface PlatformLink {
   key: PlatformKey;
@@ -64,7 +139,9 @@ export const STUDIO = {
   sloganKo: "호기심 있는 사람들을 위한 독립 소프트웨어.",
 } as const;
 
-export const FLAGSHIP_APPS: FlagshipApp[] = [
+export const STORE_SYNCED_AT = storeStatus.syncedAt;
+
+const BASE_FLAGSHIP_APPS: FlagshipApp[] = [
   {
     slug: "arxiv",
     index: "01",
@@ -293,6 +370,11 @@ export const FLAGSHIP_APPS: FlagshipApp[] = [
       "HEUREKA: Idea Sky by HDC Company is a mobile-first creativity game built around 'Play First, Produce Later.' Players collide floating Idea Clouds in a 120Hz physics sky to spark discoveries, map constellations, and synthesize actionable specs in Forge.",
   },
 ];
+
+export const FLAGSHIP_APPS: FlagshipApp[] = BASE_FLAGSHIP_APPS.map((app) => ({
+  ...app,
+  platforms: hydratePlatforms(app.slug, app.platforms),
+}));
 
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "syncedAt": "2026-12-24T06:50:01.601Z",
+  "apps": {
+    "antfolio": {
+      "appleId": "6752892146",
+      "name": "Antfolio",
+      "bundleId": "com.hundeok.antfolio",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.2.2",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6752892146"
+        },
+        "macos": {
+          "status": "live",
+          "version": "1.2.2",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6752892146"
+        },
+        "android": {
+          "status": "live",
+          "packageId": "com.hundeok.antfolio",
+          "url": "https://play.google.com/store/apps/details?id=com.hundeok.antfolio"
+        }
+      }
+    },
+    "arxiv": {
+      "appleId": "6843999290",
+      "name": "ArXiv Desk",
+      "bundleId": "com.hundeok.arxivdesk",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.1.0",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6843999290"
+        },
+        "android": {
+          "status": "beta",
+          "packageId": "com.hundeok.arxivdesk",
+          "url": null,
+          "noteKo": "비공개 테스트 활성",
+          "noteEn": "Closed Testing Active"
+        }
+      }
+    },
+    "feedx": {
+      "appleId": "6843986331",
+      "name": "FeedX",
+      "bundleId": "com.hundeok.feedx",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.0",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6843986331"
+        },
+        "macos": {
+          "status": "in_review",
+          "version": "1.0",
+          "pendingVersion": null,
+          "pendingState": "IN_REVIEW",
+          "url": null
+        },
+        "android": {
+          "status": "beta",
+          "packageId": "com.hundeok.feedx",
+          "url": null,
+          "noteKo": "비공개 테스트 활성",
+          "noteEn": "Closed Testing Active"
+        }
+      }
+    },
+    "heureka": {
+      "appleId": "6849515806",
+      "name": "HEUREKA: Idea Sky",
+      "bundleId": "com.heureka.heureka",
+      "platforms": {
+        "ios": {
+          "status": "beta",
+          "version": "1.0.0",
+          "build": "5",
+          "pendingVersion": null,
+          "pendingState": "PREPARE_FOR_SUBMISSION",
+          "url": null
+        }
+      }
+    },
+    "hypechimp": {
+      "appleId": "6753946634",
+      "name": "HypeChimp",
+      "bundleId": "com.hundeok.hypechimp",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.1.7",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6753946634"
+        },
+        "macos": {
+          "status": "live",
+          "version": "1.1.7",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6753946634"
+        },
+        "android": {
+          "status": "live",
+          "packageId": "com.hundeok.hypechimp",
+          "url": "https://play.google.com/store/apps/details?id=com.hundeok.hypechimp"
+        }
+      }
+    },
+    "noonchit": {
+      "appleId": "6746411569",
+      "name": "Noonchit",
+      "bundleId": "com.hundeok.noonchit",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.2.7",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6746411569"
+        },
+        "macos": {
+          "status": "live",
+          "version": "1.2.7",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6746411569"
+        },
+        "android": {
+          "status": "live",
+          "packageId": "com.hundeok.noonchit",
+          "url": "https://play.google.com/store/apps/details?id=com.hundeok.noonchit"
+        }
+      }
+    },
+    "tickjack": {
+      "appleId": "6793008584",
+      "name": "TickJack",
+      "bundleId": "com.hundeok.tickjack",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.0",
+          "pendingVersion": null,
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6793008584"
+        },
+        "macos": {
+          "status": "draft",
+          "version": "1.0",
+          "pendingVersion": null,
+          "pendingState": "PREPARE_FOR_SUBMISSION",
+          "url": null
+        },
+        "android": {
+          "status": "draft",
+          "packageId": "com.hundeok.tickjack",
+          "url": null,
+          "noteKo": null,
+          "noteEn": null
+        }
+      }
+    },
+    "tradesniper": {
+      "appleId": "6842867488",
+      "name": "TradeSniper",
+      "bundleId": "com.hundeok.tradesniper",
+      "platforms": {
+        "ios": {
+          "status": "beta",
+          "version": "1.0.0",
+          "build": "5",
+          "pendingVersion": null,
+          "pendingState": "PREPARE_FOR_SUBMISSION",
+          "url": null
+        }
+      }
+    },
+    "zoomair": {
+      "appleId": "6844007448",
+      "name": "숨줌 - Zoom Air",
+      "bundleId": "com.hundeok.zoomAirGemini",
+      "platforms": {
+        "ios": {
+          "status": "live",
+          "version": "1.1",
+          "pendingVersion": "1.1.1",
+          "pendingState": "PREPARE_FOR_SUBMISSION",
+          "url": "https://apps.apple.com/kr/app/id6844007448"
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync:stores": "node scripts/sync-stores.mjs"
   },
   "dependencies": {
     "@types/three": "^0.188.0",
