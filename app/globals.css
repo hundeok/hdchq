@@ -2309,3 +2309,23 @@ button {
 .plat-mini-dot.status-coming_soon {
   background: #64748b;
 }
+
+.plat-icon-chip.is-mac {
+  width: auto;
+  padding: 0 7px;
+  gap: 3px;
+}
+
+.plat-badges.is-compact .plat-icon-chip.is-mac {
+  width: auto;
+  padding: 0 6px;
+  gap: 2px;
+}
+
+.plat-mac-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  line-height: 1;
+}
