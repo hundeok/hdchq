@@ -43,13 +43,8 @@ export function StudioHud({
     <>
       {/* Top HUD */}
       <header className="hud-top">
-        <div className="hud-brand" style={{ display: "inline-flex", alignItems: "center", gap: 11 }}>
+        <div className="hud-brand">
           <ReactiveLogoMark accent={hoveredCard?.accent ?? null} />
-          <img
-            src="/brand/wordmark-white.svg"
-            alt="HDC Company"
-            className="hud-wordmark"
-          />
         </div>
 
         {/* Center orbit • index switcher with vertical slot-roll hover */}

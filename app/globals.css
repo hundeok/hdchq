@@ -2537,91 +2537,41 @@ button {
   scale: 1;
 }
 
-/* === 3D Reactive HDC `h` Emblem (Top-Left HUD) === */
-@keyframes hCoinSpin {
+/* === 3D Reactive `hdc company` Wordmark (Exact Original Position) === */
+@keyframes wordmarkPop {
   0% {
-    transform: perspective(360px) rotateY(0deg) scale(1);
+    transform: scale(1);
   }
-  45% {
-    transform: perspective(360px) rotateY(190deg) scale(1.14);
+  40% {
+    transform: scale(1.06);
   }
   100% {
-    transform: perspective(360px) rotateY(360deg) scale(1);
+    transform: scale(1);
   }
 }
 
-.reactive-h-btn {
-  --h-accent: rgba(255, 255, 255, 0.35);
-  position: relative;
+.reactive-wordmark-btn {
+  --wm-accent: rgba(255, 255, 255, 0.35);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
   padding: 0;
+  margin: 0;
   border: none;
   background: transparent;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
-.reactive-h-body {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #20232d 0%, #0d0e13 58%, #171922 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.26),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.7),
-    0 6px 18px rgba(0, 0, 0, 0.55);
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  overflow: hidden;
+.reactive-wordmark-img {
+  display: block;
+  will-change: transform, filter;
+  transform-origin: left center;
+  transition: filter 0.3s ease;
 }
 
-.reactive-h-btn.is-accent .reactive-h-body {
-  border-color: var(--h-accent);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    0 0 16px -2px var(--h-accent),
-    0 6px 18px rgba(0, 0, 0, 0.55);
+.reactive-wordmark-btn.is-accent .reactive-wordmark-img {
+  filter: drop-shadow(0 0 12px var(--wm-accent));
 }
 
-.reactive-h-btn.is-spinning .reactive-h-body {
-  animation: hCoinSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reactive-h-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.reactive-h-glyph {
-  width: 24px;
-  height: 24px;
-  color: #ffffff;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
-  will-change: transform;
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .reactive-h-btn,
-  .reactive-h-body {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-  .reactive-h-glyph {
-    width: 20px;
-    height: 20px;
-  }
+.reactive-wordmark-btn.is-popping {
+  animation: wordmarkPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
