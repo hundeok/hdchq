@@ -1722,8 +1722,32 @@ button {
 
   .hud-slogan,
   .hud-telemetry,
-  .hud-bottom-right,
+  .hud-bottom-right {
+    display: none;
+  }
+
+  .index-row {
+    grid-template-columns: 40px 1fr auto;
+    gap: 10px;
+  }
+
   .index-row-meta {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .index-row-meta .plat-icon-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .index-row-meta .plat-icon-chip svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .index-row-arrow {
     display: none;
   }
 
@@ -1739,9 +1763,11 @@ button {
   .sheet-highlights-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .index-row {
-    grid-template-columns: 52px 1fr;
+@media (hover: none) {
+  .cursor-preview {
+    display: none !important;
   }
 }
 

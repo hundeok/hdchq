@@ -252,7 +252,7 @@ export const OrbitalCanvas = memo(function OrbitalCanvas({
     let lastTime = performance.now();
     const total = ORBITAL_CARDS.length;
     const angleStep = (Math.PI * 2) / total;
-    const spiralLoopHeight = 9.2;
+    const spiralLoopHeight = 13.8;
 
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate);
