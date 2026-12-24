@@ -145,12 +145,13 @@ export function StudioHud({
                 compact
               />
             )}
-            <span className="active-pill-cta mono">
-              {activeCard.status === "live"
-                ? "LIVE →"
-                : activeCard.status === "beta"
-                ? "BETA →"
-                : "OPEN →"}
+            <span className="active-pill-cta mono" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span
+                className={`live-corner-dot ${
+                  activeCard.status === "live" ? "is-live" : "is-beta"
+                }`}
+              />
+              <span>→</span>
             </span>
           </button>
         )}

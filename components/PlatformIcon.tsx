@@ -123,13 +123,13 @@ export function PlatformBadges({
       {platforms.map((p) => (
         <span
           key={p.key}
-          className={`plat-icon-chip status-${p.status} ${p.key === "macos" ? "is-mac" : ""}`}
+          className={`plat-icon-chip plat-${p.key} status-${p.status} ${p.key === "macos" ? "is-mac" : ""}`}
           title={`${PLATFORM_NAMES[p.key]} · ${p.label} (${STATUS_LABEL_KO[p.status]})`}
           aria-label={`${PLATFORM_NAMES[p.key]} ${p.status}`}
         >
           <PlatformIcon platform={p.key} size={size} />
           {p.key === "macos" && <span className="plat-mac-tag">mac</span>}
-          {!compact && <span className={`plat-mini-dot status-${p.status}`} />}
+          <span className={`plat-mini-dot status-${p.status}`} />
         </span>
       ))}
     </span>

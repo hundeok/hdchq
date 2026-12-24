@@ -2232,15 +2232,43 @@ button {
   }
 }
 
-/* === Official Platform Vector Badges === */
+/* === Official Platform Square Brand Badges + Blinking LIVE LED === */
+@keyframes liveBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75), 0 0 8px rgba(34, 197, 94, 0.9);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0), 0 0 3px rgba(34, 197, 94, 0.4);
+  }
+}
+
+.live-corner-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.live-corner-dot.is-live {
+  background: #22c55e;
+  animation: liveBlink 1.8s ease-in-out infinite;
+}
+
+.live-corner-dot.is-beta {
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+}
+
 .plat-badges {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .plat-badges.is-compact {
-  gap: 4px;
+  gap: 5px;
 }
 
 .plat-icon-chip {
@@ -2250,42 +2278,94 @@ button {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: 7px;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .plat-badges.is-compact .plat-icon-chip {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
 }
 
-.plat-badges.is-dark .plat-icon-chip {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.92);
+/* Signature brand colors per platform (Dark Mode) */
+.plat-badges.is-dark .plat-icon-chip.plat-ios {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
-.plat-badges.is-light .plat-icon-chip {
-  background: rgba(10, 12, 16, 0.06);
-  border: 1px solid rgba(10, 12, 16, 0.12);
-  color: rgba(10, 12, 16, 0.85);
+.plat-badges.is-dark .plat-icon-chip.plat-macos {
+  background: rgba(129, 140, 248, 0.16);
+  border: 1px solid rgba(165, 180, 252, 0.34);
+  color: #e0e7ff;
+}
+
+.plat-badges.is-dark .plat-icon-chip.plat-android {
+  background: rgba(61, 220, 132, 0.14);
+  border: 1px solid rgba(61, 220, 132, 0.36);
+  color: #3ddc84;
+}
+
+.plat-badges.is-dark .plat-icon-chip.plat-web {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #38bdf8;
+}
+
+.plat-badges.is-dark .plat-icon-chip.plat-windows {
+  background: rgba(0, 164, 239, 0.15);
+  border: 1px solid rgba(0, 164, 239, 0.38);
+  color: #00a4ef;
+}
+
+/* Signature brand colors per platform (Light Drawer/Sheet) */
+.plat-badges.is-light .plat-icon-chip.plat-ios {
+  background: #111318;
+  border: 1px solid rgba(17, 19, 24, 0.18);
+  color: #ffffff;
+}
+
+.plat-badges.is-light .plat-icon-chip.plat-macos {
+  background: #eef2ff;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #3730a3;
+}
+
+.plat-badges.is-light .plat-icon-chip.plat-android {
+  background: #ecfdf5;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  color: #16a34a;
+}
+
+.plat-badges.is-light .plat-icon-chip.plat-web {
+  background: #f0f9ff;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  color: #0284c7;
+}
+
+.plat-badges.is-light .plat-icon-chip.plat-windows {
+  background: #eff6ff;
+  border: 1px solid rgba(0, 120, 212, 0.3);
+  color: #0078d4;
 }
 
 .plat-icon-chip.status-beta,
 .plat-icon-chip.status-in_review {
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .plat-icon-chip.status-coming_soon {
-  opacity: 0.36;
+  opacity: 0.38;
 }
 
+/* Top-right corner blinking LED status dot on square badge */
 .plat-mini-dot {
   position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 7px;
-  height: 7px;
+  right: -2.5px;
+  top: -2.5px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 999px;
   border: 1.5px solid #08080a;
 }
@@ -2296,6 +2376,7 @@ button {
 
 .plat-mini-dot.status-live {
   background: #22c55e;
+  animation: liveBlink 1.8s ease-in-out infinite;
 }
 
 .plat-mini-dot.status-in_review {
