@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteProvider } from "@/components/SiteProvider";
 import { AppShell } from "@/components/AppShell";
 import { STUDIO } from "@/data/apps";
+
+const GA_MEASUREMENT_ID = "G-5RN1G8H9KF";
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO.hqUrl),
@@ -29,6 +32,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "wacBdU_xPqz1R8oHWG_GkvPaX_2V2nn3cWssI5II8O0",
+    other: {
+      "naver-site-verification": "da637395496cbd6c3fcfec1a45cc20ffc3716bdb",
+    },
   },
 };
 
@@ -65,6 +71,16 @@ export default function RootLayout({
           <AppShell>{children}</AppShell>
         </SiteProvider>
         <Analytics />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
