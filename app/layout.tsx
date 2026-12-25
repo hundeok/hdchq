@@ -31,7 +31,10 @@ export const metadata: Metadata = {
       "Independent software studio by HDC Company. ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.",
   },
   verification: {
-    google: "wacBdU_xPqz1R8oHWG_GkvPaX_2V2nn3cWssI5II8O0",
+    google: [
+      "wacBdU_xPqz1R8oHWG_GkvPaX_2V2nn3cWssI5II8O0",
+      "qStpfEQcR3ZXrYw1xVtfGpFkrIgnkYsXhT9Sc5tLWUk",
+    ],
     other: {
       "naver-site-verification": "da637395496cbd6c3fcfec1a45cc20ffc3716bdb",
     },
