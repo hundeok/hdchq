@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "2026-12-26-heureka-ios-live",
+      "date": "2026.12.26",
+      "type": "RELEASE",
+      "appSlug": "heureka",
+      "titleKo": "HEUREKA: Idea Sky iOS v1.0 정식 출시",
+      "titleEn": "HEUREKA: Idea Sky v1.0 Live on App Store",
+      "detailKo": "120Hz 물리 구름 창의성 게임 Apple App Store 정식 승인 및 글로벌 배포 완료.",
+      "detailEn": "120Hz idea-cloud creativity game officially approved and live on the iOS App Store.",
+      "auto": true
+    },
+    {
+      "id": "2026-12-26-feedx-android-live",
+      "date": "2026.12.26",
+      "type": "RELEASE",
+      "appSlug": "feedx",
+      "titleKo": "FeedX Android Google Play 정식 출시",
+      "titleEn": "FeedX Live on Google Play",
+      "detailKo": "96개 마켓·AI·크립토 타임라인 앱 FeedX가 Google Play 프로덕션 정식 출시되었습니다.",
+      "detailEn": "96-source real-time market & AI terminal FeedX is now live in Google Play production.",
+      "auto": true
+    },
+    {
+      "id": "2026-12-26-hdc-typeface-pillar1",
+      "date": "2026.12.26",
+      "type": "BRAND",
+      "titleKo": "HDC Type System 기둥 1 (2축 가변 폰트 · 399글리프) 오픈소스 공개",
+      "titleEn": "HDC Type System Pillar 1 — 2-Axis Variable Font (399 Glyphs)",
+      "detailKo": "wght(300–700) · slnt(0°~-12°) 2축 가변 폰트 및 GF Latin Core 399자 GitHub 공개 + gftools 빌드 검증 완료.",
+      "detailEn": "Open-sourced 2-axis variable font (wght/slnt, 399 GF Latin Core glyphs) on GitHub with gftools CI.",
+      "auto": false
+    },
+    {
+      "id": "2026-12-26-global-launch-wave1",
+      "date": "2026.12.26",
+      "type": "LAUNCH",
+      "titleKo": "Phase 1 글로벌 런칭 가동 — Disquiet 12종 · Siteinspire · Minimal Gallery · Reddit",
+      "titleEn": "Phase 1 Global Launch Wave — Disquiet (12), Siteinspire, Minimal Gallery & Reddit",
+      "detailKo": "전 포트폴리오 12개 제품 Disquiet 등록, 디자인 갤러리 제출, Reddit(r/iosapps · r/ultrawidemasterrace) 론칭.",
+      "detailEn": "Submitted all 12 products to Disquiet, hdchq.com to global design galleries, and launched on Reddit.",
+      "auto": false
+    },
+    {
+      "id": "2026-12-25-zoomair-v111",
+      "date": "2026.12.25",
+      "type": "UPDATE",
+      "appSlug": "zoomair",
+      "titleKo": "숨줌 (Zoom Air) iOS v1.1.1 업데이트 LIVE",
+      "titleEn": "Zoom Air iOS v1.1.1 Live",
+      "detailKo": "App Store v1.1.1 자동 동기화 반영 및 v1.2.0 차기 빌드 준비 개시.",
+      "detailEn": "Zoom Air v1.1.1 synced live on App Store while v1.2.0 enters preparation.",
+      "auto": true
+    },
+    {
+      "id": "2026-12-25-search-analytics",
+      "date": "2026.12.25",
+      "type": "INFRA",
+      "titleKo": "검색엔진 & 애널리틱스 풀스택 연동 완료",
+      "titleEn": "Full Search Indexing & Analytics Stack Live",
+      "detailKo": "Vercel Web Analytics · GA4 · Google Search Console · Bing Webmaster · 네이버 서치어드바이저 15페이지 사이트맵 연동.",
+      "detailEn": "Connected Vercel Analytics, GA4, Google Search Console, Bing Webmaster, and Naver Search Advisor.",
+      "auto": false
+    },
+    {
+      "id": "2026-12-24-hdchq-orbital-sync",
+      "date": "2026.12.24",
+      "type": "INFRA",
+      "titleKo": "hdchq.com 12개 무중복 3D 오비탈 + 매일 무인 스토어 자동 동기화 가동",
+      "titleEn": "hdchq.com 12-Product 3D Orbital Hub & Daily Auto-Sync Bot",
+      "detailKo": "Apple App Store Connect API + Google Play 공개 출시 감지를 매일 09:00 KST 무인 동기화하는 파더봇 구축.",
+      "detailEn": "Launched 12-card 3D WebGL orbital headquarters powered by an unattended daily App Store & Play Store sync bot.",
+      "auto": false
+    }
+  ]
+}

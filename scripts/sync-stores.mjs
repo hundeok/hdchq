@@ -23,6 +23,95 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUTPUT_PATH = path.join(ROOT, "data", "store-status.json");
+const FOOTSTEPS_PATH = path.join(ROOT, "data", "footsteps.json");
+
+const PLAT_LABELS = {
+  ios: "iOS",
+  macos: "macOS",
+  android: "Android",
+  visionos: "visionOS",
+};
+
+function formatKstDate(date = new Date()) {
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  const y = kst.getUTCFullYear();
+  const m = String(kst.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(kst.getUTCDate()).padStart(2, "0");
+  return `${y}.${m}.${d}`;
+}
+
+function appendAutoFootsteps(prevApps, nextApps) {
+  if (!prevApps) return 0;
+  let footsteps = { schemaVersion: 1, entries: [] };
+  if (fs.existsSync(FOOTSTEPS_PATH)) {
+    try {
+      footsteps = JSON.parse(fs.readFileSync(FOOTSTEPS_PATH, "utf8"));
+    } catch {
+      footsteps = { schemaVersion: 1, entries: [] };
+    }
+  }
+  const existingIds = new Set(footsteps.entries.map((e) => e.id));
+  const today = formatKstDate();
+  const dateSlug = today.replace(/\./g, "-");
+  const newEntries = [];
+
+  for (const [slug, nextApp] of Object.entries(nextApps)) {
+    const prevApp = prevApps[slug];
+    if (!prevApp) continue;
+    for (const [pkey, nextPlat] of Object.entries(nextApp.platforms || {})) {
+      const prevPlat = prevApp.platforms?.[pkey];
+      const platLabel = PLAT_LABELS[pkey] || pkey.toUpperCase();
+      const ver = nextPlat.version ? ` v${nextPlat.version}` : "";
+
+      // Case 1: Newly went LIVE (beta / in_review / draft -> live)
+      if (nextPlat.status === "live" && prevPlat?.status !== "live") {
+        const id = `${dateSlug}-${slug}-${pkey}-live`;
+        if (!existingIds.has(id)) {
+          newEntries.push({
+            id,
+            date: today,
+            type: "RELEASE",
+            appSlug: slug,
+            titleKo: `${nextApp.name} ${platLabel}${ver} 정식 출시`,
+            titleEn: `${nextApp.name} ${platLabel}${ver} Now Live`,
+            detailKo: `파더봇 자동 감지: ${nextApp.name} ${platLabel} 스토어 정식 출시 완료.`,
+            detailEn: `Auto-detected by Father Bot: ${nextApp.name} is now live on ${platLabel}.`,
+            auto: true,
+          });
+        }
+      }
+      // Case 2: Already LIVE and version bumped
+      else if (
+        nextPlat.status === "live" &&
+        prevPlat?.status === "live" &&
+        nextPlat.version &&
+        prevPlat.version &&
+        nextPlat.version !== prevPlat.version
+      ) {
+        const id = `${dateSlug}-${slug}-${pkey}-v${nextPlat.version}`;
+        if (!existingIds.has(id)) {
+          newEntries.push({
+            id,
+            date: today,
+            type: "UPDATE",
+            appSlug: slug,
+            titleKo: `${nextApp.name} ${platLabel} v${nextPlat.version} 업데이트 LIVE`,
+            titleEn: `${nextApp.name} ${platLabel} v${nextPlat.version} Update Live`,
+            detailKo: `파더봇 자동 감지: v${prevPlat.version} → v${nextPlat.version} 스토어 업데이트 반영.`,
+            detailEn: `Auto-detected update from v${prevPlat.version} to v${nextPlat.version} on ${platLabel}.`,
+            auto: true,
+          });
+        }
+      }
+    }
+  }
+
+  if (newEntries.length > 0) {
+    footsteps.entries = [...newEntries, ...footsteps.entries].slice(0, 60);
+    fs.writeFileSync(FOOTSTEPS_PATH, JSON.stringify(footsteps, null, 2) + "\n", "utf8");
+  }
+  return newEntries.length;
+}
 
 // Known Android package mappings (Apple ID -> Google Play package + pre-launch fallback)
 const ANDROID_REGISTRY = {
@@ -333,7 +422,10 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(nextData, null, 2) + "\n", "utf8");
-  console.log(`Updated ${OUTPUT_PATH} (${Object.keys(sortedApps).length} apps synced).`);
+  const addedFootsteps = appendAutoFootsteps(prevApps, sortedApps);
+  console.log(
+    `Updated ${OUTPUT_PATH} (${Object.keys(sortedApps).length} apps synced, +${addedFootsteps} auto footsteps).`
+  );
 }
 
 main().catch((err) => {

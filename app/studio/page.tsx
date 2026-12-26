@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUp, Check, Copy } from "lucide-react";
 import { PIPELINE_PROJECTS, STUDIO } from "@/data/apps";
+import footstepsData from "@/data/footsteps.json";
 import { useSite } from "@/components/SiteProvider";
 
 interface DraggableBadgeProps {
@@ -250,6 +251,56 @@ export default function StudioChroniclePage() {
                 ? "↓ 아래 연혁의 둥근 아티팩트들은 마우스로 자유롭게 드래그해 옮길 수 있습니다."
                 : "↓ Tip: drag and rearrange the circular studio artifacts across the chronicle below."}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Footsteps / Automated Father Bot Release Log */}
+      <section id="footsteps" className="zine-section">
+        <div className="zine-container">
+          <div
+            className="zine-col-label mono"
+            style={{ marginBottom: 32, display: "inline-flex", alignItems: "center", gap: 8 }}
+          >
+            <span className="live-corner-dot is-live" />
+            <span>
+              {lang === "ko"
+                ? "풋스텝 · 실시간 스튜디오 업그레이드 로그 (AUTO-SYNCED)"
+                : "FOOTSTEPS · LIVE STUDIO UPGRADE LOG (AUTO-SYNCED)"}
+            </span>
+          </div>
+          <div className="zine-timeline">
+            {footstepsData.entries.map((entry) => (
+              <div key={entry.id} className="zine-row">
+                <div className="zine-row-meta">
+                  <div className="zine-row-year hdc-font" style={{ fontSize: 20 }}>
+                    {entry.date}
+                  </div>
+                  <div className="zine-row-tag mono">
+                    {entry.type}
+                    {entry.auto ? " · AUTO" : ""}
+                  </div>
+                </div>
+                <div className="zine-row-content">
+                  <h3>
+                    {"appSlug" in entry && entry.appSlug ? (
+                      <Link
+                        href={`/apps/${entry.appSlug}`}
+                        style={{ textDecoration: "underline", textUnderlineOffset: 4 }}
+                      >
+                        {lang === "ko" ? entry.titleKo : entry.titleEn} ↗
+                      </Link>
+                    ) : (
+                      <span>{lang === "ko" ? entry.titleKo : entry.titleEn}</span>
+                    )}
+                  </h3>
+                  <p>{lang === "ko" ? entry.detailKo : entry.detailEn}</p>
+                </div>
+                <div className="zine-row-art mono" style={{ fontSize: 11, opacity: 0.45 }}>
+                  {entry.auto ? "FATHER BOT" : "STUDIO LOG"}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

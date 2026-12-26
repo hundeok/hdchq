@@ -30,12 +30,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet data/store-status.json; then
+          if git diff --quiet data/store-status.json data/footsteps.json; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "hdchq-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/store-status.json
-          git commit -m "chore(sync): update live App Store & Google Play statuses"
+          git add data/store-status.json data/footsteps.json
+          git commit -m "chore(father-bot): sync live store statuses & footsteps"
           git push
