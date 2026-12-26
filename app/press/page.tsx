@@ -6,12 +6,50 @@ import { ArrowLeft, ArrowUpRight, Check, Copy, Download, Mail } from "lucide-rea
 import { FLAGSHIP_APPS, STUDIO } from "@/data/apps";
 import { useSite } from "@/components/SiteProvider";
 
+type PillarKey = "sans" | "mono" | "stencil" | "inline";
+
+const PILLAR_TABS: {
+  key: PillarKey;
+  label: string;
+  sample: string;
+  fontFamily: string;
+  hasSlant?: boolean;
+  ligatures?: boolean;
+}[] = [
+  {
+    key: "sans",
+    label: "1+2 · Sans + 한글",
+    sample: "hdc company 서울 · 기하학 타이포그래피 2026",
+    fontFamily: '"HDCTypeface", "HDCHangulDisplay", sans-serif',
+    hasSlant: true,
+  },
+  {
+    key: "mono",
+    label: "3 · HDC Mono (합자)",
+    sample: "const fn = (x) => x >= 0 && x !== 100; // -> |> :: <>",
+    fontFamily: '"HDCMono", ui-monospace, monospace',
+    ligatures: true,
+  },
+  {
+    key: "stencil",
+    label: "4A · HDC Stencil",
+    sample: "hdc company · seoul 2026 ₩50,000",
+    fontFamily: '"HDCStencil", sans-serif',
+  },
+  {
+    key: "inline",
+    label: "4B · HDC Inline",
+    sample: "hdc company · seoul 2026 0123456789",
+    fontFamily: '"HDCInline", sans-serif',
+  },
+];
+
 const WEIGHT_PRESETS = [
-  { weight: 300, label: "Light 300" },
-  { weight: 400, label: "Regular 400" },
-  { weight: 500, label: "Medium 500" },
-  { weight: 600, label: "SemiBold 600" },
-  { weight: 700, label: "Bold 700" },
+  { weight: 300, label: "300" },
+  { weight: 400, label: "400" },
+  { weight: 500, label: "500" },
+  { weight: 600, label: "600" },
+  { weight: 700, label: "700" },
 ] as const;
 
 const CDN_SNIPPET = `<link rel="stylesheet" href="https://hdchq.com/brand/hdc-typeface.css" />`;
@@ -22,6 +60,7 @@ type BrandAsset = {
   file: string;
   previewBg: string;
   isFont?: boolean;
+  fontFamily?: string;
   fontWeight?: number;
   fontSlant?: number;
   previewText?: string;
@@ -39,60 +78,98 @@ const BRAND_ASSETS: BrandAsset[] = [
     previewBg: "#f6f6f3",
   },
   {
-    name: "HDCTypeface Variable v5.1 (TTF · wght + slnt)",
+    name: "Pillar 1 · HDCTypeface Variable (TTF · wght+slnt)",
     file: "/brand/fonts/HDCTypeface-Variable.ttf",
     previewBg: "#07080a",
     isFont: true,
+    fontFamily: '"HDCTypeface", sans-serif',
     fontWeight: 500,
     fontSlant: -6,
     previewText: "hdc company 0123",
   },
   {
-    name: "HDCTypeface Variable v5.1 (WOFF2 · 27KB)",
-    file: "/brand/fonts/HDCTypeface-Variable.woff2",
-    previewBg: "#07080a",
-    isFont: true,
-    fontWeight: 700,
-    fontSlant: 0,
-    previewText: "ÆØß ₩€© 2026",
-  },
-  {
-    name: "HDCHangulDisplay Light 300 (TTF · 2,350자)",
-    file: "/brand/fonts/HDCHangulDisplay-Light.ttf",
-    previewBg: "#07080a",
-    isFont: true,
-    fontWeight: 300,
-    previewText: "서울 기하학 서체",
-  },
-  {
-    name: "HDCHangulDisplay Regular 400 (TTF · 2,350자)",
+    name: "Pillar 2 · HDCHangulDisplay Regular (TTF · 2,350자)",
     file: "/brand/fonts/HDCHangulDisplay-Regular.ttf",
     previewBg: "#07080a",
     isFont: true,
+    fontFamily: '"HDCHangulDisplay", sans-serif',
     fontWeight: 400,
-    previewText: "유레카 · 숨줌 · 피드",
+    previewText: "서울 기하학 서체 2026",
   },
   {
-    name: "HDCHangulDisplay Bold 700 (TTF · 2,350자)",
-    file: "/brand/fonts/HDCHangulDisplay-Bold.ttf",
+    name: "Pillar 3 · HDCMono Variable (TTF · 24 Ligatures)",
+    file: "/brand/fonts/HDCMono-Variable.ttf",
     previewBg: "#07080a",
     isFont: true,
-    fontWeight: 700,
-    previewText: "hdc 서울 2026",
+    fontFamily: '"HDCMono", monospace',
+    fontWeight: 400,
+    previewText: "x => x !== 0 |> ok",
   },
   {
-    name: "HDC Hangul Display Specimen (PNG)",
+    name: "Pillar 4A · HDCStencil Bold (TTF · Laser-Cut)",
+    file: "/brand/fonts/HDCStencil-Bold.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontFamily: '"HDCStencil", sans-serif',
+    fontWeight: 700,
+    previewText: "hdc seoul 2026",
+  },
+  {
+    name: "Pillar 4B · HDCInline Regular (TTF · Double-Line)",
+    file: "/brand/fonts/HDCInline-Regular.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontFamily: '"HDCInline", sans-serif',
+    fontWeight: 400,
+    previewText: "hdc seoul 2026",
+  },
+  {
+    name: "Pillar 5 · HDCIcons Regular (TTF · 108 Icons)",
+    file: "/brand/fonts/HDCIcons-Regular.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontFamily: '"HDCIcons"',
+    fontWeight: 400,
+    previewText: "\uE000 \uE010 \uE018 \uE024 \uE030 \uE040 \uE050",
+  },
+  {
+    name: "Specimen · HDC Hangul Display (PNG)",
     file: "/brand/hdc-hangul-verification.png",
+    previewBg: "#07080a",
+  },
+  {
+    name: "Specimen · HDC Mono & 24 Ligatures (PNG)",
+    file: "/brand/hdc-mono-verification.png",
+    previewBg: "#07080a",
+  },
+  {
+    name: "Specimen · HDC Stencil & Inline (PNG)",
+    file: "/brand/hdc-stencil-inline-verification.png",
+    previewBg: "#07080a",
+  },
+  {
+    name: "Specimen · HDC Icons 108 Set (PNG)",
+    file: "/brand/hdc-icons-verification.png",
     previewBg: "#07080a",
   },
 ];
 
 export default function PressKitPage() {
   const { lang } = useSite();
-  const [sample, setSample] = useState("hdc company 서울 · 기하학 타이포그래피 2026");
+  const [pillar, setPillar] = useState<PillarKey>("sans");
+  const [sample, setSample] = useState(PILLAR_TABS[0].sample);
   const [weight, setWeight] = useState<number>(400);
   const [slant, setSlant] = useState<number>(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const activeTab = PILLAR_TABS.find((t) => t.key === pillar) ?? PILLAR_TABS[0];
+
+  const selectPillar = (next: PillarKey) => {
+    setPillar(next);
+    const found = PILLAR_TABS.find((t) => t.key === next);
+    if (found) setSample(found.sample);
+    if (next !== "sans") setSlant(0);
+  };
 
   const copyText = async (id: string, text: string) => {
     try {
@@ -104,12 +181,21 @@ export default function PressKitPage() {
     }
   };
 
-  const hangulWeight = weight >= 600 ? 700 : weight <= 340 ? 300 : 400;
+  const snappedWeight =
+    pillar === "stencil" || pillar === "inline"
+      ? weight >= 550
+        ? 700
+        : 400
+      : weight >= 600
+      ? 700
+      : weight <= 340
+      ? 300
+      : 400;
 
   const studioBio =
     lang === "ko"
-      ? "HDC Company(hdchq.com)는 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA) 등 12개 독립 소프트웨어를 직접 설계하고 제작하는 서울 기반 스튜디오입니다."
-      : "HDC Company (hdchq.com) is an independent software studio in Seoul building 12 original products including ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.";
+      ? "HDC Company(hdchq.com)는 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA) 등 12개 독립 소프트웨어와 5기둥 오픈소스 서체 시스템(HDC Type System)을 직접 설계·제작하는 서울 기반 스튜디오입니다."
+      : "HDC Company (hdchq.com) is an independent software studio in Seoul building 12 original products and the 5-pillar open-source HDC Type System (Sans Variable, Hangul Display, Mono, Stencil/Inline, and 108 Icons).";
 
   return (
     <>
@@ -119,14 +205,14 @@ export default function PressKitPage() {
             <ArrowLeft size={14} />
             <span>{lang === "ko" ? "HDC HQ 홈으로" : "Back to HDC HQ"}</span>
           </Link>
-          <div className="section-label mono">PRESS KIT &amp; HDC TYPE SYSTEM v5.1</div>
+          <div className="section-label mono">PRESS KIT &amp; HDC TYPE SYSTEM v1.0 COMPLETE</div>
           <h1 className="hero-title" style={{ fontSize: "clamp(34px, 5vw, 56px)" }}>
             {lang === "ko" ? "프레스킷 & 브랜드 자산" : "Press Kit & Brand Assets"}
           </h1>
           <p className="hero-sub">
             {lang === "ko"
-              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 오픈소스 2축 가변 서체(HDC Typeface v5.1 · 399자) + 기하학 한글(HDC Hangul Display · 2,350자), 앱별 소개 문구입니다."
-              : "Official HDC Company logos, open-source 2-axis variable HDC Typeface v5.1 (399 GF Latin Core glyphs) + geometric HDC Hangul Display (2,350 KS Hangul), and ready-to-use copy."}
+              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 5기둥 오픈소스 타이포그래피 풀세트(영문 2축 가변 · 한글 2,350자 · 코딩 Mono · Stencil/Inline · 108 아이콘), 앱별 소개 문구입니다."
+              : "Official HDC Company logos, complete 5-pillar open-source HDC Type System (2-axis Variable Sans, 2,350 Hangul, Coding Mono, Stencil/Inline, 108 Icons), and ready-to-use copy."}
           </p>
           <div className="card-actions" style={{ marginTop: 24 }}>
             <a href={`mailto:${STUDIO.emailPress}`} className="btn btn-primary">
@@ -155,33 +241,33 @@ export default function PressKitPage() {
               rel="noopener noreferrer"
               className="btn btn-secondary"
             >
-              <span>GitHub (SIL OFL 1.1)</span>
+              <span>GitHub (5 Pillars · SIL OFL 1.1)</span>
               <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Interactive HDC Type System v5.1 Variable + Hangul Specimen */}
+      {/* Interactive 5-Pillar HDC Type System Specimen */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
               <div className="section-label mono">
-                PILLAR 1 (VARIABLE 2-AXIS · 399 GLYPHS) + PILLAR 2 (HANGUL DISPLAY · 2,350자)
+                5-PILLAR OPEN-SOURCE FOUNDRY · SANS · HANGUL · MONO · STENCIL/INLINE · 108 ICONS
               </div>
-              <h2 className="section-title">HDC Type System (Variable &amp; Hangul)</h2>
+              <h2 className="section-title">HDC Type System — Live Studio</h2>
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {WEIGHT_PRESETS.map((fw) => (
+              {PILLAR_TABS.map((tab) => (
                 <button
-                  key={fw.weight}
+                  key={tab.key}
                   type="button"
-                  className={weight === fw.weight ? "btn btn-primary" : "btn btn-secondary"}
+                  className={pillar === tab.key ? "btn btn-primary" : "btn btn-secondary"}
                   style={{ padding: "8px 14px", fontSize: 12 }}
-                  onClick={() => setWeight(fw.weight)}
+                  onClick={() => selectPillar(tab.key)}
                 >
-                  {fw.label}
+                  {tab.label}
                 </button>
               ))}
             </div>
@@ -193,7 +279,7 @@ export default function PressKitPage() {
               className="specimen-input mono"
               value={sample}
               onChange={(e) => setSample(e.target.value)}
-              placeholder="한글 · English · 0-9 · ÆØß · !@#$%&₩€©..."
+              placeholder="한글 · English · 0-9 · -> => !== |> :: <>..."
               aria-label="Test HDC Type System"
             />
 
@@ -206,9 +292,32 @@ export default function PressKitPage() {
               }}
             >
               <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
-                  WEIGHT (wght): {weight} · HANGUL: {hangulWeight}
-                </span>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                  <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
+                    WEIGHT (wght): {weight}
+                  </span>
+                  <div style={{ display: "flex", gap: 4 }}>
+                    {WEIGHT_PRESETS.map((fw) => (
+                      <button
+                        key={fw.weight}
+                        type="button"
+                        onClick={() => setWeight(fw.weight)}
+                        className="mono"
+                        style={{
+                          fontSize: 10,
+                          padding: "2px 6px",
+                          borderRadius: 6,
+                          border: "1px solid var(--border)",
+                          background: weight === fw.weight ? "#22c55e" : "transparent",
+                          color: weight === fw.weight ? "#07080a" : "inherit",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {fw.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <input
                   type="range"
                   min={300}
@@ -219,32 +328,43 @@ export default function PressKitPage() {
                   style={{ accentColor: "#22c55e", cursor: "pointer" }}
                 />
               </label>
-              <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
-                  SLANT (slnt): {slant}° (LATIN VARIABLE AXIS)
-                </span>
-                <input
-                  type="range"
-                  min={-12}
-                  max={0}
-                  step={0.5}
-                  value={slant}
-                  onChange={(e) => setSlant(Number(e.target.value))}
-                  style={{ accentColor: "#22c55e", cursor: "pointer" }}
-                />
-              </label>
+
+              {activeTab.hasSlant && (
+                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
+                    SLANT (slnt): {slant}° (LATIN VARIABLE AXIS)
+                  </span>
+                  <input
+                    type="range"
+                    min={-12}
+                    max={0}
+                    step={0.5}
+                    value={slant}
+                    onChange={(e) => setSlant(Number(e.target.value))}
+                    style={{ accentColor: "#22c55e", cursor: "pointer" }}
+                  />
+                </label>
+              )}
             </div>
 
             <div
-              className="specimen-output hdc-font"
+              className="specimen-output"
               style={{
-                fontWeight: hangulWeight,
-                fontVariationSettings: `"wght" ${weight}, "slnt" ${slant}`,
+                fontFamily: activeTab.fontFamily,
+                fontWeight: pillar === "sans" || pillar === "mono" ? weight : snappedWeight,
+                fontVariationSettings:
+                  pillar === "sans"
+                    ? `"wght" ${weight}, "slnt" ${slant}`
+                    : pillar === "mono"
+                    ? `"wght" ${weight}`
+                    : undefined,
+                fontVariantLigatures: activeTab.ligatures ? "contextual" : undefined,
+                fontFeatureSettings: activeTab.ligatures ? '"calt" 1' : '"kern" 1, "mark" 1',
                 fontKerning: "normal",
                 marginTop: 18,
               }}
             >
-              {sample || "hdc company 서울 2026"}
+              {sample || activeTab.sample}
             </div>
 
             <div
@@ -268,7 +388,7 @@ export default function PressKitPage() {
                 onClick={() => copyText("cdn", CDN_SNIPPET)}
               >
                 {copiedId === "cdn" ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedId === "cdn" ? "COPIED" : "COPY WEB CDN"}</span>
+                <span>{copiedId === "cdn" ? "COPIED" : "COPY 5-PILLAR CDN"}</span>
               </button>
             </div>
           </div>
@@ -280,11 +400,11 @@ export default function PressKitPage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-label mono">OFFICIAL LOGOS &amp; OPEN-SOURCE TYPE PACK</div>
+              <div className="section-label mono">OFFICIAL LOGOS · 5-PILLAR FONTS · SPECIMENS</div>
               <h2 className="section-title">
                 {lang === "ko"
-                  ? "공식 벡터 & 폰트 팩 (v5.1 + Hangul)"
-                  : "Official Vector & Font Pack (v5.1 + Hangul)"}
+                  ? "공식 벡터 & 5기둥 폰트 풀팩 (v1.0)"
+                  : "Official Vector & 5-Pillar Font Pack (v1.0)"}
               </h2>
             </div>
           </div>
@@ -306,12 +426,17 @@ export default function PressKitPage() {
                 >
                   {asset.isFont ? (
                     <span
-                      className="hdc-font"
                       style={{
+                        fontFamily: asset.fontFamily,
                         color: "#f5f7fa",
-                        fontSize: 26,
+                        fontSize: 24,
                         fontWeight: asset.fontWeight ?? 400,
-                        fontVariationSettings: `"wght" ${asset.fontWeight ?? 400}, "slnt" ${asset.fontSlant ?? 0}`,
+                        fontVariationSettings:
+                          asset.fontSlant !== undefined
+                            ? `"wght" ${asset.fontWeight ?? 400}, "slnt" ${asset.fontSlant}`
+                            : undefined,
+                        fontVariantLigatures: "contextual",
+                        fontFeatureSettings: '"calt" 1, "kern" 1',
                       }}
                     >
                       {asset.previewText ?? "hdc 0123 ₩@&%"}
@@ -332,7 +457,7 @@ export default function PressKitPage() {
                     gap: 12,
                   }}
                 >
-                  <span style={{ fontWeight: 600, fontSize: 14 }}>{asset.name}</span>
+                  <span style={{ fontWeight: 600, fontSize: 13.5 }}>{asset.name}</span>
                   <a href={asset.file} download className="icon-pill mono">
                     <Download size={13} />
                     <span>DOWNLOAD</span>

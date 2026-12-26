@@ -13,7 +13,7 @@
     { "date": "2026-12-26", "channel": "Reddit (r/iosapps)", "project": "HEUREKA: Idea Sky", "status": "published", "url": "https://www.reddit.com/r/iosapps/" },
     { "date": "2026-12-26", "channel": "Reddit (r/ultrawidemasterrace)", "project": "1440×3440", "status": "published", "url": "https://www.reddit.com/r/ultrawidemasterrace/" },
     { "date": "2026-12-26", "channel": "Threads (@hdc.hq)", "project": "HDC Company 3-Part Launch Thread (Studio + Typeface + HEUREKA)", "status": "published", "url": "https://www.threads.com/@hdc.hq" },
-    { "date": "2026-12-26", "channel": "GitHub & hdchq.com CDN", "project": "HDC Type System Pillar 1 (Variable v5.1) + Pillar 2 (Hangul 2,350자 v1.1)", "status": "published", "url": "https://github.com/hundeok/hdc-typeface" }
+    { "date": "2026-12-26", "channel": "GitHub & hdchq.com CDN", "project": "HDC Type System v1.0 Complete (All 5 Pillars: Sans, Hangul, Mono, Stencil/Inline, 108 Icons)", "status": "published", "url": "https://github.com/hundeok/hdc-typeface" }
   ],
   "queue": [
     {

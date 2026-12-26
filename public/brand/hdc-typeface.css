@@ -1,9 +1,14 @@
-/* HDC Type System — Official Webfont CDN (https://hdchq.com/brand/hdc-typeface.css)
- * License: SIL Open Font License 1.1 (https://github.com/hundeok/hdc-typeface)
+/* ============================================================================
+ * HDC TYPE SYSTEM v1.0 COMPLETE — Official Webfont CDN
+ * URL: https://hdchq.com/brand/hdc-typeface.css
+ * Repo: https://github.com/hundeok/hdc-typeface (SIL Open Font License 1.1)
  *
- * Pillar 1: HDCTypeface v5.1 (2-Axis Variable Font · wght 300–700, slnt -12°–0° · 399 GF Latin Core glyphs)
- * Pillar 2: HDCHangulDisplay v1.1 (Geometric Hangul Display · Light 300, Regular 400, Bold 700 · 2,350 KS Hangul)
- */
+ * Pillar 1: HDCTypeface (2-Axis Variable · wght 300-700, slnt -12..0 · 399 glyphs)
+ * Pillar 2: HDCHangulDisplay (Geometric Hangul · 2,350 KS syllables · 3 weights)
+ * Pillar 3: HDCMono (640 UPM Coding Variable · 24 geometric ligatures)
+ * Pillar 4: HDCStencil & HDCInline (Laser-cut Stencil & Double-line Inline)
+ * Pillar 5: HDCIcons (108 Geometric UI Icons · 3 weights · PUA U+E000..U+E06B)
+ * ============================================================================ */
 
 @font-face {
   font-family: "HDCTypeface";
@@ -45,8 +50,110 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "HDCMono";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCMono-Variable.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCMono-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCStencil";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCStencil-Regular.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCStencil-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCStencil";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCStencil-Bold.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCStencil-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCInline";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCInline-Regular.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCInline-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCInline";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCInline-Bold.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCInline-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCIcons";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCIcons-Light.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCIcons-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCIcons";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCIcons-Regular.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCIcons-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCIcons";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCIcons-Bold.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCIcons-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .hdc-typeface {
   font-family: "HDCTypeface", "HDCHangulDisplay", sans-serif;
   font-kerning: normal;
   font-feature-settings: "kern" 1, "mark" 1;
+}
+
+.hdc-mono {
+  font-family: "HDCMono", ui-monospace, monospace;
+  font-variant-ligatures: contextual;
+  font-feature-settings: "calt" 1;
+}
+
+.hdc-stencil {
+  font-family: "HDCStencil", sans-serif;
+}
+
+.hdc-inline {
+  font-family: "HDCInline", sans-serif;
+}
+
+.hdc-icon {
+  font-family: "HDCIcons";
+  font-style: normal;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
 }

@@ -34,14 +34,13 @@ Father Bot (Telegram): `@hdchq_father_bot`
 
 ---
 
-## 3. HDC Type System (Open-Source Foundry — SIL OFL 1.1)
-- **Pillar 1 (`hdc-sans` v5.1)**: 2-axis Variable Font (`wght 300–700`, `slnt -12°–0°`, `27KB` WOFF2, 399 GF Latin Core glyphs) — GitHub + macOS + `hdchq.com/press` LIVE.
-  - `fontspector 1.9.3`: **FATAL 0 / ERROR 0 / WARN 23 / FAIL 3** (남은 기술 FAIL 1곳: `STAT` `slnt=-12` 이름 `'Italic'` → `'Oblique'` 정리 예정).
-- **Pillar 2 (`hdc-hangul` v1.1)**: 2,350 KS Hangul Display (`Light / Regular / Bold`, `33KB` WOFF2) — GitHub + macOS + `hdchq.com/press` LIVE.
-- **Upcoming Pillars**:
-  - Pillar 3: `HDC Mono` (작업 진행 중)
-  - Pillar 4: `HDC Stencil / Inline`
-  - Pillar 5: `HDC Icons (100+)`
+## 3. HDC Type System (Open-Source Foundry — v1.0 ALL 5 PILLARS COMPLETE, SIL OFL 1.1)
+- **Pillar 1 (`hdc-sans`)**: 2-axis Variable Font (`wght 300–700`, `slnt -12°–0°`, `27KB` WOFF2, 399 GF Latin Core glyphs) — `fontspector 1.9.3`: **FATAL 0 / WARN 22 / FAIL 2**.
+- **Pillar 2 (`hdc-hangul`)**: 2,350 KS Hangul Display (`Light / Regular / Bold`, `33KB` WOFF2).
+- **Pillar 3 (`hdc-mono`)**: 640 UPM Coding Monospace Variable (`7.4KB` WOFF2) + **24 geometric coding ligatures** (`->`, `=>`, `!==`, `|>`, `::`, `<>`).
+- **Pillar 4 (`hdc-stencil`)**: `HDCStencil` (laser-cut bridge-safe) & `HDCInline` (precision double-line display).
+- **Pillar 5 (`hdc-icons`)**: **108 Geometric UI Icons** (3 weights `.ttf/.woff2` + 108 `.svg` + `HDCIcons.tsx` React components).
+- **Synced Everywhere**: GitHub (`hundeok/hdc-typeface` `2df6ac8`), macOS (`/Users/hdchom4/Library/Fonts/` 20종), `https://hdchq.com/brand/hdc-typeface.css` CDN & `https://hdchq.com/press` Live Studio.
 
 ---
 

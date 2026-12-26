@@ -78,7 +78,7 @@ async function main() {
       `[다음 세션 우선순위]`,
       `• X(트위터) 광기 1인 스튜디오 페르소나 런칭`,
       `• Threads API / X API v2 무인 자동 발행 연결`,
-      `• HDC Type System 기둥 3(Mono)~5 합류`,
+      `• HDC Type System 5기둥 풀세트 글로벌 런칭 (r/typography · Show HN · GeekNews)`,
       ``,
       `상세 문서: https://github.com/hundeok/hdchq/blob/main/docs/OPS_STATUS.md`,
     ].join("\n");
