@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26",
+  "rules": {
+    "geekNewsUnlocksAt": "2027-01-02",
+    "maxPostsPerSubredditPerWeek": 1,
+    "cadence": "2-3 drops per week across rotating channels to maximize reach with zero spam risk"
+  },
+  "completed": [
+    { "date": "2026-12-26", "channel": "Disquiet", "project": "All 12 Portfolio Products", "status": "submitted_pending_approval", "url": "https://disquiet.io/products/arxiv-research-desk" },
+    { "date": "2026-12-26", "channel": "Minimal Gallery", "project": "hdchq.com", "status": "submitted", "url": "https://minimal.gallery" },
+    { "date": "2026-12-26", "channel": "Siteinspire", "project": "hdchq.com", "status": "in_review", "url": "https://www.siteinspire.com/account/submissions" },
+    { "date": "2026-12-26", "channel": "Reddit (r/iosapps)", "project": "HEUREKA: Idea Sky", "status": "published", "url": "https://www.reddit.com/r/iosapps/" },
+    { "date": "2026-12-26", "channel": "Reddit (r/ultrawidemasterrace)", "project": "1440×3440", "status": "published", "url": "https://www.reddit.com/r/ultrawidemasterrace/" }
+  ],
+  "queue": [
+    {
+      "id": "2026-12-27-reddit-sideproject-feedx",
+      "date": "2026-12-27",
+      "channel": "Reddit (r/SideProject)",
+      "submitUrl": "https://www.reddit.com/r/SideProject/submit/",
+      "appSlug": "feedx",
+      "project": "FeedX",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/apps/feedx/shot-1.png",
+      "title": "I built a fast real-time terminal that aggregates 96 market, AI & crypto sources with 30-day narrative memory — FeedX (Web, iOS & Android)",
+      "body": "Keeping up with equities, AI, and crypto across dozens of blogs and public Telegram channels was exhausting, so I built FeedX—a clean, ultra-fast timeline with cross-source verification and 30-day Narrative Memory (tracking emerging, accelerating, and reigniting themes).\n\nJust launched on Google Play alongside iOS & Web:\n- Web: https://feedx-ten.vercel.app\n- All platforms: https://hdchq.com/apps/feedx?utm_source=reddit\n\nWould love any feedback from fellow builders!"
+    },
+    {
+      "id": "2026-12-28-reddit-artificial-arxiv",
+      "date": "2026-12-28",
+      "channel": "Reddit (r/artificial)",
+      "submitUrl": "https://www.reddit.com/r/artificial/submit/",
+      "appSlug": "arxiv",
+      "project": "ArXiv Research Desk",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/apps/arxiv/shot-1.png",
+      "title": "I built an automated ArXiv Research Desk that decodes new AI papers every 6 hours into 3-min briefings & role lenses (1,878+ papers, Web & iOS)",
+      "body": "To keep up with daily arXiv AI papers without drowning in PDFs, I built an automated research archive that updates every 6 hours with 3-minute briefings, audio narration, Engineer/PM/Researcher perspective lenses, and 253+ linked GitHub repos.\n\n- Web: https://arxiv-ai-blog.vercel.app\n- iOS App & Info: https://hdchq.com/apps/arxiv?utm_source=reddit"
+    },
+    {
+      "id": "2026-12-30-reddit-iosapps-zoomair",
+      "date": "2026-12-30",
+      "channel": "Reddit (r/iosapps)",
+      "submitUrl": "https://www.reddit.com/r/iosapps/submit/",
+      "appSlug": "zoomair",
+      "project": "숨줌 (Zoom Air)",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/apps/zoomair/shot-1.png",
+      "title": "I turned daily air quality & weather checking into a Liquid Glass kinetic ritual with 180 collectible characters — Zoom Air (iOS)",
+      "body": "Most AQI apps feel like dry spreadsheets. I built Zoom Air with a Simple/Total dual Liquid Glass dashboard, a deep-press magnetic Mood Orb, iOS Home Widgets, ventilation streaks, and 180 weather-reactive Air-Dex characters.\n\n- App Store & Details: https://hdchq.com/apps/zoomair?utm_source=reddit"
+    },
+    {
+      "id": "2027-01-01-producthunt-heureka",
+      "date": "2027-01-01",
+      "channel": "Product Hunt",
+      "submitUrl": "https://www.producthunt.com/posts/new",
+      "appSlug": "heureka",
+      "project": "HEUREKA: Idea Sky",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/cards/04_heureka.jpg",
+      "title": "HEUREKA: Idea Sky — Collide floating idea clouds in a 120Hz physics sky",
+      "body": "Play First, Produce Later. Instead of staring at a blank prompt box, wander a 120Hz living sky of Idea Clouds, collide two thoughts to spark discoveries, map your Constellation, and turn sparks into build specs in Forge.\n\nhttps://hdchq.com/apps/heureka?utm_source=producthunt"
+    },
+    {
+      "id": "2027-01-02-geeknews-arxiv",
+      "date": "2027-01-02",
+      "channel": "GeekNews (Show GN — 7일 제한 해제일!)",
+      "submitUrl": "https://news.hada.io/write",
+      "appSlug": "arxiv",
+      "project": "ArXiv Research Desk",
+      "lang": "ko",
+      "status": "scheduled",
+      "asset": "public/apps/arxiv/shot-1.png",
+      "title": "Show GN: ArXiv Research Desk — 6시간마다 최신 AI 논문을 3분 브리핑·음성·직군별 렌즈로 해설하는 아카이브 (Web & iOS)",
+      "body": "매일 arXiv에 쏟아지는 AI 논문을 전부 읽기 벅차서, 6시간마다 최신 논문을 자동 수집·해설하는 한국어 리서치 허브를 1인으로 만들어 운영 중입니다. 현재 1,878편 이상의 AI 논문이 아카이빙돼 있고, 최근 iOS 앱(v1.1)도 정식 출시했습니다.\n\n- 3분 모닝 브리핑 & 라디오급 음성 낭독\n- 엔지니어 / PM / 연구자 직군별 관점 렌즈 전환\n- 4-in-1 리서치 랩 (GitHub 코드 253편+ · 연구소 트래커 · 개념 도감 · 논문 대조)\n\n웹: https://arxiv-ai-blog.vercel.app\niOS 앱: https://hdchq.com/go/arxiv\n스튜디오: https://hdchq.com/apps/arxiv?utm_source=geeknews"
+    },
+    {
+      "id": "2027-01-04-reddit-macapps-macrosniper",
+      "date": "2027-01-04",
+      "channel": "Reddit (r/macapps)",
+      "submitUrl": "https://www.reddit.com/r/macapps/submit/",
+      "appSlug": "macrosniper",
+      "project": "Macro Sniper & TradeSniper",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/cards/06_macrosniper.jpg",
+      "title": "Built standalone macOS market & macro intelligence desks (Macro Sniper + TradeSniper) to kill browser tab overload",
+      "body": "I got tired of keeping 15 heavy browser tabs open for macro rates, FX, and Binance/Bybit execution, so I built dedicated standalone macOS desks.\n\n- Macro Sniper: https://hdchq.com/apps/macrosniper?utm_source=reddit\n- TradeSniper: https://hdchq.com/apps/tradesniper?utm_source=reddit"
+    },
+    {
+      "id": "2027-01-06-geeknews-feedx",
+      "date": "2027-01-06",
+      "channel": "GeekNews (Show GN)",
+      "submitUrl": "https://news.hada.io/write",
+      "appSlug": "feedx",
+      "project": "FeedX",
+      "lang": "ko",
+      "status": "scheduled",
+      "asset": "public/apps/feedx/shot-1.png",
+      "title": "Show GN: FeedX — 96개 주식·AI·크립토 소스를 초고속 타임라인과 30일 내러티브 메모리로 모으는 터미널 (Web/iOS/Android)",
+      "body": "주식·AI·크립토 블로그와 공개 텔레그램 채널 96곳을 X 스타일 타임라인으로 통합하고, 30일 내러티브 메모리(신규 부상·가속·재점화)와 교차 검증 Decision Board를 제공하는 앱을 만들었습니다.\n\n웹: https://feedx-ten.vercel.app\n앱 및 상세: https://hdchq.com/apps/feedx?utm_source=geeknews"
+    },
+    {
+      "id": "2027-01-08-reddit-typography-hdctype",
+      "date": "2027-01-08",
+      "channel": "Reddit (r/typography) + Hacker News (Show HN)",
+      "submitUrl": "https://www.reddit.com/r/typography/submit/",
+      "appSlug": "hdctypeface",
+      "project": "HDC Type System (Open-Source Foundry)",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/brand/hdc-typeface-v3-master-verification.png",
+      "title": "I built an open-source 2-axis Variable geometric typeface family (wght + slnt, 399 glyphs, SIL OFL) using pure math & Python",
+      "body": "Built a complete geometric typeface system for my solo studio (HDC Company) from mathematical coordinates—2-axis Variable Font (31KB WOFF2), 399 GF Latin Core glyphs, 1,617 optical kerning pairs, and full UFO3 sources under SIL OFL 1.1.\n\n- GitHub: https://github.com/hundeok/hdc-typeface\n- Live Tester & Web CDN: https://hdchq.com/press?utm_source=reddit"
+    },
+    {
+      "id": "2027-01-10-geeknews-heureka",
+      "date": "2027-01-10",
+      "channel": "GeekNews (Show GN)",
+      "submitUrl": "https://news.hada.io/write",
+      "appSlug": "heureka",
+      "project": "HEUREKA: Idea Sky",
+      "lang": "ko",
+      "status": "scheduled",
+      "asset": "public/apps/heureka/shot-1.png",
+      "title": "Show GN: HEUREKA: Idea Sky — 프롬프트 대신 120Hz 하늘의 아이디어 구름을 충돌시켜 발상하는 iOS 창의성 게임",
+      "body": "빈 프롬프트 창을 노려보는 대신, 120Hz 물리 엔진 위에서 떠다니는 아이디어 구름을 터치하고 직접 충돌시켜 뜻밖의 조합을 발견하는 iOS 앱을 출시했습니다. 별자리 맵과 4:5 포스터 카드, Forge 실행 스펙 변환까지 담았습니다.\n\niOS App Store & 상세: https://hdchq.com/apps/heureka?utm_source=geeknews"
+    },
+    {
+      "id": "2027-01-12-reddit-iosapps-tickjack-bundle",
+      "date": "2027-01-12",
+      "channel": "Reddit (r/iosapps)",
+      "submitUrl": "https://www.reddit.com/r/iosapps/submit/",
+      "appSlug": "tickjack",
+      "project": "HDC Trading Suite (TickJack · HypeChimp · Antfolio · Noonchit)",
+      "lang": "en",
+      "status": "scheduled",
+      "asset": "public/cards/07_tickjack.jpg",
+      "title": "I shipped 4 indie finance & trading iOS/macOS apps solo (TickJack, HypeChimp, Antfolio, Noonchit) — here's the full hub",
+      "body": "Over the last year I built a suite of focused trading & market apps across iOS, macOS, and Android:\n- TickJack: real-time chart blackjack terminal\n- HypeChimp: social mention & rank delta tracker\n- Antfolio: one-touch multi-market investment journal\n- Noonchit: AI crypto monitoring\n\nAll 12 projects in one 3D studio hub: https://hdchq.com/?utm_source=reddit"
+    }
+  ]
+}
