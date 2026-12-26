@@ -110,7 +110,41 @@ function appendAutoFootsteps(prevApps, nextApps) {
     footsteps.entries = [...newEntries, ...footsteps.entries].slice(0, 60);
     fs.writeFileSync(FOOTSTEPS_PATH, JSON.stringify(footsteps, null, 2) + "\n", "utf8");
   }
-  return newEntries.length;
+  return newEntries;
+}
+
+async function notifyTelegram(newEntries) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId || newEntries.length === 0) return;
+
+  const lines = [
+    "🚀 *HDC HQ Father Bot — 스토어 자동 동기화 리포트*",
+    "",
+    ...newEntries.map((e) => `• *${e.titleKo}*\n  _${e.detailKo}_`),
+    "",
+    "🌐 https://hdchq.com/studio#footsteps",
+  ];
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: lines.join("\n"),
+        parse_mode: "Markdown",
+        disable_web_page_preview: true,
+      }),
+    });
+    if (!res.ok) {
+      console.warn("Telegram notify failed:", res.status);
+    } else {
+      console.log(`Sent Telegram notification (${newEntries.length} update(s)).`);
+    }
+  } catch (err) {
+    console.warn("Telegram notify error:", err.message || err);
+  }
 }
 
 // Known Android package mappings (Apple ID -> Google Play package + pre-launch fallback)
@@ -423,8 +457,9 @@ async function main() {
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(nextData, null, 2) + "\n", "utf8");
   const addedFootsteps = appendAutoFootsteps(prevApps, sortedApps);
+  await notifyTelegram(addedFootsteps);
   console.log(
-    `Updated ${OUTPUT_PATH} (${Object.keys(sortedApps).length} apps synced, +${addedFootsteps} auto footsteps).`
+    `Updated ${OUTPUT_PATH} (${Object.keys(sortedApps).length} apps synced, +${addedFootsteps.length} auto footsteps).`
   );
 }
 
