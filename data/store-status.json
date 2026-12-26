@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-25T03:56:51.149Z",
+  "syncedAt": "2026-12-26T03:54:41.040Z",
   "apps": {
     "antfolio": {
       "appleId": "6752892146",
@@ -40,6 +40,13 @@
           "pendingState": null,
           "url": "https://apps.apple.com/kr/app/id6843999290"
         },
+        "macos": {
+          "status": "in_review",
+          "version": "1.1.0",
+          "pendingVersion": null,
+          "pendingState": "WAITING_FOR_REVIEW",
+          "url": null
+        },
         "android": {
           "status": "beta",
           "packageId": "com.hundeok.arxivdesk",
@@ -69,11 +76,9 @@
           "url": null
         },
         "android": {
-          "status": "beta",
+          "status": "live",
           "packageId": "com.hundeok.feedx",
-          "url": null,
-          "noteKo": "비공개 테스트 활성",
-          "noteEn": "Closed Testing Active"
+          "url": "https://play.google.com/store/apps/details?id=com.hundeok.feedx"
         }
       }
     },
@@ -83,11 +88,11 @@
       "bundleId": "com.heureka.heureka",
       "platforms": {
         "ios": {
-          "status": "in_review",
+          "status": "live",
           "version": "1.0",
           "pendingVersion": null,
-          "pendingState": "WAITING_FOR_REVIEW",
-          "url": null
+          "pendingState": null,
+          "url": "https://apps.apple.com/kr/app/id6849515806"
         }
       }
     },
@@ -194,8 +199,8 @@
         "ios": {
           "status": "live",
           "version": "1.1.1",
-          "pendingVersion": null,
-          "pendingState": null,
+          "pendingVersion": "1.2.0",
+          "pendingState": "PREPARE_FOR_SUBMISSION",
           "url": "https://apps.apple.com/kr/app/id6844007448"
         }
       }
