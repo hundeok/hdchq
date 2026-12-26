@@ -2,19 +2,32 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Copy, Download, Mail } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { FLAGSHIP_APPS, STUDIO } from "@/data/apps";
 import { useSite } from "@/components/SiteProvider";
 
-const FONT_WEIGHTS = [
-  { weight: 300, label: "Light 300", file: "/brand/fonts/HDCTypeface-Light.ttf" },
-  { weight: 400, label: "Regular 400", file: "/brand/fonts/HDCTypeface-Regular.ttf" },
-  { weight: 700, label: "Bold 700", file: "/brand/fonts/HDCTypeface-Bold.ttf" },
+const WEIGHT_PRESETS = [
+  { weight: 300, label: "Light 300" },
+  { weight: 400, label: "Regular 400" },
+  { weight: 500, label: "Medium 500" },
+  { weight: 600, label: "SemiBold 600" },
+  { weight: 700, label: "Bold 700" },
 ] as const;
 
 const CDN_SNIPPET = `<link rel="stylesheet" href="https://hdchq.com/brand/hdc-typeface.css" />`;
+const TYPEFACE_REPO = "https://github.com/hundeok/hdc-typeface";
 
-const BRAND_ASSETS = [
+type BrandAsset = {
+  name: string;
+  file: string;
+  previewBg: string;
+  isFont?: boolean;
+  fontWeight?: number;
+  fontSlant?: number;
+  previewText?: string;
+};
+
+const BRAND_ASSETS: BrandAsset[] = [
   {
     name: "Logo — White (Transparent SVG)",
     file: "/brand/hdc-company-logo-transparent-white-outlined.svg",
@@ -26,37 +39,59 @@ const BRAND_ASSETS = [
     previewBg: "#f6f6f3",
   },
   {
-    name: "HDCTypeface Light 300 (TTF)",
-    file: "/brand/fonts/HDCTypeface-Light.ttf",
+    name: "HDCTypeface Variable v5.1 (TTF · wght + slnt)",
+    file: "/brand/fonts/HDCTypeface-Variable.ttf",
     previewBg: "#07080a",
     isFont: true,
-    fontWeight: 300,
+    fontWeight: 500,
+    fontSlant: -6,
+    previewText: "hdc company 0123",
   },
   {
-    name: "HDCTypeface Regular 400 (TTF)",
-    file: "/brand/fonts/HDCTypeface-Regular.ttf",
-    previewBg: "#07080a",
-    isFont: true,
-    fontWeight: 400,
-  },
-  {
-    name: "HDCTypeface Bold 700 (TTF)",
-    file: "/brand/fonts/HDCTypeface-Bold.ttf",
+    name: "HDCTypeface Variable v5.1 (WOFF2 · 27KB)",
+    file: "/brand/fonts/HDCTypeface-Variable.woff2",
     previewBg: "#07080a",
     isFont: true,
     fontWeight: 700,
+    fontSlant: 0,
+    previewText: "ÆØß ₩€© 2026",
   },
   {
-    name: "HDCTypeface v3 Master Specimen (PNG)",
-    file: "/brand/hdc-typeface-v3-master-verification.png",
+    name: "HDCHangulDisplay Light 300 (TTF · 2,350자)",
+    file: "/brand/fonts/HDCHangulDisplay-Light.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontWeight: 300,
+    previewText: "서울 기하학 서체",
+  },
+  {
+    name: "HDCHangulDisplay Regular 400 (TTF · 2,350자)",
+    file: "/brand/fonts/HDCHangulDisplay-Regular.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontWeight: 400,
+    previewText: "유레카 · 숨줌 · 피드",
+  },
+  {
+    name: "HDCHangulDisplay Bold 700 (TTF · 2,350자)",
+    file: "/brand/fonts/HDCHangulDisplay-Bold.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontWeight: 700,
+    previewText: "hdc 서울 2026",
+  },
+  {
+    name: "HDC Hangul Display Specimen (PNG)",
+    file: "/brand/hdc-hangul-verification.png",
     previewBg: "#07080a",
   },
 ];
 
 export default function PressKitPage() {
   const { lang } = useSite();
-  const [sample, setSample] = useState("hdc company 0123456789 ₩@&%©");
-  const [weight, setWeight] = useState<300 | 400 | 700>(400);
+  const [sample, setSample] = useState("hdc company 서울 · 기하학 타이포그래피 2026");
+  const [weight, setWeight] = useState<number>(400);
+  const [slant, setSlant] = useState<number>(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {
@@ -68,6 +103,8 @@ export default function PressKitPage() {
       // ignore clipboard errors in restricted contexts
     }
   };
+
+  const hangulWeight = weight >= 600 ? 700 : weight <= 340 ? 300 : 400;
 
   const studioBio =
     lang === "ko"
@@ -82,14 +119,14 @@ export default function PressKitPage() {
             <ArrowLeft size={14} />
             <span>{lang === "ko" ? "HDC HQ 홈으로" : "Back to HDC HQ"}</span>
           </Link>
-          <div className="section-label mono">PRESS KIT &amp; BRAND SYSTEM v3.0</div>
+          <div className="section-label mono">PRESS KIT &amp; HDC TYPE SYSTEM v5.1</div>
           <h1 className="hero-title" style={{ fontSize: "clamp(34px, 5vw, 56px)" }}>
             {lang === "ko" ? "프레스킷 & 브랜드 자산" : "Press Kit & Brand Assets"}
           </h1>
           <p className="hero-sub">
             {lang === "ko"
-              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 자체 기하 서체(HDCTypeface v3.0 · 3웨이트 · 100글리프), 앱별 소개 문구입니다."
-              : "Official HDC Company logos, custom geometric HDCTypeface v3.0 (Light / Regular / Bold · 100 glyphs + optical kerning), and ready-to-use copy."}
+              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 오픈소스 2축 가변 서체(HDC Typeface v5.1 · 399자) + 기하학 한글(HDC Hangul Display · 2,350자), 앱별 소개 문구입니다."
+              : "Official HDC Company logos, open-source 2-axis variable HDC Typeface v5.1 (399 GF Latin Core glyphs) + geometric HDC Hangul Display (2,350 KS Hangul), and ready-to-use copy."}
           </p>
           <div className="card-actions" style={{ marginTop: 24 }}>
             <a href={`mailto:${STUDIO.emailPress}`} className="btn btn-primary">
@@ -112,20 +149,31 @@ export default function PressKitPage() {
                   : "Copy Studio Bio"}
               </span>
             </button>
+            <a
+              href={TYPEFACE_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              <span>GitHub (SIL OFL 1.1)</span>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Interactive HDCTypeface v3.0 Specimen */}
+      {/* Interactive HDC Type System v5.1 Variable + Hangul Specimen */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-label mono">BESPOKE TYPEFACE v3.0 · 100 GLYPHS · OPTICAL KERNING</div>
-              <h2 className="section-title">HDC Typeface (Light · Regular · Bold)</h2>
+              <div className="section-label mono">
+                PILLAR 1 (VARIABLE 2-AXIS · 399 GLYPHS) + PILLAR 2 (HANGUL DISPLAY · 2,350자)
+              </div>
+              <h2 className="section-title">HDC Type System (Variable &amp; Hangul)</h2>
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {FONT_WEIGHTS.map((fw) => (
+              {WEIGHT_PRESETS.map((fw) => (
                 <button
                   key={fw.weight}
                   type="button"
@@ -145,15 +193,60 @@ export default function PressKitPage() {
               className="specimen-input mono"
               value={sample}
               onChange={(e) => setSample(e.target.value)}
-              placeholder="type a-z, 0-9, or symbols !@#$%&₩€©®™..."
-              aria-label="Test HDCTypeface"
+              placeholder="한글 · English · 0-9 · ÆØß · !@#$%&₩€©..."
+              aria-label="Test HDC Type System"
             />
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: 16,
+                marginTop: 14,
+              }}
+            >
+              <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
+                  WEIGHT (wght): {weight} · HANGUL: {hangulWeight}
+                </span>
+                <input
+                  type="range"
+                  min={300}
+                  max={700}
+                  step={1}
+                  value={weight}
+                  onChange={(e) => setWeight(Number(e.target.value))}
+                  style={{ accentColor: "#22c55e", cursor: "pointer" }}
+                />
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <span className="mono" style={{ fontSize: 11, opacity: 0.72 }}>
+                  SLANT (slnt): {slant}° (LATIN VARIABLE AXIS)
+                </span>
+                <input
+                  type="range"
+                  min={-12}
+                  max={0}
+                  step={0.5}
+                  value={slant}
+                  onChange={(e) => setSlant(Number(e.target.value))}
+                  style={{ accentColor: "#22c55e", cursor: "pointer" }}
+                />
+              </label>
+            </div>
+
             <div
               className="specimen-output hdc-font"
-              style={{ fontWeight: weight, fontKerning: "normal" }}
+              style={{
+                fontWeight: hangulWeight,
+                fontVariationSettings: `"wght" ${weight}, "slnt" ${slant}`,
+                fontKerning: "normal",
+                marginTop: 18,
+              }}
             >
-              {sample || "hdc company"}
+              {sample || "hdc company 서울 2026"}
             </div>
+
             <div
               style={{
                 display: "flex",
@@ -187,9 +280,11 @@ export default function PressKitPage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-label mono">OFFICIAL LOGOS &amp; FONTS</div>
+              <div className="section-label mono">OFFICIAL LOGOS &amp; OPEN-SOURCE TYPE PACK</div>
               <h2 className="section-title">
-                {lang === "ko" ? "공식 벡터 & 폰트 팩 (v3.0)" : "Official Vector & Font Pack (v3.0)"}
+                {lang === "ko"
+                  ? "공식 벡터 & 폰트 팩 (v5.1 + Hangul)"
+                  : "Official Vector & Font Pack (v5.1 + Hangul)"}
               </h2>
             </div>
           </div>
@@ -214,11 +309,12 @@ export default function PressKitPage() {
                       className="hdc-font"
                       style={{
                         color: "#f5f7fa",
-                        fontSize: 28,
+                        fontSize: 26,
                         fontWeight: asset.fontWeight ?? 400,
+                        fontVariationSettings: `"wght" ${asset.fontWeight ?? 400}, "slnt" ${asset.fontSlant ?? 0}`,
                       }}
                     >
-                      hdc 0123 ₩@&amp;%
+                      {asset.previewText ?? "hdc 0123 ₩@&%"}
                     </span>
                   ) : (
                     <img

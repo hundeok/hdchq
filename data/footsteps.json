@@ -24,13 +24,13 @@
       "auto": true
     },
     {
-      "id": "2026-12-26-hdc-typeface-pillar1",
+      "id": "2026-12-26-hdc-typeface-pillar1-2",
       "date": "2026.12.26",
       "type": "BRAND",
-      "titleKo": "HDC Type System 기둥 1 (2축 가변 폰트 · 399글리프) 오픈소스 공개",
-      "titleEn": "HDC Type System Pillar 1 — 2-Axis Variable Font (399 Glyphs)",
-      "detailKo": "wght(300–700) · slnt(0°~-12°) 2축 가변 폰트 및 GF Latin Core 399자 GitHub 공개 + gftools 빌드 검증 완료.",
-      "detailEn": "Open-sourced 2-axis variable font (wght/slnt, 399 GF Latin Core glyphs) on GitHub with gftools CI.",
+      "titleKo": "HDC Type System 기둥 1 (2축 가변 v5.1) + 기둥 2 (한글 디스플레이 2,350자) 배포",
+      "titleEn": "HDC Type System Pillar 1 (Variable v5.1) & Pillar 2 (Hangul Display 2,350)",
+      "detailKo": "wght(300–700)·slnt(0°~-12°) 2축 가변 폰트(399자) + 기하학 한글 2,350자(Light/Regular/Bold) GitHub 오픈소스 공개 및 hdchq.com CDN 배포.",
+      "detailEn": "Shipped 2-axis variable Latin font (399 glyphs) and 2,350-char geometric Hangul Display (3 weights) on GitHub and hdchq.com CDN.",
       "auto": false
     },
     {

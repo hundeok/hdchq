@@ -1,31 +1,38 @@
 @font-face {
   font-family: "HDCTypeface";
   src:
-    url("/brand/fonts/HDCTypeface-Light.woff2") format("woff2"),
-    url("/brand/fonts/HDCTypeface-Light.woff") format("woff"),
-    url("/brand/fonts/HDCTypeface-Light.ttf") format("truetype");
+    url("/brand/fonts/HDCTypeface-Variable.woff2") format("woff2"),
+    url("/brand/fonts/HDCTypeface-Variable.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCHangulDisplay";
+  src:
+    url("/brand/fonts/HDCHangulDisplay-Light.woff2") format("woff2"),
+    url("/brand/fonts/HDCHangulDisplay-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "HDCTypeface";
+  font-family: "HDCHangulDisplay";
   src:
-    url("/brand/fonts/HDCTypeface-Regular.woff2") format("woff2"),
-    url("/brand/fonts/HDCTypeface-Regular.woff") format("woff"),
-    url("/brand/fonts/HDCTypeface-Regular.ttf") format("truetype");
+    url("/brand/fonts/HDCHangulDisplay-Regular.woff2") format("woff2"),
+    url("/brand/fonts/HDCHangulDisplay-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "HDCTypeface";
+  font-family: "HDCHangulDisplay";
   src:
-    url("/brand/fonts/HDCTypeface-Bold.woff2") format("woff2"),
-    url("/brand/fonts/HDCTypeface-Bold.woff") format("woff"),
-    url("/brand/fonts/HDCTypeface-Bold.ttf") format("truetype");
+    url("/brand/fonts/HDCHangulDisplay-Bold.woff2") format("woff2"),
+    url("/brand/fonts/HDCHangulDisplay-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -104,9 +111,11 @@ button {
 }
 
 .hdc-font {
-  font-family: "HDCTypeface", monospace;
+  font-family: "HDCTypeface", "HDCHangulDisplay", monospace;
   font-weight: 400;
   letter-spacing: 0.04em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "mark" 1;
 }
 
 .mono {
