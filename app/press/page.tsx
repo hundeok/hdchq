@@ -6,6 +6,14 @@ import { ArrowLeft, Check, Copy, Download, Mail } from "lucide-react";
 import { FLAGSHIP_APPS, STUDIO } from "@/data/apps";
 import { useSite } from "@/components/SiteProvider";
 
+const FONT_WEIGHTS = [
+  { weight: 300, label: "Light 300", file: "/brand/fonts/HDCTypeface-Light.ttf" },
+  { weight: 400, label: "Regular 400", file: "/brand/fonts/HDCTypeface-Regular.ttf" },
+  { weight: 700, label: "Bold 700", file: "/brand/fonts/HDCTypeface-Bold.ttf" },
+] as const;
+
+const CDN_SNIPPET = `<link rel="stylesheet" href="https://hdchq.com/brand/hdc-typeface.css" />`;
+
 const BRAND_ASSETS = [
   {
     name: "Logo — White (Transparent SVG)",
@@ -18,21 +26,37 @@ const BRAND_ASSETS = [
     previewBg: "#f6f6f3",
   },
   {
-    name: "HDCTypeface Specimen (SVG)",
-    file: "/brand/hdc-typeface-specimen-outlined.svg",
-    previewBg: "#07080a",
-  },
-  {
-    name: "HDCTypeface Regular (TTF)",
-    file: "/brand/HDCTypeface-Regular.ttf",
+    name: "HDCTypeface Light 300 (TTF)",
+    file: "/brand/fonts/HDCTypeface-Light.ttf",
     previewBg: "#07080a",
     isFont: true,
+    fontWeight: 300,
+  },
+  {
+    name: "HDCTypeface Regular 400 (TTF)",
+    file: "/brand/fonts/HDCTypeface-Regular.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontWeight: 400,
+  },
+  {
+    name: "HDCTypeface Bold 700 (TTF)",
+    file: "/brand/fonts/HDCTypeface-Bold.ttf",
+    previewBg: "#07080a",
+    isFont: true,
+    fontWeight: 700,
+  },
+  {
+    name: "HDCTypeface v3 Master Specimen (PNG)",
+    file: "/brand/hdc-typeface-v3-master-verification.png",
+    previewBg: "#07080a",
   },
 ];
 
 export default function PressKitPage() {
   const { lang } = useSite();
-  const [sample, setSample] = useState("hdc company 0123456789");
+  const [sample, setSample] = useState("hdc company 0123456789 ₩@&%©");
+  const [weight, setWeight] = useState<300 | 400 | 700>(400);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copyText = async (id: string, text: string) => {
@@ -47,8 +71,8 @@ export default function PressKitPage() {
 
   const studioBio =
     lang === "ko"
-      ? "HDC Company(hdchq.com)는 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA)을 직접 설계하고 제작하는 독립 소프트웨어 스튜디오입니다."
-      : "HDC Company (hdchq.com) is an independent software studio in Seoul building ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.";
+      ? "HDC Company(hdchq.com)는 AI 연구 아카이브(ArXiv Research Desk), 실시간 마켓 시그널(FeedX), 공기질·캐릭터 도감(숨줌), 120Hz 아이디어 게임(HEUREKA) 등 12개 독립 소프트웨어를 직접 설계하고 제작하는 서울 기반 스튜디오입니다."
+      : "HDC Company (hdchq.com) is an independent software studio in Seoul building 12 original products including ArXiv Research Desk, FeedX, Zoom Air, and HEUREKA: Idea Sky.";
 
   return (
     <>
@@ -58,14 +82,14 @@ export default function PressKitPage() {
             <ArrowLeft size={14} />
             <span>{lang === "ko" ? "HDC HQ 홈으로" : "Back to HDC HQ"}</span>
           </Link>
-          <div className="section-label mono">PRESS KIT &amp; BRAND SYSTEM</div>
+          <div className="section-label mono">PRESS KIT &amp; BRAND SYSTEM v3.0</div>
           <h1 className="hero-title" style={{ fontSize: "clamp(34px, 5vw, 56px)" }}>
             {lang === "ko" ? "프레스킷 & 브랜드 자산" : "Press Kit & Brand Assets"}
           </h1>
           <p className="hero-sub">
             {lang === "ko"
-              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 자체 기하 서체(HDCTypeface), 앱별 소개 문구입니다."
-              : "Official HDC Company logos, custom geometric typeface specimen, and ready-to-use copy for journalists, creators, and newsletters."}
+              ? "기사·리뷰·유튜브·뉴스레터 소개에 바로 사용하실 수 있는 HDC Company 공식 로고, 자체 기하 서체(HDCTypeface v3.0 · 3웨이트 · 100글리프), 앱별 소개 문구입니다."
+              : "Official HDC Company logos, custom geometric HDCTypeface v3.0 (Light / Regular / Bold · 100 glyphs + optical kerning), and ready-to-use copy."}
           </p>
           <div className="card-actions" style={{ marginTop: 24 }}>
             <a href={`mailto:${STUDIO.emailPress}`} className="btn btn-primary">
@@ -92,22 +116,27 @@ export default function PressKitPage() {
         </div>
       </section>
 
-      {/* Interactive HDCTypeface Specimen */}
+      {/* Interactive HDCTypeface v3.0 Specimen */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-label mono">BESPOKE TYPEFACE</div>
-              <h2 className="section-title">HDC Typeface (a–z · 0–9)</h2>
+              <div className="section-label mono">BESPOKE TYPEFACE v3.0 · 100 GLYPHS · OPTICAL KERNING</div>
+              <h2 className="section-title">HDC Typeface (Light · Regular · Bold)</h2>
             </div>
-            <a
-              href="/brand/HDCTypeface-Regular.ttf"
-              download
-              className="btn btn-secondary"
-            >
-              <Download size={14} />
-              <span>HDCTypeface-Regular.ttf</span>
-            </a>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {FONT_WEIGHTS.map((fw) => (
+                <button
+                  key={fw.weight}
+                  type="button"
+                  className={weight === fw.weight ? "btn btn-primary" : "btn btn-secondary"}
+                  style={{ padding: "8px 14px", fontSize: 12 }}
+                  onClick={() => setWeight(fw.weight)}
+                >
+                  {fw.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="specimen-box">
@@ -115,12 +144,39 @@ export default function PressKitPage() {
               type="text"
               className="specimen-input mono"
               value={sample}
-              onChange={(e) => setSample(e.target.value.toLowerCase())}
-              placeholder="type lowercase a-z or 0-9..."
+              onChange={(e) => setSample(e.target.value)}
+              placeholder="type a-z, 0-9, or symbols !@#$%&₩€©®™..."
               aria-label="Test HDCTypeface"
             />
-            <div className="specimen-output hdc-font">
+            <div
+              className="specimen-output hdc-font"
+              style={{ fontWeight: weight, fontKerning: "normal" }}
+            >
               {sample || "hdc company"}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+                flexWrap: "wrap",
+                marginTop: 20,
+                paddingTop: 16,
+                borderTop: "1px solid var(--border)",
+              }}
+            >
+              <code className="mono" style={{ fontSize: 12, opacity: 0.78, wordBreak: "break-all" }}>
+                {CDN_SNIPPET}
+              </code>
+              <button
+                type="button"
+                className="icon-pill mono"
+                onClick={() => copyText("cdn", CDN_SNIPPET)}
+              >
+                {copiedId === "cdn" ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copiedId === "cdn" ? "COPIED" : "COPY WEB CDN"}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -131,9 +187,9 @@ export default function PressKitPage() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-label mono">OFFICIAL LOGOS</div>
+              <div className="section-label mono">OFFICIAL LOGOS &amp; FONTS</div>
               <h2 className="section-title">
-                {lang === "ko" ? "공식 벡터 로고 팩" : "Official Vector Pack"}
+                {lang === "ko" ? "공식 벡터 & 폰트 팩 (v3.0)" : "Official Vector & Font Pack (v3.0)"}
               </h2>
             </div>
           </div>
@@ -156,15 +212,19 @@ export default function PressKitPage() {
                   {asset.isFont ? (
                     <span
                       className="hdc-font"
-                      style={{ color: "#f5f7fa", fontSize: 28 }}
+                      style={{
+                        color: "#f5f7fa",
+                        fontSize: 28,
+                        fontWeight: asset.fontWeight ?? 400,
+                      }}
                     >
-                      a b c 0 1 2 3
+                      hdc 0123 ₩@&amp;%
                     </span>
                   ) : (
                     <img
                       src={asset.file}
                       alt={asset.name}
-                      style={{ maxHeight: 62, maxWidth: "85%", objectFit: "contain" }}
+                      style={{ maxHeight: 72, maxWidth: "88%", objectFit: "contain" }}
                     />
                   )}
                 </div>
@@ -179,7 +239,7 @@ export default function PressKitPage() {
                   <span style={{ fontWeight: 600, fontSize: 14 }}>{asset.name}</span>
                   <a href={asset.file} download className="icon-pill mono">
                     <Download size={13} />
-                    <span>SVG/TTF</span>
+                    <span>DOWNLOAD</span>
                   </a>
                 </div>
               </div>
@@ -235,14 +295,16 @@ export default function PressKitPage() {
                       <Download size={12} />
                       <span>Icon PNG</span>
                     </a>
-                    <a
-                      href={app.shots[0]}
-                      download={`${app.slug}-screenshot.png`}
-                      className="icon-pill mono"
-                    >
-                      <Download size={12} />
-                      <span>Screenshot PNG</span>
-                    </a>
+                    {app.shots[0] && (
+                      <a
+                        href={app.shots[0]}
+                        download={`${app.slug}-screenshot.png`}
+                        className="icon-pill mono"
+                      >
+                        <Download size={12} />
+                        <span>Screenshot</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               );

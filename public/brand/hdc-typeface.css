@@ -1,0 +1,43 @@
+/* HDC Typeface v3.0 — Official Webfont CDN (https://hdchq.com/brand/hdc-typeface.css)
+ * 3 Weights: Light (300), Regular (400), Bold (700)
+ * 100 glyphs per weight + contour-based optical kerning (GPOS + kern)
+ */
+
+@font-face {
+  font-family: "HDCTypeface";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Light.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Light.woff") format("woff"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCTypeface";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Regular.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Regular.woff") format("woff"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HDCTypeface";
+  src:
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Bold.woff2") format("woff2"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Bold.woff") format("woff"),
+    url("https://hdchq.com/brand/fonts/HDCTypeface-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hdc-typeface {
+  font-family: "HDCTypeface", sans-serif;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+}
