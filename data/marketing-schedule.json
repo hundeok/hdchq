@@ -11,7 +11,9 @@
     { "date": "2026-12-26", "channel": "Minimal Gallery", "project": "hdchq.com", "status": "submitted", "url": "https://minimal.gallery" },
     { "date": "2026-12-26", "channel": "Siteinspire", "project": "hdchq.com", "status": "in_review", "url": "https://www.siteinspire.com/account/submissions" },
     { "date": "2026-12-26", "channel": "Reddit (r/iosapps)", "project": "HEUREKA: Idea Sky", "status": "published", "url": "https://www.reddit.com/r/iosapps/" },
-    { "date": "2026-12-26", "channel": "Reddit (r/ultrawidemasterrace)", "project": "1440×3440", "status": "published", "url": "https://www.reddit.com/r/ultrawidemasterrace/" }
+    { "date": "2026-12-26", "channel": "Reddit (r/ultrawidemasterrace)", "project": "1440×3440", "status": "published", "url": "https://www.reddit.com/r/ultrawidemasterrace/" },
+    { "date": "2026-12-26", "channel": "Threads (@hdc.hq)", "project": "HDC Company 3-Part Launch Thread (Studio + Typeface + HEUREKA)", "status": "published", "url": "https://www.threads.com/@hdc.hq" },
+    { "date": "2026-12-26", "channel": "GitHub & hdchq.com CDN", "project": "HDC Type System Pillar 1 (Variable v5.1) + Pillar 2 (Hangul 2,350자 v1.1)", "status": "published", "url": "https://github.com/hundeok/hdc-typeface" }
   ],
   "queue": [
     {
@@ -114,9 +116,9 @@
       "project": "HDC Type System (Open-Source Foundry)",
       "lang": "en",
       "status": "scheduled",
-      "asset": "public/brand/hdc-typeface-v3-master-verification.png",
-      "title": "I built an open-source 2-axis Variable geometric typeface family (wght + slnt, 399 glyphs, SIL OFL) using pure math & Python",
-      "body": "Built a complete geometric typeface system for my solo studio (HDC Company) from mathematical coordinates—2-axis Variable Font (31KB WOFF2), 399 GF Latin Core glyphs, 1,617 optical kerning pairs, and full UFO3 sources under SIL OFL 1.1.\n\n- GitHub: https://github.com/hundeok/hdc-typeface\n- Live Tester & Web CDN: https://hdchq.com/press?utm_source=reddit"
+      "asset": "public/brand/hdc-hangul-verification.png",
+      "title": "I built an open-source 2-axis Variable geometric typeface + 2,350-char Hangul Display (SIL OFL) using pure math & Python",
+      "body": "Built a complete geometric typeface system for my solo studio (HDC Company) from mathematical coordinates—2-axis Variable Font (27KB WOFF2, 399 GF Latin Core glyphs) + geometric Hangul Display (2,350 KS Hangul across 3 weights), and full UFO3 sources under SIL OFL 1.1.\n\n- GitHub: https://github.com/hundeok/hdc-typeface\n- Live Variable + Hangul Tester & Web CDN: https://hdchq.com/press?utm_source=reddit"
     },
     {
       "id": "2027-01-10-geeknews-heureka",

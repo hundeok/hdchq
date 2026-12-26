@@ -54,20 +54,33 @@ async function main() {
   const pending = (schedule.queue || []).filter((q) => q.status === "scheduled");
 
   if (isDigest) {
+    const recentDone = (schedule.completed || [])
+      .slice(-5)
+      .map((item) => `• ${item.channel} — ${item.project}`)
+      .join("\n");
+
     const nextFive = pending
       .slice(0, 5)
       .map((item) => `• ${item.date} | ${item.channel}\n  → ${item.project}`)
       .join("\n");
 
     const msg = [
-      `📅 HDC Company 마케팅 로테이션 파이프라인 가동 (${today})`,
+      `📅 HDC Company 운영·마케팅 현황 요약 (${today})`,
       ``,
       `✅ 완료/접수: ${doneCount}건 | ⏳ 예약 대기: ${pending.length}건`,
       ``,
-      `[다가오는 5개 스케줄]`,
+      `[최근 완료]`,
+      recentDone,
+      ``,
+      `[다음 예정 스케줄 TOP 5]`,
       nextFive,
       ``,
-      `매일 오전 9:30(KST) 해당 날짜가 되면 복붙용 원고·링크·이미지 경로를 여기로 자동 배달합니다!`,
+      `[다음 세션 우선순위]`,
+      `• X(트위터) 광기 1인 스튜디오 페르소나 런칭`,
+      `• Threads API / X API v2 무인 자동 발행 연결`,
+      `• HDC Type System 기둥 3(Mono)~5 합류`,
+      ``,
+      `상세 문서: https://github.com/hundeok/hdchq/blob/main/docs/OPS_STATUS.md`,
     ].join("\n");
 
     await sendTelegram(msg);
