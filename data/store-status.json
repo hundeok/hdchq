@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-26T03:54:41.040Z",
+  "syncedAt": "2026-12-27T03:34:52.893Z",
   "apps": {
     "antfolio": {
       "appleId": "6752892146",
@@ -44,7 +44,7 @@
           "status": "in_review",
           "version": "1.1.0",
           "pendingVersion": null,
-          "pendingState": "WAITING_FOR_REVIEW",
+          "pendingState": "IN_REVIEW",
           "url": null
         },
         "android": {
