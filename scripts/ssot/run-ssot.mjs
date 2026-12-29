@@ -1,21 +1,28 @@
 #!/usr/bin/env node
 /**
- * HDC Company — Dual-Sink Single Source of Truth (SSOT) Telemetry Engine
+ * HDC Company — Dual-Sink Single Source of Truth (SSOT) Telemetry Engine v2
  *
- * Collects from all modular collectors (Apple ASC, GA4 10 properties, GitHub, Campaigns)
- * and persists idempotently into BOTH:
- *   Sink A: Git JSONL Time-Series Lake (data/telemetry/daily/YYYY-MM.jsonl, revenue.jsonl, ...)
- *   Sink B: Supabase Postgres Warehouse (hdc_ssot_* tables via PostgREST upsert)
+ * Modular Collectors:
+ *   - apple.mjs          (App Store daily downloads, updates, subscriptions & proceeds)
+ *   - apple-reviews.mjs  (App Store 9-app customer reviews & star ratings)
+ *   - ga4.mjs            (GA4 10 web/app properties: users, views, events, acquisition)
+ *   - gsc.mjs            (Google Search Console daily SEO queries, clicks, impressions, CTR)
+ *   - play-reviews.mjs   (Google Play Android reviews via androidpublisher API)
+ *   - github.mjs         (Open-source repo stars, forks, issues)
+ *   - campaigns.mjs      (Marketing launch drop log)
  *
- * Usage:
- *   node scripts/ssot/run-ssot.mjs --days=3     (daily incremental run)
- *   node scripts/ssot/run-ssot.mjs --days=14    (backfill run)
+ * Dual Sinks:
+ *   - Sink A: Git JSONL Time-Series Lake (data/telemetry/*)
+ *   - Sink B: Supabase Postgres Warehouse (hdc_ssot_* tables via PostgREST upsert)
  */
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectApple } from "./collectors/apple.mjs";
+import { collectAppleReviews } from "./collectors/apple-reviews.mjs";
 import { collectGa4 } from "./collectors/ga4.mjs";
+import { collectGsc } from "./collectors/gsc.mjs";
+import { collectPlayReviews } from "./collectors/play-reviews.mjs";
 import { collectGithub } from "./collectors/github.mjs";
 import { collectCampaigns } from "./collectors/campaigns.mjs";
 import { writeGitLake } from "./sinks/git-lake.mjs";
@@ -40,11 +47,14 @@ async function main() {
   const endDate = dates[0];
   const todayYmd = dateOffsetYmd(0);
 
-  console.log(`[SSOT] Collecting ${days}d window (${startDate} .. ${endDate}) + today (${todayYmd})`);
+  console.log(`[SSOT v2] Collecting ${days}d window (${startDate} .. ${endDate}) + today (${todayYmd})`);
 
-  const [apple, ga4, github] = await Promise.all([
+  const [apple, appleRev, ga4, gsc, playRev, github] = await Promise.all([
     collectApple(dates),
+    collectAppleReviews(),
     collectGa4(startDate, endDate),
+    collectGsc(startDate, endDate),
+    collectPlayReviews(),
     collectGithub(todayYmd),
   ]);
   const camp = collectCampaigns(ROOT);
@@ -54,22 +64,24 @@ async function main() {
     revenueEvents: apple.revenueEvents,
     acquisition: ga4.acquisition,
     campaigns: camp.campaigns,
+    reviews: [...appleRev.reviews, ...playRev.reviews],
+    seoRows: gsc.seoRows,
   };
 
   console.log(
-    `[SSOT] Collected: dailyMetrics=${payload.dailyMetrics.length}, revenue=${payload.revenueEvents.length}, acquisition=${payload.acquisition.length}, campaigns=${payload.campaigns.length}`
+    `[SSOT v2] Collected: dailyMetrics=${payload.dailyMetrics.length}, revenue=${payload.revenueEvents.length}, acquisition=${payload.acquisition.length}, reviews=${payload.reviews.length}, seo=${payload.seoRows.length}, campaigns=${payload.campaigns.length}`
   );
 
   // Sink A: Git JSONL Time-Series Lake
   const gitRes = writeGitLake(ROOT, payload);
-  console.log("[SSOT] Sink A (Git Lake):", JSON.stringify(gitRes.totals));
+  console.log("[SSOT v2] Sink A (Git Lake):", JSON.stringify(gitRes.totals));
 
   // Sink B: Supabase Postgres Warehouse
   const supaRes = await writeSupabaseSink(payload);
-  console.log("[SSOT] Sink B (Supabase):", JSON.stringify(supaRes));
+  console.log("[SSOT v2] Sink B (Supabase):", JSON.stringify(supaRes));
 }
 
 main().catch((err) => {
-  console.error("[SSOT] Fatal error:", err.message || err);
+  console.error("[SSOT v2] Fatal error:", err.message || err);
   process.exit(1);
 });

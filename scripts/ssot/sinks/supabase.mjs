@@ -43,7 +43,7 @@ async function postgrestUpsert(baseUrl, serviceKey, table, rows, onConflict) {
   return { table, count: rows.length };
 }
 
-export async function writeSupabaseSink({ dailyMetrics, revenueEvents, acquisition, campaigns }) {
+export async function writeSupabaseSink({ dailyMetrics, revenueEvents, acquisition, campaigns, reviews = [], seoRows = [] }) {
   const baseUrl = process.env.SSOT_SUPABASE_URL;
   const serviceKey = process.env.SSOT_SUPABASE_SERVICE_KEY;
   if (!baseUrl || !serviceKey) {
@@ -57,6 +57,8 @@ export async function writeSupabaseSink({ dailyMetrics, revenueEvents, acquisiti
     postgrestUpsert(baseUrl, serviceKey, "hdc_ssot_revenue_events", revenueEvents, "event_date,platform,sku,country_code,device,event_type"),
     postgrestUpsert(baseUrl, serviceKey, "hdc_ssot_acquisition", acquisition, "metric_date,entity_id,source_medium"),
     postgrestUpsert(baseUrl, serviceKey, "hdc_ssot_campaigns", campaigns, "id"),
+    postgrestUpsert(baseUrl, serviceKey, "hdc_ssot_reviews", reviews, "id"),
+    postgrestUpsert(baseUrl, serviceKey, "hdc_ssot_seo", seoRows, "metric_date,site_url,query"),
   ]);
 
   return { synced: results };

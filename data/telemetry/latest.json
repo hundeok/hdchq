@@ -5,6 +5,8 @@
     "dailyMetricRows": 40,
     "revenueRows": 1,
     "acquisitionRows": 29,
-    "campaignRows": 8
+    "campaignRows": 8,
+    "reviewRows": 3,
+    "seoRows": 0
   }
 }

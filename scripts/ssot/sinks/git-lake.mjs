@@ -25,7 +25,7 @@ function upsertJsonl(filePath, records, keyFn) {
   return sorted.length;
 }
 
-export function writeGitLake(rootDir, { dailyMetrics, revenueEvents, acquisition, campaigns }) {
+export function writeGitLake(rootDir, { dailyMetrics, revenueEvents, acquisition, campaigns, reviews = [], seoRows = [] }) {
   const base = path.join(rootDir, "data", "telemetry");
   fs.mkdirSync(path.join(base, "daily"), { recursive: true });
 
@@ -64,14 +64,28 @@ export function writeGitLake(rootDir, { dailyMetrics, revenueEvents, acquisition
     (r) => r.id
   );
 
+  const reviewCount = upsertJsonl(
+    path.join(base, "reviews.jsonl"),
+    reviews,
+    (r) => r.id
+  );
+
+  const seoCount = upsertJsonl(
+    path.join(base, "seo.jsonl"),
+    seoRows,
+    (r) => `${r.metric_date}|${r.site_url}|${r.query}`
+  );
+
   const summary = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: new Date().toISOString(),
     totals: {
       dailyMetricRows: dailyCount,
       revenueRows: revCount,
       acquisitionRows: acqCount,
       campaignRows: campCount,
+      reviewRows: reviewCount,
+      seoRows: seoCount,
     },
   };
   fs.writeFileSync(path.join(base, "latest.json"), JSON.stringify(summary, null, 2) + "\n", "utf8");
