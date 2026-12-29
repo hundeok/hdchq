@@ -40,7 +40,7 @@ Father Bot (Telegram): `@hdchq_father_bot`
 - **Pillar 3 (`hdc-mono`)**: 640 UPM Coding Monospace Variable (`7.4KB` WOFF2) + **24 geometric coding ligatures** (`->`, `=>`, `!==`, `|>`, `::`, `<>`).
 - **Pillar 4 (`hdc-stencil`)**: `HDCStencil` (laser-cut bridge-safe) & `HDCInline` (precision double-line display).
 - **Pillar 5 (`hdc-icons`)**: **108 Geometric UI Icons** (3 weights `.ttf/.woff2` + 108 `.svg` + `HDCIcons.tsx` React components).
-- **Synced Everywhere**: GitHub (`hundeok/hdc-typeface` `2df6ac8`), macOS (`/Users/hdchom4/Library/Fonts/` 20종), `https://hdchq.com/brand/hdc-typeface.css` CDN & `https://hdchq.com/press` Live Studio.
+- **Synced Everywhere**: GitHub (`hundeok/hdc-typeface` `2df6ac8`), **Google Fonts Official Submission (`https://github.com/google/fonts/issues/11901`)**, macOS (`/Users/hdchom4/Library/Fonts/` 20종), `https://hdchq.com/brand/hdc-typeface.css` CDN & `https://hdchq.com/press` Live Studio.
 
 ---
 

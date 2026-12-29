@@ -2,6 +2,16 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "2026-12-29-google-fonts-submission",
+      "date": "2026.12.29",
+      "type": "BRAND",
+      "titleKo": "Google Fonts 공식 신규 서체 심사 접수 (google/fonts #11901)",
+      "titleEn": "Submitted HDC Typeface to Google Fonts (google/fonts#11901)",
+      "detailKo": "HDC Typeface 2축 가변 서체 및 5기둥 오픈소스 타입 시스템을 Google Fonts 공식 온보딩 트래커에 제출했습니다.",
+      "detailEn": "Filed official Google Fonts onboarding submission (#11901) for the 2-axis variable HDC Typeface and 5-pillar open-source type system.",
+      "auto": false
+    },
+    {
       "id": "2026-12-26-heureka-ios-live",
       "date": "2026.12.26",
       "type": "RELEASE",
