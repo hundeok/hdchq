@@ -1,9 +1,9 @@
-name: Father Bot Revenue & Downloads Report
+name: Father Bot Daily Revenue & Analytics
 
 on:
   schedule:
-    # Runs every Monday at 00:05 UTC (09:05 KST)
-    - cron: "5 0 * * 1"
+    # Runs EVERY DAY at 00:05 UTC (09:05 KST)
+    - cron: "5 0 * * *"
   workflow_dispatch:
     inputs:
       days:
@@ -23,12 +23,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run Apple App Store Revenue & Downloads Report
+      - name: Run Daily Unified Apple + GA4 Report
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
