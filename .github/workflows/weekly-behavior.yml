@@ -1,0 +1,33 @@
+name: Father Bot Weekly Behavior & Growth Loop
+
+on:
+  schedule:
+    # Runs every Monday at 00:10 UTC (09:10 KST)
+    - cron: "10 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Lookback days (default 7)"
+        required: false
+        default: "7"
+
+jobs:
+  behavior:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Weekly Behavior & Growth Feedback
+        env:
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          node scripts/weekly-behavior.mjs --days="$DAYS"
