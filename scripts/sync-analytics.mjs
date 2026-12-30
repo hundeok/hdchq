@@ -1,29 +1,24 @@
 #!/usr/bin/env node
 /**
- * HDC Company — Father Bot Daily Unified Revenue & Analytics Engine
+ * HDC Company — Father Bot Executive Morning Brief (Telegram HTML)
  *
- * Aggregates across ALL onboarded HDC Company apps & websites:
- *   1. Apple App Store Connect Sales Reports (all 9+ iOS/macOS apps:
- *      yesterday + 7-day downloads, subscriptions, renewals, developer proceeds)
- *   2. Google Analytics 4 Data API v1beta (all 10 web & Firebase app properties:
- *      yesterday + 7-day active users, views/events) — pure Node.js RS256 JWT
- *
- * Pushes one clean, scannable daily digest to Telegram (@hdchq_father_bot).
- *
- * Env vars:
- *   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (or ASC_PRIVATE_KEY_PATH), ASC_VENDOR_NUMBER
- *   GA4_SERVICE_ACCOUNT_JSON (optional JSON string) OR GA4_SERVICE_ACCOUNT_PATH (local .json path)
- *   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+ * Reads live Apple App Store Sales + GA4 10 properties + local SSOT telemetry
+ * (SEO keywords from GSC, customer reviews from Apple/Play, acquisition channels)
+ * and delivers a concise, scannable Founder Morning Brief to @hdchq_father_bot.
  */
 
 import crypto from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
 import zlib from "node:zlib";
+import { fileURLToPath } from "node:url";
 
-// All 10 onboarded GA4 properties across both Google accounts (hdcho102303 + hundeok1985)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const TELEMETRY_DIR = path.resolve(__dirname, "..", "data", "telemetry");
+
 const GA4_PROPERTIES = [
   { id: "571514574", name: "hdchq.com", kind: "web" },
-  { id: "546691773", name: "ArXiv AI Blog", kind: "web" },
+  { id: "546691773", name: "ArXiv Blog", kind: "web" },
   { id: "510065916", name: "HypeChimp", kind: "app" },
   { id: "489538749", name: "Noonchit", kind: "app" },
   { id: "504603181", name: "Antfolio", kind: "app" },
@@ -34,9 +29,21 @@ const GA4_PROPERTIES = [
   { id: "487265233", name: "CoinDetector", kind: "app" },
 ];
 
+const COUNTRY_KO = {
+  KR: "한국", US: "미국", GB: "영국", SE: "스웨덴", RU: "러시아",
+  JP: "일본", CN: "중국", CA: "캐나다", DE: "독일", FR: "프랑스",
+  FRA: "프랑스", KOR: "한국", USA: "미국", IN: "인도", IE: "아일랜드",
+};
+
 const DOWNLOAD_TYPES = new Set(["1", "1F", "1T", "F1", "1-B", "1E", "1EP", "1EU"]);
-const UPDATE_TYPES = new Set(["7", "7F", "7T", "F7"]);
 const IAP_TYPES = new Set(["IA1", "IA9", "IAY", "IAC", "IA1-M", "IA9-M", "IAY-M"]);
+
+function escHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 function b64url(input) {
   return Buffer.from(input)
@@ -46,40 +53,48 @@ function b64url(input) {
     .replace(/\//g, "_");
 }
 
-function todayKstLabel() {
+function todayKstShort() {
   const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
-  const y = kst.getUTCFullYear();
-  const m = String(kst.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(kst.getUTCDate()).padStart(2, "0");
+  const m = kst.getUTCMonth() + 1;
+  const d = kst.getUTCDate();
   const days = ["일", "월", "화", "수", "목", "금", "토"];
-  return `${y}.${m}.${d} (${days[kst.getUTCDay()]})`;
+  return `${m}/${d} (${days[kst.getUTCDay()]})`;
 }
 
 function dateOffsetYmd(daysAgo) {
   const d = new Date(Date.now() - daysAgo * 86400 * 1000);
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(
+    d.getUTCDate()
+  ).padStart(2, "0")}`;
 }
 
-/* ─────────────────────────── 1. APPLE APP STORE CONNECT ─────────────────────────── */
-
-function getAscPrivateKey() {
-  if (process.env.ASC_PRIVATE_KEY) {
-    return process.env.ASC_PRIVATE_KEY.replace(/\\n/g, "\n");
-  }
-  if (process.env.ASC_PRIVATE_KEY_PATH) {
-    return fs.readFileSync(process.env.ASC_PRIVATE_KEY_PATH, "utf8");
-  }
-  throw new Error("Missing ASC_PRIVATE_KEY or ASC_PRIVATE_KEY_PATH");
+function readJsonl(filePath) {
+  if (!fs.existsSync(filePath)) return [];
+  return fs
+    .readFileSync(filePath, "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
 }
+
+/* ─────────────────────────── APPLE SALES ─────────────────────────── */
 
 function makeAscJwt() {
   const keyId = process.env.ASC_KEY_ID;
   const issuerId = process.env.ASC_ISSUER_ID;
-  if (!keyId || !issuerId) throw new Error("Missing ASC_KEY_ID or ASC_ISSUER_ID");
-  const key = getAscPrivateKey();
+  const key = process.env.ASC_PRIVATE_KEY
+    ? process.env.ASC_PRIVATE_KEY.replace(/\\n/g, "\n")
+    : process.env.ASC_PRIVATE_KEY_PATH
+    ? fs.readFileSync(process.env.ASC_PRIVATE_KEY_PATH, "utf8")
+    : null;
+  if (!keyId || !issuerId || !key) throw new Error("Missing ASC credentials");
   const now = Math.floor(Date.now() / 1000);
   const header = b64url(JSON.stringify({ alg: "ES256", kid: keyId, typ: "JWT" }));
   const payload = b64url(
@@ -92,10 +107,10 @@ function makeAscJwt() {
   return `${header}.${payload}.${b64url(sig)}`;
 }
 
-async function fetchDailySalesReport(jwt, vendorNumber, reportDate) {
+async function fetchDaySales(jwt, vendorNumber, ymd) {
   const params = new URLSearchParams({
     "filter[frequency]": "DAILY",
-    "filter[reportDate]": reportDate,
+    "filter[reportDate]": ymd,
     "filter[reportSubType]": "SUMMARY",
     "filter[reportType]": "SALES",
     "filter[vendorNumber]": vendorNumber,
@@ -106,49 +121,37 @@ async function fetchDailySalesReport(jwt, vendorNumber, reportDate) {
     { headers: { Authorization: `Bearer ${jwt}`, Accept: "application/a-gzip" } }
   );
   if (res.status === 404) return [];
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`ASC ${reportDate} HTTP ${res.status}: ${errText.slice(0, 160)}`);
-  }
-  const buf = Buffer.from(await res.arrayBuffer());
-  const tsv = zlib.gunzipSync(buf).toString("utf8");
+  if (!res.ok) throw new Error(`ASC ${ymd} HTTP ${res.status}`);
+  const tsv = zlib.gunzipSync(Buffer.from(await res.arrayBuffer())).toString("utf8");
   const lines = tsv.split(/\r?\n/).filter((l) => l.trim().length > 0);
   if (lines.length < 2) return [];
   const headers = lines[0].split("\t").map((h) => h.trim());
-  const rows = [];
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split("\t");
-    const row = {};
-    for (let j = 0; j < headers.length; j++) row[headers[j]] = (cols[j] ?? "").trim();
-    row._reportDate = reportDate;
-    rows.push(row);
-  }
-  return rows;
+  return lines.slice(1).map((line) => {
+    const cols = line.split("\t");
+    const row = { _date: ymd };
+    headers.forEach((h, idx) => (row[h] = (cols[idx] ?? "").trim()));
+    return row;
+  });
 }
 
-async function collectAppleData(days) {
+async function collectApple(days) {
   const vendorNumber = process.env.ASC_VENDOR_NUMBER;
-  if (!vendorNumber) throw new Error("Missing ASC_VENDOR_NUMBER");
   const jwt = makeAscJwt();
-
-  // Fetch days in parallel (batches of 7 to stay polite)
   const dates = Array.from({ length: days }, (_, idx) => dateOffsetYmd(idx + 1));
   const allRows = [];
   for (let i = 0; i < dates.length; i += 7) {
-    const batch = dates.slice(i, i + 7);
-    const results = await Promise.all(
-      batch.map((ymd) => fetchDailySalesReport(jwt, vendorNumber, ymd))
+    const res = await Promise.all(
+      dates.slice(i, i + 7).map((ymd) => fetchDaySales(jwt, vendorNumber, ymd))
     );
-    for (const rows of results) allRows.push(...rows);
+    res.forEach((rows) => allRows.push(...rows));
   }
 
-  const latestDate = dates[0]; // yesterday UTC
-  const appDownloads = new Map();
-  let totalDownloads = 0;
-  let yesterdayDownloads = 0;
-  let totalUpdates = 0;
-  const revenueEvents = [];
-  const proceedsByCurrency = new Map();
+  const latestDate = dates[0];
+  const downloads = new Map();
+  let totalDl = 0;
+  let d1Dl = 0;
+  const revenues = [];
+  const proceedsByCur = new Map();
 
   for (const r of allRows) {
     const ptype = r["Product Type Identifier"];
@@ -156,72 +159,51 @@ async function collectAppleData(days) {
     const proceeds = Number(r["Developer Proceeds"] || 0);
     const price = Number(r["Customer Price"] || 0);
     const title = r["Title"] || r["SKU"];
-    const country = r["Country Code"] || "??";
-    const curProceeds = r["Currency of Proceeds"] || r["Customer Currency"] || "";
-    const curCustomer = r["Customer Currency"] || "";
+    const cc = r["Country Code"] || "??";
+    const curP = r["Currency of Proceeds"] || r["Customer Currency"] || "";
+    const curC = r["Customer Currency"] || "";
 
     if (DOWNLOAD_TYPES.has(ptype) && units > 0) {
-      totalDownloads += units;
-      if (r._reportDate === latestDate) yesterdayDownloads += units;
-      if (!appDownloads.has(title)) appDownloads.set(title, { units: 0, countries: new Map() });
-      const entry = appDownloads.get(title);
-      entry.units += units;
-      entry.countries.set(country, (entry.countries.get(country) || 0) + units);
-    } else if (UPDATE_TYPES.has(ptype) && units > 0) {
-      totalUpdates += units;
+      totalDl += units;
+      if (r._date === latestDate) d1Dl += units;
+      if (!downloads.has(title)) downloads.set(title, { units: 0, countries: new Map() });
+      const e = downloads.get(title);
+      e.units += units;
+      e.countries.set(cc, (e.countries.get(cc) || 0) + units);
     }
-
     if (IAP_TYPES.has(ptype) || proceeds > 0) {
-      revenueEvents.push({
-        date: r._reportDate,
+      revenues.push({
+        date: r._date,
         title,
-        units,
         price,
-        curCustomer,
+        curC,
         proceeds,
-        curProceeds,
-        country,
-        subscription: r["Subscription"] || "",
-        period: r["Period"] || "",
-        device: r["Device"] || "",
+        curP,
+        cc,
+        sub: r["Subscription"] || "",
       });
-      if (proceeds > 0 && curProceeds) {
-        proceedsByCurrency.set(
-          curProceeds,
-          (proceedsByCurrency.get(curProceeds) || 0) + proceeds * Math.max(1, units)
-        );
+      if (proceeds > 0 && curP) {
+        proceedsByCur.set(curP, (proceedsByCur.get(curP) || 0) + proceeds * Math.max(1, units));
       }
     }
   }
 
-  return {
-    latestDate,
-    rangeStart: dates[dates.length - 1],
-    totalDownloads,
-    yesterdayDownloads,
-    totalUpdates,
-    appDownloads,
-    revenueEvents,
-    proceedsByCurrency,
-  };
+  return { latestDate, totalDl, d1Dl, downloads, revenues, proceedsByCur };
 }
 
-/* ─────────────────────────── 2. GOOGLE ANALYTICS 4 DATA API ─────────────────────────── */
+/* ─────────────────────────── GA4 DATA ─────────────────────────── */
 
-function loadGa4ServiceAccount() {
-  if (process.env.GA4_SERVICE_ACCOUNT_JSON) {
-    return JSON.parse(process.env.GA4_SERVICE_ACCOUNT_JSON);
-  }
-  if (process.env.GA4_SERVICE_ACCOUNT_PATH) {
-    return JSON.parse(fs.readFileSync(process.env.GA4_SERVICE_ACCOUNT_PATH, "utf8"));
-  }
-  return null;
-}
+async function collectGa4(days) {
+  const sa = process.env.GA4_SERVICE_ACCOUNT_JSON
+    ? JSON.parse(process.env.GA4_SERVICE_ACCOUNT_JSON)
+    : process.env.GA4_SERVICE_ACCOUNT_PATH
+    ? JSON.parse(fs.readFileSync(process.env.GA4_SERVICE_ACCOUNT_PATH, "utf8"))
+    : null;
+  if (!sa) return null;
 
-async function getGoogleAccessToken(sa) {
   const now = Math.floor(Date.now() / 1000);
-  const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const payload = b64url(
+  const h = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const p = b64url(
     JSON.stringify({
       iss: sa.client_email,
       scope: "https://www.googleapis.com/auth/analytics.readonly",
@@ -230,88 +212,113 @@ async function getGoogleAccessToken(sa) {
       exp: now + 3600,
     })
   );
-  const sig = crypto.sign("RSA-SHA256", Buffer.from(`${header}.${payload}`), sa.private_key);
-  const assertion = `${header}.${payload}.${b64url(sig)}`;
-
-  const res = await fetch("https://oauth2.googleapis.com/token", {
+  const sig = b64url(crypto.sign("RSA-SHA256", Buffer.from(`${h}.${p}`), sa.private_key));
+  const tr = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion,
+      assertion: `${h}.${p}.${sig}`,
     }),
   });
-  if (!res.ok) {
-    throw new Error(`Google OAuth HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  }
-  const data = await res.json();
-  return data.access_token;
-}
+  const { access_token: token } = await tr.json();
 
-async function queryGa4Property(token, prop, days) {
-  const res = await fetch(
-    `https://analyticsdata.googleapis.com/v1beta/properties/${prop.id}:runReport`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        dateRanges: [
-          { startDate: "yesterday", endDate: "yesterday", name: "d1" },
-          { startDate: `${days}daysAgo`, endDate: "yesterday", name: "dn" },
-        ],
-        metrics: [
-          { name: "activeUsers" },
-          { name: "screenPageViews" },
-          { name: "eventCount" },
-        ],
-      }),
-    }
-  );
-  if (!res.ok) {
-    const errText = await res.text();
-    return { ...prop, error: `HTTP ${res.status}`, detail: errText.slice(0, 120) };
-  }
-  const data = await res.json();
-  const rows = data.rows || [];
-  let d1Users = 0;
-  let dnUsers = 0;
-  let dnViews = 0;
-  let dnEvents = 0;
-
-  for (const row of rows) {
-    const rangeName = row.dimensionValues?.[0]?.value;
-    const vals = (row.metricValues || []).map((m) => Number(m.value || 0));
-    if (rangeName === "d1" || rows.length === 1) {
-      if (rangeName === "d1") {
-        d1Users = vals[0] || 0;
-      } else {
-        dnUsers = vals[0] || 0;
-        dnViews = vals[1] || 0;
-        dnEvents = vals[2] || 0;
+  return Promise.all(
+    GA4_PROPERTIES.map(async (prop) => {
+      const res = await fetch(
+        `https://analyticsdata.googleapis.com/v1beta/properties/${prop.id}:runReport`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            dateRanges: [
+              { startDate: "yesterday", endDate: "yesterday", name: "d1" },
+              { startDate: `${days}daysAgo`, endDate: "yesterday", name: "dn" },
+            ],
+            metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }, { name: "eventCount" }],
+          }),
+        }
+      );
+      if (!res.ok) return { ...prop, d1: 0, dn: 0, views: 0, events: 0 };
+      const data = await res.json();
+      let d1 = 0, dn = 0, views = 0, events = 0;
+      for (const row of data.rows || []) {
+        const rn = row.dimensionValues?.[0]?.value;
+        const vals = (row.metricValues || []).map((m) => Number(m.value || 0));
+        if (rn === "d1") d1 = vals[0] || 0;
+        else {
+          dn = vals[0] || 0;
+          views = vals[1] || 0;
+          events = vals[2] || 0;
+        }
       }
-    } else if (rangeName === "dn") {
-      dnUsers = vals[0] || 0;
-      dnViews = vals[1] || 0;
-      dnEvents = vals[2] || 0;
-    }
+      return { ...prop, d1, dn, views, events };
+    })
+  );
+}
+
+/* ─────────────────────────── LOCAL SSOT ENRICHMENT ─────────────────────────── */
+
+function loadSsotEnrichment(days) {
+  const cutoff = dateOffsetYmd(days);
+
+  // 1. SEO keywords (top 3 by impressions in lookback window)
+  const seoRaw = readJsonl(path.join(TELEMETRY_DIR, "seo.jsonl")).filter(
+    (r) => r.metric_date >= cutoff
+  );
+  const seoMap = new Map();
+  let totalSeoImpr = 0;
+  let totalSeoClicks = 0;
+  for (const r of seoRaw) {
+    totalSeoImpr += r.impressions || 0;
+    totalSeoClicks += r.clicks || 0;
+    const prev = seoMap.get(r.query) || { query: r.query, clicks: 0, impr: 0, posSum: 0, n: 0 };
+    prev.clicks += r.clicks || 0;
+    prev.impr += r.impressions || 0;
+    prev.posSum += r.position || 0;
+    prev.n += 1;
+    seoMap.set(r.query, prev);
   }
-  return { ...prop, d1Users, dnUsers, dnViews, dnEvents };
+  const topSeo = [...seoMap.values()]
+    .sort((a, b) => b.clicks - a.clicks || b.impr - a.impr)
+    .slice(0, 3);
+
+  // 2. Acquisition channels for hdchq.com
+  const acqRaw = readJsonl(path.join(TELEMETRY_DIR, "acquisition.jsonl")).filter(
+    (r) => r.metric_date >= cutoff && r.entity_id === "hdchq.com"
+  );
+  const chMap = new Map();
+  for (const r of acqRaw) {
+    let label = r.source_medium;
+    if (label.startsWith("(direct)")) label = "직접";
+    else if (label.includes("reddit")) label = "Reddit";
+    else if (label.includes("facebook") || label.includes("threads")) label = "Threads/Meta";
+    else if (label.includes("google")) label = "Google";
+    chMap.set(label, (chMap.get(label) || 0) + (r.sessions || 0));
+  }
+  const topChannels = [...chMap.entries()].sort((a, b) => b[1] - a[1]);
+
+  // 3. Reviews summary
+  const reviews = readJsonl(path.join(TELEMETRY_DIR, "reviews.jsonl")).sort((a, b) =>
+    (b.reviewed_at || "").localeCompare(a.reviewed_at || "")
+  );
+  const avgRating =
+    reviews.length > 0
+      ? (reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length).toFixed(1)
+      : null;
+
+  return { totalSeoImpr, totalSeoClicks, topSeo, topChannels, reviews, avgRating };
 }
 
-async function collectGa4Data(days) {
-  const sa = loadGa4ServiceAccount();
-  if (!sa) return null;
-  const token = await getGoogleAccessToken(sa);
-  const results = await Promise.all(GA4_PROPERTIES.map((p) => queryGa4Property(token, p, days)));
-  return results;
+/* ─────────────────────────── BUILD EXECUTIVE BRIEF ─────────────────────────── */
+
+function fmtMoney(cur, amt) {
+  if (cur === "KRW") return `₩${Math.round(amt).toLocaleString()}`;
+  if (cur === "USD") return `$${amt.toFixed(2)}`;
+  return `${amt.toLocaleString()} ${cur}`;
 }
 
-/* ─────────────────────────── 3. FORMAT & SEND TELEGRAM ─────────────────────────── */
-
-async function sendTelegram(text) {
+async function sendTelegram(htmlText) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
@@ -323,14 +330,13 @@ async function sendTelegram(text) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text,
+      text: htmlText,
+      parse_mode: "HTML",
       disable_web_page_preview: true,
     }),
   });
-  if (!res.ok) {
-    throw new Error(`Telegram HTTP ${res.status}: ${await res.text()}`);
-  }
-  console.log("Telegram daily report sent OK.");
+  if (!res.ok) throw new Error(`Telegram HTTP ${res.status}: ${await res.text()}`);
+  console.log("Telegram Executive Brief sent OK.");
 }
 
 async function main() {
@@ -338,93 +344,126 @@ async function main() {
   const days = daysArg ? Math.max(1, Math.min(30, Number(daysArg.split("=")[1]) || 7)) : 7;
   const dryRun = process.argv.includes("--dry-run");
 
-  const [apple, ga4] = await Promise.all([collectAppleData(days), collectGa4Data(days)]);
+  const [apple, ga4] = await Promise.all([collectApple(days), collectGa4(days)]);
+  const ssot = loadSsotEnrichment(days);
 
-  const lines = [
-    `📊 HDC Company 데일리 브리핑 · ${todayKstLabel()}`,
-    `기준: 어제(${apple.latestDate}) / 최근 ${days}일`,
-    ``,
-    `━━ 💰 Apple 매출·구독 (${days}일) ━━`,
-  ];
+  const webProps = (ga4 || []).filter((p) => p.kind === "web");
+  const appProps = (ga4 || []).filter((p) => p.kind === "app");
+  const totalWebDn = webProps.reduce((s, p) => s + p.dn, 0);
+  const totalWebD1 = webProps.reduce((s, p) => s + p.d1, 0);
+  const activeApps = appProps.filter((p) => p.dn > 0).sort((a, b) => b.dn - a.dn);
 
-  if (apple.revenueEvents.length === 0) {
-    lines.push(`• 유료 결제 없음`);
-  } else {
-    for (const ev of apple.revenueEvents) {
-      const subTag = ev.subscription ? ` · ${ev.subscription}` : "";
-      lines.push(
-        `• ${ev.date.slice(5)} ${ev.title}${subTag}\n  ${ev.price.toLocaleString()} ${ev.curCustomer} → 정산 ${ev.proceeds.toLocaleString()} ${ev.curProceeds} (${ev.country})`
-      );
-    }
-    if (apple.proceedsByCurrency.size > 0) {
-      const totals = [...apple.proceedsByCurrency.entries()]
-        .map(([cur, amt]) => `${amt.toLocaleString()} ${cur}`)
-        .join(" + ");
-      lines.push(`▸ 정산 합계: ${totals}`);
-    }
-  }
+  const revHeadline =
+    apple.proceedsByCur.size > 0
+      ? [...apple.proceedsByCur.entries()].map(([c, a]) => fmtMoney(c, a)).join(" + ")
+      : "₩0";
 
-  lines.push(
-    ``,
-    `━━ 📥 App Store 다운로드 ━━`,
-    `어제 ${apple.yesterdayDownloads}건 · ${days}일 ${apple.totalDownloads}건 (업데이트 ${apple.totalUpdates}건)`
+  const sections = [];
+
+  // Header + Executive Summary Card
+  sections.push(
+    `☕️ <b>HDC Company 모닝 브리핑</b> · ${todayKstShort()}\n` +
+      `<blockquote><b>최근 ${days}일 핵심 요약</b>\n` +
+      `💰 정산 <b>${revHeadline}</b> (${apple.revenues.length}건) · 📥 다운 <b>${apple.totalDl}건</b>\n` +
+      `🌐 웹 <b>${totalWebDn}명</b> (어제 +${totalWebD1}) · 🔎 구글 검색 <b>${ssot.totalSeoImpr}노출</b> (${ssot.totalSeoClicks}클릭)</blockquote>`
   );
 
-  if (apple.appDownloads.size > 0) {
-    const sorted = [...apple.appDownloads.entries()].sort((a, b) => b[1].units - a[1].units);
-    for (const [title, info] of sorted) {
-      const cList = [...info.countries.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([c, n]) => `${c}:${n}`)
-        .join(", ");
-      lines.push(`• ${title}: ${info.units} (${cList})`);
-    }
+  // 1. Revenue
+  if (apple.revenues.length > 0) {
+    const revLines = apple.revenues.map((ev) => {
+      const cc = COUNTRY_KO[ev.cc] || ev.cc;
+      const tag = ev.sub === "Renewal" ? "갱신" : ev.sub || "결제";
+      return `• <b>${escHtml(ev.title)}</b> (${tag} · ${cc})\n  ${fmtMoney(ev.curC, ev.price)} → 실정산 <b>${fmtMoney(ev.curP, ev.proceeds)}</b> (${ev.date.slice(5)})`;
+    });
+    sections.push(`<b>💰 매출 &amp; 구독</b>\n` + revLines.join("\n"));
   }
 
-  if (ga4) {
-    const webs = ga4.filter((p) => p.kind === "web");
-    const apps = ga4.filter((p) => p.kind === "app");
-
-    lines.push(``, `━━ 🌐 웹 트래픽 (GA4 · 어제 / ${days}일) ━━`);
-    for (const p of webs) {
-      if (p.error) {
-        lines.push(`• ${p.name}: 연결 확인 필요 (${p.error})`);
-      } else {
-        lines.push(`• ${p.name}: ${p.d1Users}명 / ${p.dnUsers}명 (뷰 ${p.dnViews})`);
-      }
-    }
-
-    lines.push(``, `━━ 📱 앱 활성 유저 (GA4 · 어제 / ${days}일) ━━`);
-    const activeApps = apps
-      .filter((p) => !p.error && (p.dnUsers > 0 || p.d1Users > 0))
-      .sort((a, b) => b.dnUsers - a.dnUsers);
-    const quietApps = apps.filter((p) => !p.error && p.dnUsers === 0 && p.d1Users === 0);
-    const errApps = apps.filter((p) => p.error);
-
-    if (activeApps.length === 0) {
-      lines.push(`• 활성 유저 집계 없음`);
-    } else {
-      for (const p of activeApps) {
-        lines.push(`• ${p.name}: ${p.d1Users}명 / ${p.dnUsers}명 (이벤트 ${p.dnEvents})`);
-      }
-    }
-    if (quietApps.length > 0) {
-      lines.push(`• 0명: ${quietApps.map((p) => p.name).join(", ")}`);
-    }
-    if (errApps.length > 0) {
-      lines.push(`• 권한 미연결: ${errApps.map((p) => p.name).join(", ")}`);
-    }
+  // 2. Downloads
+  if (apple.totalDl > 0) {
+    const dlChips = [...apple.downloads.entries()]
+      .sort((a, b) => b[1].units - a[1].units)
+      .map(([title, info]) => {
+        const shortName = title.split(":")[0].split(" - ")[0];
+        const cs = [...info.countries.entries()]
+          .map(([c, n]) => `${COUNTRY_KO[c] || c}${n > 1 ? ` ${n}` : ""}`)
+          .join("·");
+        return `• <b>${escHtml(shortName)}</b> ${info.units}건 (${cs})`;
+      });
+    sections.push(
+      `<b>📥 App Store 다운로드</b> (어제 ${apple.d1Dl} · ${days}일 ${apple.totalDl}건)\n` +
+        dlChips.join("\n")
+    );
   }
 
-  const report = lines.join("\n");
-  console.log(report);
+  // 3. Web & Channels
+  if (webProps.length > 0) {
+    const chTag =
+      ssot.topChannels.length > 0
+        ? `  <i>유입: ${ssot.topChannels
+            .slice(0, 3)
+            .map(([k, v]) => `${k} ${v}`)
+            .join(" · ")}</i>`
+        : "";
+    const webLines = webProps.map(
+      (p) => `• <b>${escHtml(p.name)}</b>: 어제 ${p.d1}명 / ${days}일 <b>${p.dn}명</b> (${p.views}뷰)`
+    );
+    if (chTag) webLines.push(chTag);
+    sections.push(`<b>🌐 웹 트래픽</b>\n` + webLines.join("\n"));
+  }
+
+  // 4. Google SEO Top Keywords
+  if (ssot.topSeo.length > 0) {
+    const seoLines = ssot.topSeo.map((s) => {
+      const q = s.query.length > 36 ? s.query.slice(0, 36) + "…" : s.query;
+      const avgPos = (s.posSum / s.n).toFixed(1);
+      return `• <code>${escHtml(q)}</code> — ${s.impr}노출 · ${avgPos}위${s.clicks > 0 ? ` · <b>${s.clicks}클릭</b>` : ""}`;
+    });
+    sections.push(`<b>🔎 구글 검색 유입 TOP ${ssot.topSeo.length}</b>\n` + seoLines.join("\n"));
+  }
+
+  // 5. App Activity & Reviews
+  const appBits = [];
+  if (activeApps.length > 0) {
+    appBits.push(
+      `• 활성 앱: ` + activeApps.map((a) => `<b>${escHtml(a.name)}</b> ${a.dn}명`).join(" · ")
+    );
+  }
+  if (ssot.reviews.length > 0) {
+    const latest = ssot.reviews[0];
+    const cc = COUNTRY_KO[latest.territory] || latest.territory;
+    appBits.push(
+      `• 누적 리뷰 ${ssot.reviews.length}건 (평균 ★${ssot.avgRating}) · 최근: <b>${escHtml(latest.app_slug)}</b> ★${latest.rating} (${cc})`
+    );
+  }
+  if (appBits.length > 0) {
+    sections.push(`<b>📱 앱 활성 &amp; 리뷰</b>\n` + appBits.join("\n"));
+  }
+
+  // 6. Dynamic 1-Line Founder Takeaway
+  const insights = [];
+  const topExt = ssot.topChannels.find(([k]) => k !== "직접");
+  if (topExt) {
+    insights.push(`외부 유입 1위는 <b>${topExt[0]}</b>(${topExt[1]}세션) — 다음 홍보도 이 채널 우선 공략`);
+  }
+  if (apple.revenues.length > 0) {
+    insights.push(`유료 갱신 발생(${escHtml(apple.revenues[0].title)}) — 유지 고객 대상 업데이트 우선순위 높음`);
+  }
+  if (ssot.totalSeoClicks > 0) {
+    insights.push(`구글 자연검색 클릭 발생 중(${ssot.totalSeoClicks}회) — 블로그·문서 축적 효과 가시화`);
+  }
+  if (insights.length > 0) {
+    sections.push(`<b>💡 오늘의 포인트</b>\n` + insights.slice(0, 2).map((x) => `• ${x}`).join("\n"));
+  }
+
+  const html = sections.join("\n\n");
+  console.log(html);
 
   if (!dryRun) {
-    await sendTelegram(report);
+    await sendTelegram(html);
   }
 }
 
 main().catch((err) => {
-  console.error("Analytics sync failed:", err.message || err);
+  console.error("Morning brief failed:", err.message || err);
   process.exit(1);
 });
