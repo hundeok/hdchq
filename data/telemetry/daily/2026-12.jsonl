@@ -36,5 +36,10 @@
 {"metric_date":"2026-12-27","source":"ga4","entity_id":"hdchq.com","entity_type":"web","active_users":6,"new_users":6,"views":6,"events":25,"avg_session_sec":3.84,"engagement_rate":0.1429,"meta":{"ga4_property_id":"571514574"}}
 {"metric_date":"2026-12-28","source":"ga4","entity_id":"arxiv-blog","entity_type":"web","active_users":1,"new_users":1,"views":1,"events":6,"avg_session_sec":77.06,"engagement_rate":1,"meta":{"ga4_property_id":"546691773"}}
 {"metric_date":"2026-12-28","source":"ga4","entity_id":"hdchq.com","entity_type":"web","active_users":4,"new_users":4,"views":4,"events":15,"avg_session_sec":4.32,"engagement_rate":0,"meta":{"ga4_property_id":"571514574"}}
+{"metric_date":"2026-12-29","source":"ga4","entity_id":"arxiv-blog","entity_type":"web","active_users":1,"new_users":1,"views":3,"events":11,"avg_session_sec":42.07,"engagement_rate":0.5,"meta":{"ga4_property_id":"546691773"}}
+{"metric_date":"2026-12-29","source":"ga4","entity_id":"hdchq.com","entity_type":"web","active_users":6,"new_users":5,"views":13,"events":33,"avg_session_sec":123.54,"engagement_rate":0.5714,"meta":{"ga4_property_id":"571514574"}}
+{"metric_date":"2026-12-29","source":"ga4","entity_id":"hypechimp","entity_type":"app","active_users":3,"new_users":1,"views":4,"events":49,"avg_session_sec":9449.45,"engagement_rate":0.75,"meta":{"ga4_property_id":"510065916"}}
 {"metric_date":"2026-12-29","source":"github","entity_id":"hdc-typeface","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
 {"metric_date":"2026-12-29","source":"github","entity_id":"hdchq-repo","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
+{"metric_date":"2026-12-30","source":"github","entity_id":"hdc-typeface","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
+{"metric_date":"2026-12-30","source":"github","entity_id":"hdchq-repo","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
