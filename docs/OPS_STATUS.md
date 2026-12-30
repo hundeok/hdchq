@@ -1,9 +1,10 @@
 # HDC Company — Master Ops & Marketing Status
 
-Last Updated: `2026-12-26` (KST)  
+Last Updated: `2026-12-30` (KST)  
 Mother Hub: `https://hdchq.com` (`hundeok/hdchq`)  
 Open-Source Foundry: `https://github.com/hundeok/hdc-typeface`  
-Father Bot (Telegram): `@hdchq_father_bot`
+Father Bot (Telegram): `@hdchq_father_bot`  
+SSOT Warehouse: Git JSONL (`data/telemetry/`) + Supabase Postgres (`zoom-air` Seoul `saxeweadskjsihstrbvu`, 6 RLS-locked `hdc_ssot_*` tables)
 
 ---
 
@@ -17,6 +18,8 @@ Father Bot (Telegram): `@hdchq_father_bot`
   - Naver Search Advisor (`sitemap.xml` + `robots.txt` 수집요청 완료)
 - **Father Bot Unattended Schedules (GitHub Actions)**:
   - `09:00 KST` (`sync-stores.yml`): Apple App Store Connect API + Google Play store status sync → `footsteps.json` + Telegram alert.
+  - `09:05 KST` (`sync-analytics.yml`): Dual-Sink SSOT v2 (Apple Sales/Reviews + GA4 10 properties + GSC SEO + Play Reviews + GitHub + Campaigns → Git Lake + Supabase 6 tables) + Daily Telegram Briefing.
+  - `09:10 KST` Mon (`weekly-behavior.yml`): Weekly GA4 behavioral & growth-loop feedback report.
   - `09:30 KST` (`marketing-ops.yml`): Daily marketing rotation briefing → Telegram `@hdchq_father_bot`.
 
 ---

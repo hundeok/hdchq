@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T05:50:41.280Z",
+  "updatedAt": "2026-12-30T07:02:44.689Z",
   "totals": {
     "dailyMetricRows": 45,
     "revenueRows": 1,
     "acquisitionRows": 33,
     "campaignRows": 8,
     "reviewRows": 3,
-    "seoRows": 0
+    "seoRows": 36
   }
 }
