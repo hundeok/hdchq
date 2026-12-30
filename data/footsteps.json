@@ -2,6 +2,28 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "2026-12-30-arxiv-ios-v1.2.0",
+      "date": "2026.12.30",
+      "type": "UPDATE",
+      "appSlug": "arxiv",
+      "titleKo": "ArXiv Desk iOS v1.2.0 업데이트 LIVE",
+      "titleEn": "ArXiv Desk iOS v1.2.0 Update Live",
+      "detailKo": "파더봇 자동 감지: v1.1.0 → v1.2.0 스토어 업데이트 반영.",
+      "detailEn": "Auto-detected update from v1.1.0 to v1.2.0 on iOS.",
+      "auto": true
+    },
+    {
+      "id": "2026-12-30-feedx-macos-live",
+      "date": "2026.12.30",
+      "type": "RELEASE",
+      "appSlug": "feedx",
+      "titleKo": "FeedX macOS v1.0 정식 출시",
+      "titleEn": "FeedX macOS v1.0 Now Live",
+      "detailKo": "파더봇 자동 감지: FeedX macOS 스토어 정식 출시 완료.",
+      "detailEn": "Auto-detected by Father Bot: FeedX is now live on macOS.",
+      "auto": true
+    },
+    {
       "id": "2026-12-29-google-fonts-submission",
       "date": "2026.12.29",
       "type": "BRAND",
