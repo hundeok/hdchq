@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     google: [
       "wacBdU_xPqz1R8oHWG_GkvPaX_2V2nn3cWssI5II8O0",
       "qStpfEQcR3ZXrYw1xVtfGpFkrIgnkYsXhT9Sc5tLWUk",
+      "E6u_2-hS-PQEAhK_849lWHl9ZpwRzQf5qbwItfwgB3I",
     ],
     other: {
       "naver-site-verification": "da637395496cbd6c3fcfec1a45cc20ffc3716bdb",
