@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: hdchq-main-git-writer
+  cancel-in-progress: false
+
 jobs:
   analytics:
     runs-on: ubuntu-latest

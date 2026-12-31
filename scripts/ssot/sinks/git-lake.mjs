@@ -37,13 +37,20 @@ export function writeGitLake(rootDir, { dailyMetrics, revenueEvents, acquisition
     byMonth.get(ym).push(m);
   }
 
-  let dailyCount = 0;
   for (const [ym, recs] of byMonth.entries()) {
-    dailyCount += upsertJsonl(
+    upsertJsonl(
       path.join(base, "daily", `${ym}.jsonl`),
       recs,
       (r) => `${r.metric_date}|${r.source}|${r.entity_id}`
     );
+  }
+
+  let dailyCount = 0;
+  for (const fname of fs.readdirSync(path.join(base, "daily")).filter((f) => f.endsWith(".jsonl"))) {
+    dailyCount += fs
+      .readFileSync(path.join(base, "daily", fname), "utf8")
+      .split(/\r?\n/)
+      .filter(Boolean).length;
   }
 
   const revCount = upsertJsonl(
