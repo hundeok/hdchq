@@ -398,9 +398,19 @@ async function main() {
   const totalWebD1 = webProps.reduce((s, p) => s + p.d1, 0);
   const activeApps = appProps.filter((p) => p.dn > 0).sort((a, b) => b.dn - a.dn);
 
+  const combinedProceeds = new Map(apple.proceedsByCur);
+  for (const ev of ssot.playRevenues) {
+    if (ev.developer_proceeds > 0 && ev.proceeds_currency) {
+      combinedProceeds.set(
+        ev.proceeds_currency,
+        (combinedProceeds.get(ev.proceeds_currency) || 0) + Number(ev.developer_proceeds)
+      );
+    }
+  }
+  const totalRevCount = apple.revenues.length + ssot.playRevenues.length;
   const revHeadline =
-    apple.proceedsByCur.size > 0
-      ? [...apple.proceedsByCur.entries()].map(([c, a]) => fmtMoney(c, a)).join(" + ")
+    combinedProceeds.size > 0
+      ? [...combinedProceeds.entries()].map(([c, a]) => fmtMoney(c, a)).join(" + ")
       : "₩0";
 
   const sections = [];
@@ -409,7 +419,7 @@ async function main() {
   sections.push(
     `☕️ <b>HDC Company 모닝 브리핑</b> · ${todayKstShort()}\n` +
       `<blockquote><b>최근 ${days}일 핵심 요약</b>\n` +
-      `💰 정산 <b>${revHeadline}</b> (${apple.revenues.length}건) · 📥 iOS <b>${apple.totalDl}</b> / 안드 활성 <b>${ssot.playTotalActive}대</b>\n` +
+      `💰 정산 <b>${revHeadline}</b> (${totalRevCount}건) · 📥 iOS <b>${apple.totalDl}</b> / 안드 활성 <b>${ssot.playTotalActive}대</b>\n` +
       `🌐 웹 <b>${totalWebDn}명</b> (어제 +${totalWebD1}) · 🔎 구글 검색 <b>${ssot.totalSeoImpr}노출</b> (${ssot.totalSeoClicks}클릭)</blockquote>`
   );
 
