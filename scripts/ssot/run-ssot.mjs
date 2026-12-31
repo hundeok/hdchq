@@ -23,6 +23,7 @@ import { collectAppleReviews } from "./collectors/apple-reviews.mjs";
 import { collectGa4 } from "./collectors/ga4.mjs";
 import { collectGsc } from "./collectors/gsc.mjs";
 import { collectPlayReviews } from "./collectors/play-reviews.mjs";
+import { collectPlayStats } from "./collectors/play-stats.mjs";
 import { collectGithub } from "./collectors/github.mjs";
 import { collectCampaigns } from "./collectors/campaigns.mjs";
 import { writeGitLake } from "./sinks/git-lake.mjs";
@@ -49,18 +50,24 @@ async function main() {
 
   console.log(`[SSOT v2] Collecting ${days}d window (${startDate} .. ${endDate}) + today (${todayYmd})`);
 
-  const [apple, appleRev, ga4, gsc, playRev, github] = await Promise.all([
+  const [apple, appleRev, ga4, gsc, playRev, playStats, github] = await Promise.all([
     collectApple(dates),
     collectAppleReviews(),
     collectGa4(startDate, endDate),
     collectGsc(startDate, endDate),
     collectPlayReviews(),
+    collectPlayStats(startDate, endDate),
     collectGithub(todayYmd),
   ]);
   const camp = collectCampaigns(ROOT);
 
   const payload = {
-    dailyMetrics: [...apple.dailyMetrics, ...ga4.dailyMetrics, ...github.dailyMetrics],
+    dailyMetrics: [
+      ...apple.dailyMetrics,
+      ...ga4.dailyMetrics,
+      ...playStats.dailyMetrics,
+      ...github.dailyMetrics,
+    ],
     revenueEvents: apple.revenueEvents,
     acquisition: ga4.acquisition,
     campaigns: camp.campaigns,

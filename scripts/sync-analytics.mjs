@@ -307,7 +307,46 @@ function loadSsotEnrichment(days) {
       ? (reviews.reduce((s, r) => s + (r.rating || 0), 0) / reviews.length).toFixed(1)
       : null;
 
-  return { totalSeoImpr, totalSeoClicks, topSeo, topChannels, reviews, avgRating };
+  // 4. Google Play (Android) latest active devices + recent installs/uninstalls
+  const curYm = dateOffsetYmd(1).slice(0, 7);
+  const prevYm = cutoff.slice(0, 7);
+  const dailyFiles = [...new Set([curYm, prevYm])];
+  const playRows = dailyFiles
+    .flatMap((ym) => readJsonl(path.join(TELEMETRY_DIR, "daily", `${ym}.jsonl`)))
+    .filter((r) => r.source === "google_play");
+
+  const playByApp = new Map();
+  let playTotalInstalls = 0;
+  let playTotalUninstalls = 0;
+  for (const r of playRows) {
+    const prev = playByApp.get(r.entity_id) || { slug: r.entity_id, latestDate: "", activeDevices: 0, installs: 0, uninstalls: 0 };
+    if (r.metric_date >= prev.latestDate) {
+      prev.latestDate = r.metric_date;
+      prev.activeDevices = r.meta?.active_device_installs ?? r.active_users ?? 0;
+    }
+    if (r.metric_date >= cutoff) {
+      prev.installs += r.downloads || 0;
+      prev.uninstalls += r.meta?.daily_uninstalls || 0;
+      playTotalInstalls += r.downloads || 0;
+      playTotalUninstalls += r.meta?.daily_uninstalls || 0;
+    }
+    playByApp.set(r.entity_id, prev);
+  }
+  const playApps = [...playByApp.values()].sort((a, b) => b.activeDevices - a.activeDevices);
+  const playTotalActive = playApps.reduce((s, a) => s + a.activeDevices, 0);
+
+  return {
+    totalSeoImpr,
+    totalSeoClicks,
+    topSeo,
+    topChannels,
+    reviews,
+    avgRating,
+    playApps,
+    playTotalActive,
+    playTotalInstalls,
+    playTotalUninstalls,
+  };
 }
 
 /* ─────────────────────────── BUILD EXECUTIVE BRIEF ─────────────────────────── */
@@ -364,7 +403,7 @@ async function main() {
   sections.push(
     `☕️ <b>HDC Company 모닝 브리핑</b> · ${todayKstShort()}\n` +
       `<blockquote><b>최근 ${days}일 핵심 요약</b>\n` +
-      `💰 정산 <b>${revHeadline}</b> (${apple.revenues.length}건) · 📥 다운 <b>${apple.totalDl}건</b>\n` +
+      `💰 정산 <b>${revHeadline}</b> (${apple.revenues.length}건) · 📥 iOS <b>${apple.totalDl}</b> / 안드 활성 <b>${ssot.playTotalActive}대</b>\n` +
       `🌐 웹 <b>${totalWebDn}명</b> (어제 +${totalWebD1}) · 🔎 구글 검색 <b>${ssot.totalSeoImpr}노출</b> (${ssot.totalSeoClicks}클릭)</blockquote>`
   );
 
@@ -392,6 +431,18 @@ async function main() {
     sections.push(
       `<b>📥 App Store 다운로드</b> (어제 ${apple.d1Dl} · ${days}일 ${apple.totalDl}건)\n` +
         dlChips.join("\n")
+    );
+  }
+
+  // 2B. Google Play (Android) Installs & Active Devices
+  if (ssot.playApps.length > 0) {
+    const playLine = ssot.playApps
+      .filter((a) => a.activeDevices > 0 || a.installs > 0)
+      .map((a) => `<b>${escHtml(a.slug)}</b> ${a.activeDevices}대${a.installs > 0 ? ` (+${a.installs})` : ""}`)
+      .join(" · ");
+    sections.push(
+      `<b>🤖 Google Play (안드로이드)</b> (활성 ${ssot.playTotalActive}대 · ${days}일 설치 +${ssot.playTotalInstalls} / 삭제 -${ssot.playTotalUninstalls})\n` +
+        `• ${playLine}`
     );
   }
 
