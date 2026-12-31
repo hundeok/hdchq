@@ -335,6 +335,11 @@ function loadSsotEnrichment(days) {
   const playApps = [...playByApp.values()].sort((a, b) => b.activeDevices - a.activeDevices);
   const playTotalActive = playApps.reduce((s, a) => s + a.activeDevices, 0);
 
+  // 5. Google Play (Android) revenue events in lookback window
+  const playRevenues = readJsonl(path.join(TELEMETRY_DIR, "revenue.jsonl")).filter(
+    (r) => r.platform === "google_play" && r.event_date >= cutoff
+  );
+
   return {
     totalSeoImpr,
     totalSeoClicks,
@@ -346,6 +351,7 @@ function loadSsotEnrichment(days) {
     playTotalActive,
     playTotalInstalls,
     playTotalUninstalls,
+    playRevenues,
   };
 }
 
@@ -407,14 +413,23 @@ async function main() {
       `🌐 웹 <b>${totalWebDn}명</b> (어제 +${totalWebD1}) · 🔎 구글 검색 <b>${ssot.totalSeoImpr}노출</b> (${ssot.totalSeoClicks}클릭)</blockquote>`
   );
 
-  // 1. Revenue
-  if (apple.revenues.length > 0) {
-    const revLines = apple.revenues.map((ev) => {
-      const cc = COUNTRY_KO[ev.cc] || ev.cc;
-      const tag = ev.sub === "Renewal" ? "갱신" : ev.sub || "결제";
-      return `• <b>${escHtml(ev.title)}</b> (${tag} · ${cc})\n  ${fmtMoney(ev.curC, ev.price)} → 실정산 <b>${fmtMoney(ev.curP, ev.proceeds)}</b> (${ev.date.slice(5)})`;
-    });
-    sections.push(`<b>💰 매출 &amp; 구독</b>\n` + revLines.join("\n"));
+  // 1. Revenue (Apple + Google Play)
+  const allRevLines = [];
+  for (const ev of apple.revenues) {
+    const cc = COUNTRY_KO[ev.cc] || ev.cc;
+    const tag = ev.sub === "Renewal" ? "갱신" : ev.sub || "결제";
+    allRevLines.push(
+      `• [iOS] <b>${escHtml(ev.title)}</b> (${tag} · ${cc})\n  ${fmtMoney(ev.curC, ev.price)} → 실정산 <b>${fmtMoney(ev.curP, ev.proceeds)}</b> (${ev.date.slice(5)})`
+    );
+  }
+  for (const ev of ssot.playRevenues) {
+    const cc = COUNTRY_KO[ev.country_code] || ev.country_code;
+    allRevLines.push(
+      `• [Android] <b>${escHtml(ev.product_title)}</b> (${ev.event_type} · ${cc})\n  ${fmtMoney(ev.customer_currency, ev.customer_price)} → 추정정산 <b>${fmtMoney(ev.proceeds_currency, ev.developer_proceeds)}</b> (${ev.event_date.slice(5)})`
+    );
+  }
+  if (allRevLines.length > 0) {
+    sections.push(`<b>💰 매출 &amp; 구독</b>\n` + allRevLines.join("\n"));
   }
 
   // 2. Downloads

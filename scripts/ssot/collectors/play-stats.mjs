@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import zlib from "node:zlib";
 
 const PLAY_BUCKET = "pubsite_prod_9027958054642068341";
 const PLAY_APPS = [
@@ -11,6 +12,8 @@ const PLAY_APPS = [
   { pkg: "com.hundeok.zoom_air_gemini", slug: "zoomair", name: "Zoom Air" },
   { pkg: "com.hundeok.arxivdesk", slug: "arxiv", name: "ArXiv Desk" },
 ];
+
+const PKG_TO_SLUG = Object.fromEntries(PLAY_APPS.map((a) => [a.pkg, a.slug]));
 
 function b64url(input) {
   return Buffer.from(input)
@@ -65,6 +68,46 @@ function decodeCsvBuffer(buf) {
   return buf.toString("utf8");
 }
 
+function unzipFirstFile(buf) {
+  if (buf.length < 30 || buf.readUInt32LE(0) !== 0x04034b50) return "";
+  const compMethod = buf.readUInt16LE(8);
+  const compSize = buf.readUInt32LE(18);
+  const nameLen = buf.readUInt16LE(26);
+  const extraLen = buf.readUInt16LE(28);
+  const start = 30 + nameLen + extraLen;
+  const slice = compSize > 0 ? buf.subarray(start, start + compSize) : buf.subarray(start);
+  const out = compMethod === 8 ? zlib.inflateRawSync(slice) : slice;
+  return decodeCsvBuffer(out);
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseMoney(str) {
+  return Number(String(str || "0").replace(/,/g, "")) || 0;
+}
+
 function monthsInRange(startDate, endDate) {
   const set = new Set([startDate.slice(0, 7).replace("-", ""), endDate.slice(0, 7).replace("-", "")]);
   return [...set];
@@ -72,13 +115,15 @@ function monthsInRange(startDate, endDate) {
 
 export async function collectPlayStats(startDate, endDate) {
   const sa = loadServiceAccount();
-  if (!sa) return { dailyMetrics: [], skipped: "Missing GCP SA" };
+  if (!sa) return { dailyMetrics: [], revenueEvents: [], skipped: "Missing GCP SA" };
   const token = await getToken(sa);
-  if (!token) return { dailyMetrics: [], skipped: "GCS OAuth failed" };
+  if (!token) return { dailyMetrics: [], revenueEvents: [], skipped: "GCS OAuth failed" };
 
   const months = monthsInRange(startDate, endDate);
-  const dailyMetrics = [];
+  const metricMap = new Map();
+  const revMap = new Map();
 
+  // 1. Daily installs & active devices CSVs
   await Promise.all(
     PLAY_APPS.map(async (app) => {
       for (const ym of months) {
@@ -93,7 +138,7 @@ export async function collectPlayStats(startDate, endDate) {
           const lines = txt.split(/\r?\n/).filter((l) => l.trim().length > 0);
           if (lines.length < 2) continue;
 
-          const headers = lines[0].split(",").map((h) => h.trim());
+          const headers = parseCsvLine(lines[0]);
           const idxDate = headers.indexOf("Date");
           const idxInstalls = headers.indexOf("Daily Device Installs");
           const idxUninstalls = headers.indexOf("Daily Device Uninstalls");
@@ -101,15 +146,15 @@ export async function collectPlayStats(startDate, endDate) {
           const idxActive = headers.indexOf("Active Device Installs");
 
           for (let i = 1; i < lines.length; i++) {
-            const cols = lines[i].split(",");
-            const ymd = (cols[idxDate] || "").trim();
+            const cols = parseCsvLine(lines[i]);
+            const ymd = cols[idxDate] || "";
             if (!ymd || ymd < startDate || ymd > endDate) continue;
             const installs = Number(cols[idxInstalls] || 0);
             const uninstalls = Number(cols[idxUninstalls] || 0);
             const upgrades = Number(cols[idxUpgrades] || 0);
             const activeDevices = Number(cols[idxActive] || 0);
 
-            dailyMetrics.push({
+            metricMap.set(`${ymd}|google_play|${app.slug}`, {
               metric_date: ymd,
               source: "google_play",
               entity_id: app.slug,
@@ -117,6 +162,8 @@ export async function collectPlayStats(startDate, endDate) {
               active_users: activeDevices,
               downloads: installs,
               updates: upgrades,
+              revenue_krw: 0,
+              revenue_usd: 0,
               meta: {
                 package: app.pkg,
                 active_device_installs: activeDevices,
@@ -125,11 +172,109 @@ export async function collectPlayStats(startDate, endDate) {
             });
           }
         } catch {
-          // ignore per-app transient errors
+          // ignore
         }
       }
     })
   );
 
-  return { dailyMetrics };
+  // 2. Monthly Android Sales / Subscription Revenue ZIPs (sales/salesreport_YYYYMM.zip)
+  for (const ym of months) {
+    try {
+      const obj = encodeURIComponent(`sales/salesreport_${ym}.zip`);
+      const res = await fetch(
+        `https://storage.googleapis.com/storage/v1/b/${PLAY_BUCKET}/o/${obj}?alt=media`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!res.ok) continue;
+      const txt = unzipFirstFile(Buffer.from(await res.arrayBuffer()));
+      const lines = txt.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) continue;
+
+      const headers = parseCsvLine(lines[0]);
+      const idx = (name) => headers.indexOf(name);
+      const iDate = idx("Order Charged Date");
+      const iStatus = idx("Financial Status");
+      const iDevice = idx("Device Model");
+      const iTitle = idx("Product Title");
+      const iPkg = idx("Package ID");
+      const iType = idx("Product Type");
+      const iSku = idx("SKU ID");
+      const iCur = idx("Currency of Sale");
+      const iItemPrice = idx("Item Price");
+      const iCharged = idx("Charged Amount");
+      const iCountry = idx("Country of Buyer");
+      const iOrder = idx("Order Number");
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const ymd = cols[iDate] || "";
+        const status = cols[iStatus] || "";
+        if (!ymd || ymd < startDate || ymd > endDate || status !== "Charged") continue;
+
+        const pkg = cols[iPkg] || "";
+        const slug = PKG_TO_SLUG[pkg] || pkg;
+        const sku = cols[iSku] || slug;
+        const cur = cols[iCur] || "";
+        const itemPrice = parseMoney(cols[iItemPrice]);
+        const charged = parseMoney(cols[iCharged]);
+        // Google Play 15% service fee tier (first $1M eligible): ~85% proceeds on ex-tax item price
+        const estProceeds = Number((itemPrice * 0.85).toFixed(2));
+        const country = cols[iCountry] || "";
+        const device = cols[iDevice] || "Android";
+        const eventType = cols[iType] || "Subscription";
+
+        const rKey = `${ymd}|google_play|${sku}|${country}|${device}|${eventType}`;
+        const prevRev = revMap.get(rKey);
+        if (prevRev) {
+          prevRev.units += 1;
+          prevRev.developer_proceeds = Number((prevRev.developer_proceeds + estProceeds).toFixed(2));
+        } else {
+          revMap.set(rKey, {
+            event_date: ymd,
+            platform: "google_play",
+            app_name: slug,
+            sku,
+            product_title: cols[iTitle] || sku,
+            event_type: eventType,
+            period: "",
+            country_code: country,
+            device,
+            units: 1,
+            customer_price: charged,
+            customer_currency: cur,
+            developer_proceeds: estProceeds,
+            proceeds_currency: cur,
+            meta: { order_number: cols[iOrder] || "", item_price_ex_tax: itemPrice },
+          });
+        }
+
+        const mKey = `${ymd}|google_play|${slug}`;
+        if (!metricMap.has(mKey)) {
+          metricMap.set(mKey, {
+            metric_date: ymd,
+            source: "google_play",
+            entity_id: slug,
+            entity_type: "app",
+            active_users: 0,
+            downloads: 0,
+            updates: 0,
+            revenue_krw: 0,
+            revenue_usd: 0,
+            meta: { package: pkg },
+          });
+        }
+        const m = metricMap.get(mKey);
+        if (cur === "KRW") m.revenue_krw += estProceeds;
+        else if (cur === "USD") m.revenue_usd += estProceeds;
+      }
+    } catch {
+      // ignore missing/unreadable sales zip
+    }
+  }
+
+  return {
+    dailyMetrics: [...metricMap.values()],
+    revenueEvents: [...revMap.values()],
+  };
 }

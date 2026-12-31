@@ -68,7 +68,7 @@ async function main() {
       ...playStats.dailyMetrics,
       ...github.dailyMetrics,
     ],
-    revenueEvents: apple.revenueEvents,
+    revenueEvents: [...apple.revenueEvents, ...playStats.revenueEvents],
     acquisition: ga4.acquisition,
     campaigns: camp.campaigns,
     reviews: [...appleRev.reviews, ...playRev.reviews],
