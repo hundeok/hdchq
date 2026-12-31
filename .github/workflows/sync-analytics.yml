@@ -37,7 +37,7 @@ jobs:
           SSOT_SUPABASE_SERVICE_KEY: ${{ secrets.SSOT_SUPABASE_SERVICE_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/ssot/run-ssot.mjs --days=3
+          node scripts/ssot/run-ssot.mjs --days=7
 
       - name: Commit Git Telemetry Lake (Sink A)
         run: |

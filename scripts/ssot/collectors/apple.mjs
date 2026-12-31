@@ -139,23 +139,30 @@ export async function collectApple(dates) {
       const device = r["Device"] || "";
       const sku = r["SKU"] || entityId;
       const rKey = `${ymd}|apple_asc|${sku}|${country}|${device}|${eventType}`;
-      revMap.set(rKey, {
-        event_date: ymd,
-        platform: "apple_asc",
-        app_name: entityId,
-        sku,
-        product_title: r["Title"] || sku,
-        event_type: eventType,
-        period: r["Period"] || "",
-        country_code: country,
-        device,
-        units: Math.max(1, units),
-        customer_price: price,
-        customer_currency: curCustomer,
-        developer_proceeds: proceeds,
-        proceeds_currency: curProceeds,
-        meta: { proceeds_reason: r["Proceeds Reason"] || "" },
-      });
+      const rowUnits = Math.max(1, units);
+      const prevRev = revMap.get(rKey);
+      if (prevRev) {
+        prevRev.units += rowUnits;
+        prevRev.developer_proceeds = Number((prevRev.developer_proceeds + totalProceeds).toFixed(2));
+      } else {
+        revMap.set(rKey, {
+          event_date: ymd,
+          platform: "apple_asc",
+          app_name: entityId,
+          sku,
+          product_title: r["Title"] || sku,
+          event_type: eventType,
+          period: r["Period"] || "",
+          country_code: country,
+          device,
+          units: rowUnits,
+          customer_price: price,
+          customer_currency: curCustomer,
+          developer_proceeds: Number(totalProceeds.toFixed(2)),
+          proceeds_currency: curProceeds,
+          meta: { proceeds_reason: r["Proceeds Reason"] || "" },
+        });
+      }
     }
   }
 
