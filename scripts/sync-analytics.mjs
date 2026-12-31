@@ -221,7 +221,9 @@ async function collectGa4(days) {
       assertion: `${h}.${p}.${sig}`,
     }),
   });
+  if (!tr.ok) return null;
   const { access_token: token } = await tr.json();
+  if (!token) return null;
 
   return Promise.all(
     GA4_PROPERTIES.map(async (prop) => {
@@ -370,12 +372,13 @@ async function sendTelegram(htmlText) {
     console.log("[DRY RUN] Telegram env not set.\n");
     return;
   }
+  const safeText = htmlText.length > 4050 ? htmlText.slice(0, 4040) + "\n…" : htmlText;
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text: htmlText,
+      text: safeText,
       parse_mode: "HTML",
       disable_web_page_preview: true,
     }),

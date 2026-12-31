@@ -8,6 +8,7 @@ const PLAY_PACKAGES = [
   { pkg: "com.hundeok.antfolio", slug: "antfolio" },
   { pkg: "com.hundeok.tickjack", slug: "tickjack" },
   { pkg: "com.hundeok.zoom_air_gemini", slug: "zoomair" },
+  { pkg: "com.hundeok.arxivdesk", slug: "arxiv" },
 ];
 
 function b64url(input) {
