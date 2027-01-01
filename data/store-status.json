@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-30T04:16:25.838Z",
+  "syncedAt": "2027-01-01T04:43:28.643Z",
   "apps": {
     "antfolio": {
       "appleId": "6752892146",
@@ -48,11 +48,9 @@
           "url": null
         },
         "android": {
-          "status": "beta",
+          "status": "live",
           "packageId": "com.hundeok.arxivdesk",
-          "url": null,
-          "noteKo": "비공개 테스트 활성",
-          "noteEn": "Closed Testing Active"
+          "url": "https://play.google.com/store/apps/details?id=com.hundeok.arxivdesk"
         }
       }
     },
@@ -103,7 +101,7 @@
       "platforms": {
         "ios": {
           "status": "live",
-          "version": "1.1.7",
+          "version": "2.0.0",
           "pendingVersion": null,
           "pendingState": null,
           "url": "https://apps.apple.com/kr/app/id6753946634"
@@ -111,8 +109,8 @@
         "macos": {
           "status": "live",
           "version": "1.1.7",
-          "pendingVersion": null,
-          "pendingState": null,
+          "pendingVersion": "2.0.0",
+          "pendingState": "WAITING_FOR_REVIEW",
           "url": "https://apps.apple.com/kr/app/id6753946634"
         },
         "android": {
