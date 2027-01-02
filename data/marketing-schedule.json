@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2027-01-02",
   "rules": {
     "geekNewsUnlocksAt": "2027-01-02",
     "maxPostsPerSubredditPerWeek": 1,
@@ -14,7 +14,9 @@
     { "date": "2026-12-26", "channel": "Reddit (r/ultrawidemasterrace)", "project": "1440×3440", "status": "published", "url": "https://www.reddit.com/r/ultrawidemasterrace/" },
     { "date": "2026-12-26", "channel": "Threads (@hdc.hq)", "project": "HDC Company 3-Part Launch Thread (Studio + Typeface + HEUREKA)", "status": "published", "url": "https://www.threads.com/@hdc.hq" },
     { "date": "2026-12-26", "channel": "GitHub & hdchq.com CDN", "project": "HDC Type System v1.0 Complete (All 5 Pillars: Sans, Hangul, Mono, Stencil/Inline, 108 Icons)", "status": "published", "url": "https://github.com/hundeok/hdc-typeface" },
-    { "date": "2026-12-29", "channel": "Google Fonts (Official Submission)", "project": "Add HDC Typeface (#11901)", "status": "submitted", "url": "https://github.com/google/fonts/issues/11901" }
+    { "date": "2026-12-29", "channel": "Google Fonts (Official Submission)", "project": "Add HDC Typeface (#11901)", "status": "submitted", "url": "https://github.com/google/fonts/issues/11901" },
+    { "date": "2027-01-02", "channel": "Threads (@hdc.hq)", "project": "HypeChimp 2-Part Promo Thread (32m Avg Session + Yearly Renewal + 20 Radar Tabs)", "status": "published", "url": "https://www.threads.com/@hdc.hq/post/DhsJXBKEiA-" },
+    { "date": "2027-01-02", "channel": "Reddit (r/SideProject)", "project": "HypeChimp (ApeWisdom + Polymarket/Kalshi Radar)", "status": "filtered_pending_mod_review", "url": "https://www.reddit.com/r/SideProject/comments/1yzk1uq/my_0adspend_side_project_just_got_its_first_1year/" }
   ],
   "queue": [
     {
