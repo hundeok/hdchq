@@ -1,2 +1,9 @@
+{"metric_date":"2027-01-01","source":"ga4","entity_id":"antfolio","entity_type":"app","active_users":1,"new_users":0,"views":1,"events":3,"avg_session_sec":18.3,"engagement_rate":1,"meta":{"ga4_property_id":"504603181"}}
+{"metric_date":"2027-01-01","source":"ga4","entity_id":"arxiv-blog","entity_type":"web","active_users":34,"new_users":33,"views":91,"events":277,"avg_session_sec":253.56,"engagement_rate":0.1622,"meta":{"ga4_property_id":"546691773"}}
+{"metric_date":"2027-01-01","source":"ga4","entity_id":"hdchq.com","entity_type":"web","active_users":3,"new_users":2,"views":4,"events":11,"avg_session_sec":46.01,"engagement_rate":0.3333,"meta":{"ga4_property_id":"571514574"}}
+{"metric_date":"2027-01-01","source":"ga4","entity_id":"hypechimp","entity_type":"app","active_users":62,"new_users":59,"views":94,"events":343,"avg_session_sec":1091.11,"engagement_rate":0.3733,"meta":{"ga4_property_id":"510065916"}}
+{"metric_date":"2027-01-01","source":"ga4","entity_id":"noonchit","entity_type":"app","active_users":1,"new_users":0,"views":1,"events":3,"avg_session_sec":1.69,"engagement_rate":0,"meta":{"ga4_property_id":"489538749"}}
 {"metric_date":"2027-01-01","source":"github","entity_id":"hdc-typeface","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
 {"metric_date":"2027-01-01","source":"github","entity_id":"hdchq-repo","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
+{"metric_date":"2027-01-02","source":"github","entity_id":"hdc-typeface","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
+{"metric_date":"2027-01-02","source":"github","entity_id":"hdchq-repo","entity_type":"repo","stars":0,"forks":0,"meta":{"open_issues":0,"watchers":0}}
