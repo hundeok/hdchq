@@ -1,0 +1,74 @@
+name: Bilingual Social Auto-Post (X & Threads)
+
+on:
+  schedule:
+    # 10:13 KST (01:13 UTC) — Korean founder post
+    - cron: "13 1 * * *"
+    # 20:13 KST (11:13 UTC) — English global post
+    - cron: "13 11 * * *"
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Language filter (ko | en | any)"
+        required: false
+        default: "any"
+      dry_run:
+        description: "Preview without publishing"
+        required: false
+        default: "false"
+
+concurrency:
+  group: hdchq-main-git-writer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Bilingual Social Auto-Publisher
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "13 1 * * *" ]; then
+              FLAGS="--lang=ko"
+            else
+              FLAGS="--lang=en"
+            fi
+          else
+            if [ "${{ github.event.inputs.lang }}" != "any" ] && [ -n "${{ github.event.inputs.lang }}" ]; then
+              FLAGS="--lang=${{ github.event.inputs.lang }}"
+            fi
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              FLAGS="$FLAGS --dry-run"
+            fi
+          fi
+          node scripts/social/publish-social.mjs $FLAGS
+
+      - name: Commit updated queue & marketing schedule
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "HDC Father Bot"
+          git add data/social-queue.json data/marketing-schedule.json
+          if ! git diff --staged --quiet; then
+            git commit -m "marketing(auto): log published X/Threads post"
+            git pull --rebase origin main || true
+            git push
+          fi

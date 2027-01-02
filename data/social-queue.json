@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02",
+  "rotationPolicy": "Alternating KO and EN founder posts across both X (@yeshiva2026) and Threads (@hdc.hq)",
+  "items": [
+    {
+      "id": "2027-01-03-ko-hypechimp-tabs",
+      "notBefore": "2027-01-03",
+      "lang": "ko",
+      "appSlug": "hypechimp",
+      "project": "HypeChimp — 20개 트렌드 레이더 탭",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "주식·코인 장 열리기 전에 레딧, 폴리마켓, 뉴스, 차트 탭 10개씩 켜놓는 거 진짜 피곤하지 않나요?\n\n한 화면에 20개 트렌드 레이더 탭(ApeWisdom Δrank·Polymarket·Kalshi·TradingView·FRED) 다 때려박은 1인 앱 HypeChimp.\n\nhttps://hdchq.com/apps/hypechimp?utm_source={{UTM}}"
+      ]
+    },
+    {
+      "id": "2027-01-03-en-hdctype-googlefonts",
+      "notBefore": "2027-01-03",
+      "lang": "en",
+      "appSlug": "hdctypeface",
+      "project": "HDC Type System — Google Fonts #11901",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "I built a 5-pillar geometric typeface system (2-axis Variable Sans + 2,350-char Hangul + Mono + 108 UI Icons) with pure math & Python—and it just passed Google Fonts automated triage on the 1st try (100% Latin Core, 0 FATAL).\n\nFree SIL OFL & live tester:\nhttps://hdchq.com/press?utm_source={{UTM}}"
+      ]
+    },
+    {
+      "id": "2027-01-04-ko-heureka-sky",
+      "notBefore": "2027-01-04",
+      "lang": "ko",
+      "appSlug": "heureka",
+      "project": "HEUREKA: Idea Sky — 120Hz 아이디어 충돌",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "빈 프롬프트 창 노려보면 아이디어가 더 안 떠오르더라고요.\n\n그래서 120Hz iOS 하늘에 아이디어 구름을 띄워놓고 손가락으로 직접 부딪혀서 영감을 뽑는 앱을 만들었습니다. (HEUREKA: Idea Sky)\n\nhttps://hdchq.com/apps/heureka?utm_source={{UTM}}"
+      ]
+    },
+    {
+      "id": "2027-01-04-en-arxiv-desk",
+      "notBefore": "2027-01-04",
+      "lang": "en",
+      "appSlug": "arxiv",
+      "project": "ArXiv Research Desk — 6h AI Paper Radar",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "Drowning in daily arXiv AI PDFs?\n\nI built an automated ArXiv Research Desk that decodes new AI papers every 6 hours into 3-min briefings, audio narration, Engineer/PM/Researcher lenses, and 250+ linked GitHub repos (Web & iOS).\n\nhttps://hdchq.com/apps/arxiv?utm_source={{UTM}}"
+      ]
+    },
+    {
+      "id": "2027-01-06-ko-zoomair-liquid",
+      "notBefore": "2027-01-06",
+      "lang": "ko",
+      "appSlug": "zoomair",
+      "project": "숨줌 (Zoom Air) — 리퀴드 글래스 미세먼지 앱",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "미세먼지 앱은 왜 다 엑셀 표처럼 딱딱할까 싶어서 만든 iOS 앱, 숨줌(Zoom Air).\n\n에어코리아·WAQI·Open-Meteo 3중 융합 + 리퀴드 글래스 무드 오브 + 180종 이상 수집 캐릭터 + 홈 위젯까지.\n\nhttps://hdchq.com/apps/zoomair?utm_source={{UTM}}"
+      ]
+    },
+    {
+      "id": "2027-01-06-en-feedx-memory",
+      "notBefore": "2027-01-06",
+      "lang": "en",
+      "appSlug": "feedx",
+      "project": "FeedX — 96-Source Narrative Memory Terminal",
+      "channels": ["x", "threads"],
+      "status": "pending",
+      "posts": [
+        "Built FeedX to aggregate 96 market, AI & crypto blogs and public Telegram channels into one ultra-fast X-style timeline with 30-day Narrative Memory (tracking emerging, accelerating & reigniting themes).\n\nWeb / iOS / Android:\nhttps://hdchq.com/apps/feedx?utm_source={{UTM}}"
+      ]
+    }
+  ]
+}
