@@ -2,6 +2,39 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "2027-01-02-arxiv-ios-v1.2.1",
+      "date": "2027.01.02",
+      "type": "UPDATE",
+      "appSlug": "arxiv",
+      "titleKo": "ArXiv Desk iOS v1.2.1 업데이트 LIVE",
+      "titleEn": "ArXiv Desk iOS v1.2.1 Update Live",
+      "detailKo": "파더봇 자동 감지: v1.2.0 → v1.2.1 스토어 업데이트 반영.",
+      "detailEn": "Auto-detected update from v1.2.0 to v1.2.1 on iOS.",
+      "auto": true
+    },
+    {
+      "id": "2027-01-02-hypechimp-ios-v2.0.1",
+      "date": "2027.01.02",
+      "type": "UPDATE",
+      "appSlug": "hypechimp",
+      "titleKo": "HypeChimp iOS v2.0.1 업데이트 LIVE",
+      "titleEn": "HypeChimp iOS v2.0.1 Update Live",
+      "detailKo": "파더봇 자동 감지: v2.0.0 → v2.0.1 스토어 업데이트 반영.",
+      "detailEn": "Auto-detected update from v2.0.0 to v2.0.1 on iOS.",
+      "auto": true
+    },
+    {
+      "id": "2027-01-02-zoomair-ios-v1.2.0",
+      "date": "2027.01.02",
+      "type": "UPDATE",
+      "appSlug": "zoomair",
+      "titleKo": "숨줌 - Zoom Air iOS v1.2.0 업데이트 LIVE",
+      "titleEn": "숨줌 - Zoom Air iOS v1.2.0 Update Live",
+      "detailKo": "파더봇 자동 감지: v1.1.1 → v1.2.0 스토어 업데이트 반영.",
+      "detailEn": "Auto-detected update from v1.1.1 to v1.2.0 on iOS.",
+      "auto": true
+    },
+    {
       "id": "2027-01-01-arxiv-android-live",
       "date": "2027.01.01",
       "type": "RELEASE",

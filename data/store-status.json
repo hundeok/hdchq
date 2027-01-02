@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2027-01-01T04:43:28.643Z",
+  "syncedAt": "2027-01-02T04:10:40.464Z",
   "apps": {
     "antfolio": {
       "appleId": "6752892146",
@@ -35,22 +35,37 @@
       "platforms": {
         "ios": {
           "status": "live",
-          "version": "1.2.0",
+          "version": "1.2.1",
           "pendingVersion": null,
           "pendingState": null,
           "url": "https://apps.apple.com/kr/app/id6843999290"
         },
         "macos": {
           "status": "in_review",
-          "version": "1.1.0",
+          "version": "1.2.1",
           "pendingVersion": null,
-          "pendingState": "IN_REVIEW",
+          "pendingState": "WAITING_FOR_REVIEW",
           "url": null
         },
         "android": {
           "status": "live",
           "packageId": "com.hundeok.arxivdesk",
           "url": "https://play.google.com/store/apps/details?id=com.hundeok.arxivdesk"
+        }
+      }
+    },
+    "com.hundeok.hooplegacy": {
+      "appleId": "6855093068",
+      "name": "Hoop Legacy",
+      "bundleId": "com.hundeok.hooplegacy",
+      "platforms": {
+        "ios": {
+          "status": "beta",
+          "version": "1.0.0",
+          "build": "2",
+          "pendingVersion": null,
+          "pendingState": "TESTFLIGHT",
+          "url": null
         }
       }
     },
@@ -101,7 +116,7 @@
       "platforms": {
         "ios": {
           "status": "live",
-          "version": "2.0.0",
+          "version": "2.0.1",
           "pendingVersion": null,
           "pendingState": null,
           "url": "https://apps.apple.com/kr/app/id6753946634"
@@ -196,9 +211,9 @@
       "platforms": {
         "ios": {
           "status": "live",
-          "version": "1.1.1",
-          "pendingVersion": "1.2.0",
-          "pendingState": "PREPARE_FOR_SUBMISSION",
+          "version": "1.2.0",
+          "pendingVersion": null,
+          "pendingState": null,
           "url": "https://apps.apple.com/kr/app/id6844007448"
         }
       }
