@@ -51,7 +51,9 @@ async function main() {
   const isDigest = process.argv.includes("--digest");
 
   const doneCount = (schedule.completed || []).length;
-  const pending = (schedule.queue || []).filter((q) => q.status === "scheduled");
+  const pending = (schedule.queue || []).filter(
+    (q) => q.status === "scheduled" && q.date >= today
+  );
 
   if (isDigest) {
     const recentDone = (schedule.completed || [])
@@ -76,9 +78,9 @@ async function main() {
       nextFive,
       ``,
       `[다음 세션 우선순위]`,
-      `• X(트위터) 광기 1인 스튜디오 페르소나 런칭`,
-      `• Threads API / X API v2 무인 자동 발행 연결`,
-      `• HDC Type System 5기둥 풀세트 글로벌 런칭 (r/typography · Show HN · GeekNews)`,
+      `• 1/5·1/12·1/19 17:01 KST Product Hunt + 17:05 X/스레드 무인 자동 발사 모니터링`,
+      `• 레딧 u/HDC_HQ 카르마 20+ 확보 후 r/SideProject · r/typography 재투하`,
+      `• HDC Type System 5기둥 글로벌 런칭 (Google Fonts #11901 · Show HN)`,
       ``,
       `상세 문서: https://github.com/hundeok/hdchq/blob/main/docs/OPS_STATUS.md`,
     ].join("\n");
