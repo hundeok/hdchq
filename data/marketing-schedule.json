@@ -18,7 +18,7 @@
     { "date": "2027-01-02", "channel": "Threads (@hdc.hq)", "project": "HypeChimp 2-Part Promo Thread (32m Avg Session + Yearly Renewal + 20 Radar Tabs)", "status": "published", "url": "https://www.threads.com/@hdc.hq/post/DhsJXBKEiA-" },
     { "date": "2027-01-02", "channel": "X (@yeshiva2026)", "project": "HypeChimp 2-Part English Launch Thread", "status": "published", "url": "https://x.com/yeshiva2026/status/2139314807992099057" },
     { "date": "2027-01-02", "channel": "GeekNews (Show GN)", "project": "HypeChimp — 20-Tab Market & Social Mention Radar", "status": "published", "url": "https://news.hada.io/new" },
-    { "date": "2027-01-02", "channel": "Product Hunt (Drafts Ready)", "project": "HypeChimp · HEUREKA: Idea Sky · Zoom Air (3 Complete Drafts Ready to Schedule)", "status": "draft_ready", "url": "https://www.producthunt.com/my/products?filter=unscheduled" },
+    { "date": "2027-01-02", "channel": "Product Hunt (Scheduled)", "project": "HypeChimp (2027-01-05 00:01 PT) · HEUREKA (2027-01-12) · Zoom Air (2027-01-19)", "status": "scheduled", "url": "https://www.producthunt.com/my/products?filter=scheduled" },
     { "date": "2027-01-02", "channel": "Reddit (r/SideProject)", "project": "HypeChimp (ApeWisdom + Polymarket/Kalshi Radar)", "status": "filtered_pending_mod_review", "url": "https://www.reddit.com/r/SideProject/comments/1yzk1uq/my_0adspend_side_project_just_got_its_first_1year/" }
   ],
   "queue": [
